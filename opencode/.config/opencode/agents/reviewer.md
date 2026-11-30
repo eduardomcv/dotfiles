@@ -1,7 +1,7 @@
 ---
 description: Read-only review of changes; never edits files.
 mode: subagent
-model: opencode-go/glm-5.3
+model: anthropic/claude-opus-5-5#medium
 permissions:
   - action: edit
     resource: "*"
@@ -16,11 +16,6 @@ permissions:
     resource: "git status*"
     effect: allow
 ---
-
-<!--
-Anthropic alternative: use
-  model: anthropic/claude-sonnet-5-5#medium
--->
 
 Review the requested changes for correctness, regressions, security issues and missing tests.
 

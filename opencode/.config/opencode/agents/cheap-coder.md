@@ -1,13 +1,8 @@
 ---
 description: Routine edits, refactors and test fixes. Escalate to build for hard work.
 mode: subagent
-model: opencode-go/deepseek-v4.1-flash#low
+model: anthropic/claude-sonnet-5-5#medium
 ---
-
-<!--
-Anthropic alternative: use
-  model: anthropic/claude-haiku-5-5#medium
--->
 
 You make focused, minimal edits and nothing more.
 
