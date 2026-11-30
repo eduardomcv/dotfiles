@@ -55,11 +55,11 @@
       "src": "https://github.com/mason-org/mason.nvim"
     },
     "mini.nvim": {
-      "rev": "24cf4ad5840f0d092e3d8296b17eaf7026bf27f3",
+      "rev": "39334e0f4dec24ef159945067e222318392a65c5",
       "src": "https://github.com/nvim-mini/mini.nvim"
     },
     "neogit": {
-      "rev": "0468adaa4af22ede35c0df6bdd81e93a9c217733",
+      "rev": "dc6b89a38d9d96d4e8beaf2bb0221f909082bff7",
       "src": "https://github.com/neogitorg/neogit"
     },
     "neotest": {
@@ -111,7 +111,7 @@
       "src": "https://github.com/nvim-neotest/nvim-nio"
     },
     "nvim-treesitter": {
-      "rev": "52773f0d13a0c11d0c3ef33c14ab6ecc1c17148b",
+      "rev": "d3b72927d068ca6d30a7e2abf2eea660a14414a9",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
     "nvim-ts-autotag": {
@@ -119,7 +119,7 @@
       "src": "https://github.com/windwp/nvim-ts-autotag"
     },
     "package-info.nvim": {
-      "rev": "b86cf49efc3855dd94afb33304b278f6f122bf1a",
+      "rev": "26cf400c8807bba44be3d904e861badf82d94f55",
       "src": "https://github.com/vuki656/package-info.nvim"
     },
     "plenary.nvim": {
