@@ -1,9 +1,7 @@
 {
 	"$schema": "https://opencode.ai/config.json",
 	"shell": "/bin/zsh",
-	// Escalate manually to expensive models on hard sessions (core architecture, deep debugging).
-	// "model": "opencode-go/deepseek-v4.1-flash",
-	"model": "anthropic/claude-haiku-5-5",
+	"model": "anthropic/claude-opus-5-5",
 	"default_agent": "plan",
 	"update": "disable",
 	"formatter": true,
@@ -43,61 +41,6 @@
 			"resource": "grep*",
 			"effect": "allow",
 		},
-		{
-			"action": "shell",
-			"resource": "cat*",
-			"effect": "allow",
-		},
-		{
-			"action": "shell",
-			"resource": "find*",
-			"effect": "allow",
-		},
-		{
-			"action": "shell",
-			"resource": "rtk git status*",
-			"effect": "allow",
-		},
-		{
-			"action": "shell",
-			"resource": "rtk git diff*",
-			"effect": "allow",
-		},
-		{
-			"action": "shell",
-			"resource": "rtk git log*",
-			"effect": "allow",
-		},
-		{
-			"action": "shell",
-			"resource": "rtk ls*",
-			"effect": "allow",
-		},
-		{
-			"action": "shell",
-			"resource": "rtk rg*",
-			"effect": "allow",
-		},
-		{
-			"action": "shell",
-			"resource": "rtk grep*",
-			"effect": "allow",
-		},
-		{
-			"action": "shell",
-			"resource": "rtk read*",
-			"effect": "allow",
-		},
-		{
-			"action": "shell",
-			"resource": "rtk find*",
-			"effect": "allow",
-		},
-		{
-			"action": "shell",
-			"resource": "npx ctx7*",
-			"effect": "allow",
-		},
 	],
 	// cheap-coder and reviewer live in agents/cheap-coder.md and agents/reviewer.md
 	"agents": {
@@ -130,12 +73,6 @@
 	"plugins": [
 		"superpowers@git+https://github.com/obra/superpowers.git",
 		"@slkiser/opencode-quota@latest",
-		"opencode-sleep-inhibitor",
-		"opencode-mem@latest"
-	],
-	"providers": {
-		"copilot": {},
-		"opencode-go": {},
-		"opencode": {}
-	}
+		"opencode-sleep-inhibitor"
+	]
 }

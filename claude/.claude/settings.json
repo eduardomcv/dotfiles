@@ -8,42 +8,14 @@
   },
   "permissions": {
     "allow": [
-      "Bash(rg *)",
-      "Bash(rtk git status *)",
-      "Bash(rtk git diff *)",
-      "Bash(rtk git log *)",
-      "Bash(rtk ls *)",
-      "Bash(rtk rg *)",
-      "Bash(rtk grep *)",
-      "Bash(rtk read *)",
-      "Bash(npx ctx7 *)",
-      "Bash(npx ctx7@latest *)"
+      "Bash(rg *)"
     ],
     "defaultMode": "plan"
   },
   "model": "opusplan",
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "rtk hook claude"
-          }
-        ]
-      }
-    ]
-  },
   "bashOutputMaxChars": 51200,
   "enabledPlugins": {
     "superpowers@claude-plugins-official": true
   },
-  "skillOverrides": {
-    "find-docs": "off"
-  },
-  "theme": "auto",
-  "attribution": {
-    "commit": ""
-  }
+  "theme": "auto"
 }
