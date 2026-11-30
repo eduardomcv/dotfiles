@@ -8,7 +8,6 @@ alias cat=bat
 alias lg=lazygit
 alias v=nvim
 alias vi=nvim
-alias oc=opencode
 alias ff="fd -H -t f -E .git"
 alias fz="ff | fzf --preview 'bat --color=always --style=numbers --line-range=:500 {}'"
 
