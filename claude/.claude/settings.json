@@ -7,7 +7,9 @@
     "commit": ""
   },
   "permissions": {
-    "allow": ["Bash(rg *)"],
+    "allow": [
+      "Bash(rg *)"
+    ],
     "ask": [
       "Bash(git push)",
       "Bash(git push -u*)",
@@ -25,6 +27,11 @@
   "enabledPlugins": {
     "superpowers@anthropic-plugin-directory": true,
     "skills-for-real-engineers@anthropic-plugin-directory": true
+  },
+  "modelSettings": {
+    "claude-sonnet-5-5": {
+      "effortLevel": "medium"
+    }
   },
   "theme": "auto"
 }
