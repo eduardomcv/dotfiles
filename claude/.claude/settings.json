@@ -12,10 +12,14 @@
     ],
     "defaultMode": "plan",
     "ask": [
-      "Bash(git push origin main*)",
-      "Bash(git push origin master*)",
+      "Bash(git push)",
+      "Bash(git push -u*)",
       "Bash(git push * main)",
-      "Bash(git push * master)"
+      "Bash(git push * main *)",
+      "Bash(git push * master)",
+      "Bash(git push * master *)",
+      "Bash(git push *:main*)",
+      "Bash(git push *:master*)"
     ]
   },
   "model": "opusplan",
