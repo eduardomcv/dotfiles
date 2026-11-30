@@ -7,10 +7,7 @@
     "commit": ""
   },
   "permissions": {
-    "allow": [
-      "Bash(rg *)"
-    ],
-    "defaultMode": "plan",
+    "allow": ["Bash(rg *)"],
     "ask": [
       "Bash(git push)",
       "Bash(git push -u*)",
@@ -20,12 +17,14 @@
       "Bash(git push * master *)",
       "Bash(git push *:main*)",
       "Bash(git push *:master*)"
-    ]
+    ],
+    "defaultMode": "plan"
   },
   "model": "opusplan",
   "bashOutputMaxChars": 51200,
   "enabledPlugins": {
-    "superpowers@claude-plugins-official": true
+    "superpowers@anthropic-plugin-directory": true,
+    "skills-for-real-engineers@anthropic-plugin-directory": true
   },
   "theme": "auto"
 }
