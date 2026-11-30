@@ -29,7 +29,6 @@ end
 
 require("which-key").setup({
 	spec = {
-		{ "<leader>o", group = "+opencode" },
 		{ "<leader>c", group = "+code" },
 		{ "<leader>f", group = "+format" },
 		{ "<leader>g", group = "+git" },
