@@ -17,12 +17,17 @@ source "$DOTFILES_DIR/scripts/lib/packages.sh"
 install_packages
 
 source "$DOTFILES_DIR/scripts/lib/dotfiles.sh"
+# Pre-create so stow links files individually instead of folding the whole dir
+# into a symlink (which would let runtime state land in this repo).
+mkdir -p "$HOME/.claude"
+
 install_dotfiles \
 	git \
 	zsh \
 	mise \
 	neovim \
-	kitty
+	kitty \
+	claude
 
 source "$DOTFILES_DIR/scripts/lib/git.sh"
 set_user_git_info

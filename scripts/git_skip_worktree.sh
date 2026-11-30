@@ -14,12 +14,6 @@ FILES_TO_SKIP=(
 	"zsh/.zshenv"
 	"git/.config/git/config"
 	"mise/.config/mise/config.toml"
-	"claude/.claude/CLAUDE.md"
-	"opencode/.config/opencode/AGENTS.md"
-	"opencode/.config/opencode/opencode.jsonc"
-	"opencode/.config/opencode/agents/cheap-coder.md"
-	"opencode/.config/opencode/agents/reviewer.md"
-	"worktrunk/.config/worktrunk/config.toml"
 )
 
 if [[ "$#" -gt 0 ]]; then

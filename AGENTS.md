@@ -13,19 +13,18 @@ so editing a file here edits the live config.
 - Full install (packages + stow + git identity prompt): `./scripts/install.sh` — run inside the repo, as non-root.
 - Stow one package manually: `stow -t ~ <package>` (dry run: `stow -nt ~ <package>`; remove: `stow -Dt ~ <package>`).
 - Hide local edits to machine-specific files from git: `scripts/git_skip_worktree.sh` (undo: `... unskip`).
-  Files covered are listed in `FILES_TO_SKIP` there (zshrc/zshenv, git config, mise config, claude/opencode
-  agent files). Changes to those files won't show in `git status` until unskipped.
+  Files covered are listed in `FILES_TO_SKIP` there (zshrc/zshenv, git config, mise config).
+  Changes to those files won't show in `git status` until unskipped.
 - Logitech config (system-wide, sudo): `scripts/install_logiops_config.sh` copies `config/logid.cfg` to `/etc/logid.cfg`.
 - No test suite or build.
 
 ## Layout
 
 - A new stow package must be added to the `install_dotfiles` list in `scripts/install.sh` to be installed.
-- `legacy/` holds retired configs (emacs, ghostty, hyprland/omarchy, tmux, wezterm, zed). Not installed; don't
+- `legacy/` holds retired configs (agents, emacs, ghostty, hyprland/omarchy, tmux, wezterm, zed). Not installed; don't
   update them unless asked.
-- `agents/.agents/AGENTS.md` is the shared global agent instruction file; `claude/.claude/CLAUDE.md` imports it via
-  `@~/.agents/AGENTS.md`. opencode has its own `opencode/.config/opencode/AGENTS.md`.
-  Note `claude/.claude/CLAUDE.md` is the user-global file stowed to `~/.claude/`, not a guide for this repo.
+- `claude/.claude/CLAUDE.md` holds the global agent directives (inlined) and is stowed to `~/.claude/`; it is not a guide
+  for this repo. opencode has no AGENTS.md of its own and falls back to `~/.claude/CLAUDE.md`.
 
 ## Neovim config
 

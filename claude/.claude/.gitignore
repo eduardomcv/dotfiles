@@ -1,3 +1,4 @@
-skills/graphify/
-skills/find-docs/
-skills/synced/
+*
+!.gitignore
+!CLAUDE.md
+!settings.json
