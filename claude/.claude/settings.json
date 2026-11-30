@@ -10,7 +10,13 @@
     "allow": [
       "Bash(rg *)"
     ],
-    "defaultMode": "plan"
+    "defaultMode": "plan",
+    "ask": [
+      "Bash(git push origin main*)",
+      "Bash(git push origin master*)",
+      "Bash(git push * main)",
+      "Bash(git push * master)"
+    ]
   },
   "model": "opusplan",
   "bashOutputMaxChars": 51200,
