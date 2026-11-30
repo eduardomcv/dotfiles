@@ -119,7 +119,6 @@ function install_dnf() {
 		tlrc \
 		lazygit \
 		ripgrep \
-		opencode \
 		neovim
 }
 
