@@ -3,7 +3,6 @@ node = "26"
 python = "3.14"
 ruby = "latest"
 uv = "latest"
-flutter = "latest"
 rust = {
 	version = "latest",
 	profile = "default",
@@ -12,8 +11,6 @@ rust = {
 lua = "5.1"
 "pipx:graphifyy" = "latest"
 usage = "latest"
-vp = "latest"
-"npm:@nestjs/cli" = "latest"
 
 [settings]
 idiomatic_version_file_enable_tools = [
