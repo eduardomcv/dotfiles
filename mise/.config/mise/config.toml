@@ -9,7 +9,6 @@ rust = {
 	components = "rust-analyzer",
 }
 lua = "5.1"
-"pipx:graphifyy" = "latest"
 usage = "latest"
 
 [settings]
