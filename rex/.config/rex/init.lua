@@ -14,7 +14,7 @@ rex.bind("ctrl+a>4", "client.tab.goto", { index = 4 })
 rex.bind("ctrl+a>5", "client.tab.goto", { index = 5 })
 rex.bind("ctrl+a>6", "client.tab.goto", { index = 6 })
 rex.bind("ctrl+a>7", "client.tab.goto", { index = 7 })
-rex.bind("ctrl+a>8", "client.tab.goto", { index = 9 })
+rex.bind("ctrl+a>8", "client.tab.goto", { index = 8 })
 rex.bind("ctrl+a>9", "client.tab.goto", { index = 9 })
 rex.bind("ctrl+a>0", "client.tab.goto", { index = 10 })
 
@@ -34,3 +34,27 @@ rex.bind("ctrl+a>shift+l", "pane.resize", { direction = "right", amount = 5 })
 rex.bind("ctrl+a>a", "pane.send_key", { key = "ctrl+a" })
 rex.bind("ctrl+a>ctrl+a", "pane.send_key", { key = "ctrl+a" })
 rex.bind("ctrl+a>l", "pane.send_key", { key = "ctrl+l" })
+
+rex.action{
+	name = "broadcast",
+	title = "Broadcast Keystrokes to Tab",
+	description = "Open a pane below that forwards its keystrokes to every other pane in the tab. Ctrl-\\ stops it.",
+	run = function(ctx)
+		local err = select(2, rex.session.new_split{
+			anchor_id = ctx.block_id,
+			direction = "vertical",
+			side = "after",
+			ratio = 0.85,
+			focus = true,
+			layout = rex.layout.block{
+				flavor = "com.superlogical.terminal.shell",
+				options = {
+					command = { os.getenv("HOME") .. "/.config/rex/bin/rex-broadcast" },
+					shell = "none",
+				},
+			},
+		})
+		if err ~= nil then error(err, 0) end
+	end,
+}
+rex.bind("ctrl+a>b", "broadcast")

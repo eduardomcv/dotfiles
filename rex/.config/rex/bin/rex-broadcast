@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Forward every keystroke typed in this pane to all other terminal panes in this tab.
+# Press Ctrl-\ to stop.
+set -euo pipefail
+
+: "${REX_BLOCK:?run this inside a Rex pane}"
+command -v jq >/dev/null || { echo "rex-broadcast: jq is required" >&2; exit 1; }
+
+REFRESH_SECONDS=2
+QUIT_BYTE=$'\034'
+
+chunk=$(mktemp)
+saved_tty=$(stty -g)
+cleanup() {
+	stty "$saved_tty"
+	rm -f "$chunk"
+}
+trap cleanup EXIT
+
+list_targets() {
+	rex block ls -s "$REX_BLOCK" --json | jq -r --arg self "$REX_BLOCK" '
+		(.blocks[] | select(.block_id == $self) | .window_id) as $win
+		| .blocks[]
+		| select(.window_id == $win)
+		| select(.flavor == "com.superlogical.terminal.shell" and .placement == "placed" and .block_id != $self)
+		| .block_id'
+}
+
+targets=()
+last_refresh=-$REFRESH_SECONDS
+
+refresh_targets() {
+	# macOS ships bash 3.2, which has no mapfile.
+	targets=()
+	local id
+	while IFS= read -r id; do
+		targets+=("$id")
+	done < <(list_targets)
+	last_refresh=$SECONDS
+}
+
+printf 'Broadcasting keystrokes to the other panes in this tab.\nPress Ctrl-\\ to stop.\n'
+
+# min 1 time 0: block until at least one byte, then return whatever has arrived.
+stty raw -echo min 1 time 0
+
+while :; do
+	dd bs=256 count=1 of="$chunk" 2>/dev/null
+	if [[ ! -s $chunk ]] || LC_ALL=C grep -q "$QUIT_BYTE" "$chunk"; then
+		break
+	fi
+	if ((SECONDS - last_refresh >= REFRESH_SECONDS)); then
+		refresh_targets
+	fi
+	for id in ${targets[@]+"${targets[@]}"}; do
+		# A pane that closed since the last refresh makes `rex send` fail; that's fine.
+		rex send -b "$id" <"$chunk" >/dev/null 2>&1 &
+	done
+	wait
+done
