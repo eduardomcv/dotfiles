@@ -4,7 +4,9 @@
 set -euo pipefail
 
 : "${REX_BLOCK:?run this inside a Rex pane}"
-command -v jq >/dev/null || { echo "rex-broadcast: jq is required" >&2; exit 1; }
+command -v jq >/dev/null || {
+	echo "rex-broadcast: jq is required" >&2; exit 1
+}
 
 REFRESH_SECONDS=2
 QUIT_BYTE=$'\034'
