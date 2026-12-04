@@ -18,11 +18,11 @@
       "src": "https://github.com/catppuccin/nvim"
     },
     "codediff.nvim": {
-      "rev": "eee54e78e6f152a6eb03b090e95f7576c96a5ad9",
+      "rev": "5e9cbc13c5b542813a43217cb2d8d4cd30854899",
       "src": "https://github.com/esmuellert/codediff.nvim"
     },
     "conform.nvim": {
-      "rev": "016802de402556da54c36bd7359b441266b01cdd",
+      "rev": "3b3a6a296e1bb25ae31d7f41db53be7913a3ed82",
       "src": "https://github.com/stevearc/conform.nvim"
     },
     "flutter-tools.nvim": {
@@ -59,7 +59,7 @@
       "src": "https://github.com/nvim-mini/mini.nvim"
     },
     "neogit": {
-      "rev": "457b23793b7dff056a30aefec84408c1d8184867",
+      "rev": "ebbfc8756d584b2b62b9919865b0bc3abeb5b81c",
       "src": "https://github.com/neogitorg/neogit"
     },
     "neotest": {
@@ -103,7 +103,7 @@
       "src": "https://github.com/mfussenegger/nvim-lint"
     },
     "nvim-lspconfig": {
-      "rev": "588dd9e8b239e67d5bbf91eaeb112d6d77c74ace",
+      "rev": "06aa01dd2fbc5ae0b0da17789c04d1a2c793e731",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-nio": {
