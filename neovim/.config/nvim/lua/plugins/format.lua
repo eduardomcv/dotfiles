@@ -9,6 +9,7 @@ local function has_local_node_modules_exe(cmd)
 end
 
 local js_formatters = {
+	"vp_fmt",
 	"oxfmt",
 	"prettier",
 	stop_after_first = true,
@@ -18,6 +19,19 @@ require("conform").setup({
 	formatters = {
 		oxfmt = {
 			condition = has_local_node_modules_exe("oxfmt"),
+		},
+		-- vite-plus keeps oxfmt options in vite.config.ts `fmt`; bare oxfmt ignores them
+		vp_fmt = {
+			command = require("conform.util").from_node_modules("vp"),
+			args = { "fmt", "--stdin-filepath", "$FILENAME" },
+			stdin = true,
+			cwd = require("conform.util").root_file({
+				"vite.config.ts",
+				"vite.config.mts",
+				"vite.config.js",
+				"vite.config.mjs",
+			}),
+			condition = has_local_node_modules_exe("vp"),
 		},
 		prettier = {
 			options = {
