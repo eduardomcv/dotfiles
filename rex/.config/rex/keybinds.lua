@@ -31,4 +31,9 @@ rex.bind(prefix .. ">shift+l", "pane.resize", { direction = "right", amount = 5 
 
 rex.bind(prefix .. ">a", "pane.send_key", { key = prefix })
 rex.bind(prefix .. ">" .. prefix, "pane.send_key", { key = prefix })
-rex.bind(prefix .. ">l", "pane.send_key", { key = "ctrl+l" })
+-- pane.send_key re-enters key resolution and hits the ctrl+l focus binding; writing the byte bypasses it
+rex.bind(prefix .. ">l", function(ctx)
+	rex.block.call("com.superlogical.terminal", "write", { block_id = ctx.block_id, data = "\f" })
+
+	return true
+end)
