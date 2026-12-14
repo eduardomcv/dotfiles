@@ -3,7 +3,6 @@ use({
 		"nvim-neotest/neotest",
 		dependencies = {
 			{ "nvim-lua/plenary.nvim", version = "master" },
-			"antoinemadec/FixCursorHold.nvim",
 			-- Adapters
 			"marilari88/neotest-vitest",
 			"sidlatau/neotest-dart",
