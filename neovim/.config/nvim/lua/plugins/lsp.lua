@@ -139,12 +139,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
 			end, {
 				expr = true,
 				desc = "LSP: accept inline completion",
-				buffer = bufnr,
+				buf = bufnr,
 			})
 
 			vim.keymap.set("i", "<c-tab>", vim.lsp.inline_completion.select, {
 				desc = "LSP: switch inline completion",
-				buffer = bufnr,
+				buf = bufnr,
 			})
 		end
 	end,

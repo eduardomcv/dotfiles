@@ -24,7 +24,7 @@ vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
 
 		local function set(mode, lhs, rhs, desc)
 			vim.keymap.set(mode, lhs, rhs, {
-				buffer = event.buf,
+				buf = event.buf,
 				silent = true,
 				desc = desc,
 			})
