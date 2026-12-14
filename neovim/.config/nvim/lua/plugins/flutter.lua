@@ -59,7 +59,7 @@ require("flutter-tools").setup({
 			})
 
 			local function buf_set_keymap(mode, lhs, rhs, desc)
-				vim.keymap.set(mode, lhs, rhs, { buffer = buffer, silent = true, desc = desc })
+				vim.keymap.set(mode, lhs, rhs, { buf = buffer, silent = true, desc = desc })
 			end
 
 			buf_set_keymap("n", "<leader>xx", ":FlutterRun<CR>", "Run Flutter app")
@@ -95,7 +95,7 @@ vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
 
 		local function set(mode, lhs, rhs, desc)
 			vim.keymap.set(mode, lhs, rhs, {
-				buffer = event.buf,
+				buf = event.buf,
 				silent = true,
 				desc = desc,
 			})

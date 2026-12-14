@@ -26,6 +26,9 @@ o.sidescrolloff = 8
 o.undofile = true
 o.undolevels = 10000
 
+-- Faster CursorHold; diagnostic virtual_lines current_line is applied on it
+o.updatetime = 250
+
 -- Support concealed text
 o.conceallevel = 1
 
