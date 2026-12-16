@@ -23,17 +23,6 @@
     "defaultMode": "plan"
   },
   "model": "opusplan",
-  "bashOutputMaxChars": 51200,
-  "enabledPlugins": {
-    "superpowers@anthropic-plugin-directory": true,
-    "skills-for-real-engineers@anthropic-plugin-directory": true
-  },
-  "modelSettings": {
-    "claude-sonnet-5-5": {
-      "effortLevel": "medium"
-    }
-  },
-  "theme": "auto",
   "hooks": {
     "SessionStart": [
       {
@@ -46,5 +35,17 @@
         ]
       }
     ]
+  },
+  "bashOutputMaxChars": 51200,
+  "enabledPlugins": {
+    "superpowers@anthropic-plugin-directory": true,
+    "skills-for-real-engineers@anthropic-plugin-directory": true
+  },
+  "modelSettings": {
+    "claude-sonnet-5-5": {
+      "effortLevel": "medium"
+    }
+  },
+  "theme": "auto",
   }
 }
