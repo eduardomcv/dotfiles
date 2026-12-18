@@ -1,0 +1,38 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "theme": {
+    "name": "catppuccin"
+  },
+  "tabs": {
+    "layout": "vertical",
+    "scope": "cwd"
+  },
+  "cursor": {
+    "blinking": false
+  },
+  "diffs": {
+    "wrap": "word"
+  },
+  "keybinds": {
+    "input.newline": "shift+return,ctrl+return,alt+return",
+    "input.delete.to.line.end": "none",
+    "dialog.select.prev": "up,ctrl+p,ctrl+k",
+    "dialog.select.next": "down,ctrl+n,ctrl+j",
+    "prompt.autocomplete.prev": "up,ctrl+p,ctrl+k",
+    "prompt.autocomplete.next": "down,ctrl+n,ctrl+j",
+    "composer.subagent.up": "up,ctrl+k",
+    "composer.subagent.down": "down,ctrl+j",
+    "composer.shell.up": "up,ctrl+k",
+    "composer.shell.down": "down,ctrl+j",
+    "session.tab.select.1": "<leader>1,ctrl+1,alt+1",
+    "session.tab.select.2": "<leader>2,ctrl+2,alt+2",
+    "session.tab.select.3": "<leader>3,ctrl+3,alt+3",
+    "session.tab.select.4": "<leader>4,ctrl+4,alt+4",
+    "session.tab.select.5": "<leader>5,ctrl+5,alt+5",
+    "session.tab.select.6": "<leader>6,ctrl+6,alt+6",
+    "session.tab.select.7": "<leader>7,ctrl+7,alt+7",
+    "session.tab.select.8": "<leader>8,ctrl+8,alt+8",
+    "session.tab.select.9": "<leader>9,ctrl+9,alt+9",
+    "session.tab.select.10": "<leader>0,ctrl+0,alt+0"
+  }
+}
