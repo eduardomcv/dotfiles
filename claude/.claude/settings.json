@@ -7,9 +7,6 @@
     "commit": ""
   },
   "permissions": {
-    "allow": [
-      "Bash(rg *)"
-    ],
     "ask": [
       "Bash(git push)",
       "Bash(git push -u*)",
@@ -19,8 +16,7 @@
       "Bash(git push * master *)",
       "Bash(git push *:main*)",
       "Bash(git push *:master*)"
-    ],
-    "defaultMode": "plan"
+    ]
   },
   "hooks": {
     "SessionStart": [
