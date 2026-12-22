@@ -16,7 +16,11 @@ bar() {
 
 m=$(j '.model.display_name')
 cwd=$(j '.workspace.current_dir // .cwd')
-dir=$(basename "$cwd")
+case "$cwd" in
+"$HOME") dir='~' ;;
+"$HOME"/*) dir="~${cwd#"$HOME"}" ;;
+*) dir=$cwd ;;
+esac
 wt=$(j '.workspace.git_worktree // .worktree.name // empty')
 used=$(j '.context_window.total_input_tokens // empty')
 size=$(j '.context_window.context_window_size // empty')
@@ -47,7 +51,14 @@ if [ -n "$vm" ]; then
 	pill="${E}[1;7;${vc}m ${vm} ${R} "
 fi
 
-out="${pill}${E}[34m${dir}${R}"
+# Mirrors Pure's default preprompt: [user@host over SSH] path branch[|action][*] [⇣⇡]
+out="$pill"
+if [ -n "$SSH_CONNECTION" ]; then
+	uc='38;5;242'
+	[ "$(id -u)" -eq 0 ] && uc=31
+	out="${out}${E}[${uc}m$(id -un)${E}[38;5;242m@$(hostname -s)${R} "
+fi
+out="${out}${E}[34m${dir}${R}"
 g() { git --no-optional-locks -C "$cwd" "$@"; }
 if g rev-parse --git-dir >/dev/null 2>&1; then
 	b=$(g branch --show-current)
@@ -58,11 +69,28 @@ if g rev-parse --git-dir >/dev/null 2>&1; then
 		if [ "$wt" = "$top" ]; then wl=wt; else wl="wt:${wt}"; fi
 		out="$out ${E}[35m${wl}${R}"
 	fi
-	out="$out ${E}[32m${b}${R}"
-	if [ "$s" -gt 0 ]; then
-		out="$out ${E}[33m*${s}${R}"
-	else
-		out="$out ${E}[32mclean${R}"
+	gd=$(g rev-parse --absolute-git-dir)
+	a=''
+	if [ -d "$gd/rebase-merge" ]; then
+		if [ -f "$gd/rebase-merge/interactive" ]; then a=rebase-i; else a=rebase-m; fi
+	elif [ -d "$gd/rebase-apply" ]; then
+		if [ -f "$gd/rebase-apply/rebasing" ]; then a=rebase; elif [ -f "$gd/rebase-apply/applying" ]; then a=am; else a=am/rebase; fi
+	elif [ -f "$gd/MERGE_HEAD" ]; then a=merge
+	elif [ -f "$gd/CHERRY_PICK_HEAD" ]; then a=cherry
+	elif [ -f "$gd/REVERT_HEAD" ]; then a=revert
+	elif [ -f "$gd/BISECT_LOG" ]; then a=bisect
+	fi
+	out="$out ${E}[38;5;242m${b}${R}"
+	[ -n "$a" ] && out="${out}${E}[38;5;242m|${a}${R}"
+	[ "$s" -gt 0 ] && out="${out}${E}[38;5;218m*${R}"
+	# Arrows use the last fetched upstream; Pure fetches in the background, a statusline shouldn't.
+	ab=$(g rev-list --left-right --count 'HEAD...@{upstream}' 2>/dev/null)
+	if [ -n "$ab" ]; then
+		set -- $ab
+		ar=''
+		[ "$2" -gt 0 ] && ar='⇣'
+		[ "$1" -gt 0 ] && ar="${ar}⇡"
+		[ -n "$ar" ] && out="$out ${E}[36m${ar}${R}"
 	fi
 fi
 
