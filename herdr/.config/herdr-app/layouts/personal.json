@@ -59,15 +59,11 @@
           },
           "panel": {
             "background": "background",
-            "corners": {
-              "radii": [
-                11,
-                11,
-                11,
-                11
-              ],
-              "outside": "chrome"
+            "border": {
+              "width": 1,
+              "color": "border"
             },
+            "radius": 11,
             "padding": 0
           }
         },
@@ -101,15 +97,11 @@
           },
           "panel": {
             "background": "background",
-            "corners": {
-              "radii": [
-                11,
-                11,
-                11,
-                11
-              ],
-              "outside": "chrome"
+            "border": {
+              "width": 1,
+              "color": "border"
             },
+            "radius": 11,
             "padding": 0
           }
         },
@@ -143,15 +135,11 @@
           },
           "panel": {
             "background": "background",
-            "corners": {
-              "radii": [
-                11,
-                11,
-                11,
-                11
-              ],
-              "outside": "chrome"
+            "border": {
+              "width": 1,
+              "color": "border"
             },
+            "radius": 11,
             "padding": 0
           }
         }

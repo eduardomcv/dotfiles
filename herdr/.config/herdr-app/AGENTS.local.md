@@ -17,7 +17,9 @@ repo's `git status`.
 
 - `layouts/personal.json` is the active layout, a clone of the shipped `main`. Herdr never updates clones, so after
   a Herdr upgrade, diff it against `layouts/main.json` to pick up changes. The edits against `main`: `title`, pane
-  `veil` 0.3, a `badge` block inside the empty `work-bottom` row, and `my-changes` in a wider `panel`.
+  `veil` 0.3, a `badge` block inside the empty `work-bottom` row, and `my-changes` in a wider `panel`,
+  which gets a `border` and `radius` instead of `corners` in the `pane_gaps` options (Herdr ignores `corners` on a
+  bordered container).
 - `mods/badge` draws nothing; it only keeps the Dock badge at the number of blocked agents. It needs a block in
   the layout to run, which is why it sits in `work-bottom`.
 - `mods/my-changes` is a clone of the shipped `changes` (also not updated by Herdr; diff the two after an upgrade). It puts
