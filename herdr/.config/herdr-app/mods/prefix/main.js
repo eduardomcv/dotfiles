@@ -1,11 +1,24 @@
 import { View, div } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";
-import { closeOverlay, focused, openOverlay, props, run, theme } from "herdr";
+import { closeOverlay, focused, layout, openOverlay, props, run, theme } from "herdr";
 
 const sendKey = (keys) => (terminal) => run("terminal.send_key", { keys, terminal });
 const command = (name, args = {}) => () => run(name, args);
 const resizeMode = () =>
-  openOverlay({ mod: "resize", kind: "popup", at: "top", offset: 40, width: 300, height: 64 });
+  openOverlay({ mod: "resize", kind: "popup", at: "top", offset: 10000, width: 300, height: 88, frame: "none" });
+
+const findNode = (node, id) =>
+  node?.id === id ? node : (node?.children ?? []).reduce((found, child) => found ?? findNode(child, id), null);
+const togglePanel = (child) => () => {
+  const root = layout();
+  const panel = findNode(root, "panel");
+  if (panel && !panel.hidden && findNode(root, "panel-body")?.active === child) {
+    run("layout.hide", { id: "panel" });
+  } else {
+    run("layout.select", { stack: "panel-body", child });
+    run("layout.show", { id: "panel" });
+  }
+};
 
 const ACTIONS = {
   "c": command("tab.new"),
@@ -23,7 +36,9 @@ const ACTIONS = {
   "k": command("pane.go", { direction: "up" }),
   "l": command("pane.go", { direction: "right" }),
   "shift-r": resizeMode,
-  "b": () => openOverlay({ mod: "broadcast", kind: "popup", at: "top", offset: 40, width: 420, height: 64 }),
+  "b": () => openOverlay({ mod: "broadcast", kind: "popup", at: "top", offset: 10000, width: 420, height: 88, frame: "none" }),
+  "f": togglePanel("files"),
+  "g": togglePanel("changes"),
   "a": sendKey("ctrl-a"),
   "ctrl-a": sendKey("ctrl-a"),
   "ctrl-l": sendKey("ctrl-l"),
@@ -35,11 +50,14 @@ for (let i = 1; i <= 10; i++) ACTIONS[String(i % 10)] = command("tab.select", { 
 
 const HINTS = [
   [["c", "new tab"], ["n / p", "next / prev tab"], ["1-0", "go to tab"], ["r", "rename tab"], ["⇧← / ⇧→", "move tab"], ["⇧x", "close tab"]],
-  [["s", "split down"], ["v", "split right"], ["hjkl", "focus pane"], ["⇧r", "resize mode"], ["x", "close pane"]],
+  [["s", "split down"], ["v", "split right"], ["hjkl", "focus pane"], ["⇧r", "resize mode"], ["x", "close pane"], ["f / g", "files / changes"]],
   [["a", "send ctrl+a"], ["⌃l", "clear screen"], ["b", "broadcast"], ["?", "all keys"], ["esc", "cancel"]],
 ];
 
 const MODIFIER_KEYS = new Set(["shift", "control", "ctrl", "alt", "platform", "cmd", "function", "fn", "capslock"]);
+
+// Herdr has no bottom placement: a huge offset clamps to the edge, and this transparent strip lifts the box off it.
+const BOTTOM_GAP = 24;
 
 export default class Prefix extends View {
   init(_props, cx) {
@@ -58,7 +76,7 @@ export default class Prefix extends View {
 
   render() {
     const t = theme();
-    return h_flex()
+    return v_flex()
       .id("prefix")
       .track_focus(this.handle)
       .on_key_down((e, cx) => {
@@ -66,18 +84,24 @@ export default class Prefix extends View {
         this.press(e);
       })
       .size_full()
-      .items_start()
-      .p(16)
-      .gap(16)
-      .bg(t.popover)
-      .text_size(12)
-      .children(
-        HINTS.map((column) =>
-          v_flex().flex_1().gap(8).children(
-            column.map(([keys, label]) =>
-              h_flex().gap(8)
-                .child(div().w(52).text_color(t.accent).child(keys))
-                .child(div().text_color(t.muted).child(label))))),
+      .pb(BOTTOM_GAP)
+      .child(
+        h_flex()
+          .flex_1()
+          .items_start()
+          .p(16)
+          .gap(16)
+          .bg(t.popover)
+          .border(1).border_color(t.border).rounded(8).shadow_md()
+          .text_size(12)
+          .children(
+            HINTS.map((column) =>
+              v_flex().flex_1().gap(8).children(
+                column.map(([keys, label]) =>
+                  h_flex().gap(8)
+                    .child(div().w(52).text_color(t.accent).child(keys))
+                    .child(div().text_color(t.muted).child(label))))),
+          ),
       );
   }
 }

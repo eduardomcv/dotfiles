@@ -9,6 +9,9 @@ const MODIFIER_KEYS = new Set(["shift", "control", "ctrl", "alt", "platform", "c
 
 const resize = (direction) => run("pane.resize", { direction, px: STEP[direction] });
 
+// Herdr has no bottom placement: a huge offset clamps to the edge, and this transparent strip lifts the box off it.
+const BOTTOM_GAP = 24;
+
 // Opened by the prefix mod: resizes on hjkl/arrows (held keys repeat) until any other key.
 export default class Resize extends View {
   init(_props, cx) {
@@ -33,12 +36,18 @@ export default class Resize extends View {
         this.press(e);
       })
       .size_full()
-      .justify_center()
-      .px(16)
-      .gap(4)
-      .bg(t.popover)
-      .text_size(12)
-      .child(div().text_color(t.accent).child("Resizing pane: hjkl or arrows"))
-      .child(div().text_color(t.muted).child("any other key stops"));
+      .pb(BOTTOM_GAP)
+      .child(
+        v_flex()
+          .flex_1()
+          .justify_center()
+          .px(16)
+          .gap(4)
+          .bg(t.popover)
+          .border(1).border_color(t.border).rounded(8).shadow_md()
+          .text_size(12)
+          .child(div().text_color(t.accent).child("Resizing pane: hjkl or arrows"))
+          .child(div().text_color(t.muted).child("any other key stops"))
+      );
   }
 }
