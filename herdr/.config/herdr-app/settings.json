@@ -32,5 +32,6 @@
     "dark": "catppuccin-mocha"
   },
   "telemetry": false,
-  "updates": "off"
+  "updates": "off",
+  "ui_font": "Iosevka"
 }
