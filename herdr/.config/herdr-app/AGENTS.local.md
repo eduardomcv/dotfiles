@@ -17,9 +17,12 @@ repo's `git status`.
 
 - `layouts/personal.json` is the active layout, a clone of the shipped `main`. Herdr never updates clones, so after
   a Herdr upgrade, diff it against `layouts/main.json` to pick up changes. The edits against `main`: `title`, pane
-  `veil` 0.3, and a `badge` block inside the empty `work-bottom` row.
+  `veil` 0.3, a `badge` block inside the empty `work-bottom` row, and `my-changes` in a wider `panel`.
 - `mods/badge` draws nothing; it only keeps the Dock badge at the number of blocked agents. It needs a block in
   the layout to run, which is why it sits in `work-bottom`.
+- `mods/my-changes` is a clone of the shipped `changes` (also not updated by Herdr; diff the two after an upgrade). It puts
+  the file list beside the diff (stacked below 560px) and colors diffs with `bat`, using its built-in Catppuccin
+  themes rather than Herdr's. Without `bat`, diffs stay plain. The panel's `size` is 900 and `max` 1400 to fit it.
 - Look lives in `settings.json` and the Catppuccin themes (`themes/catppuccin-{mocha,latte}.json`), with agent
   status colors (`working`, `blocked`, `done`) set in each theme's `colors`.
 

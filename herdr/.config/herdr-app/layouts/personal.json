@@ -371,7 +371,7 @@
                           "id": "changes",
                           "type": "block",
                           "content": {
-                            "mod": "changes",
+                            "mod": "my-changes",
                             "props": {
                               "bare": true
                             }
@@ -382,10 +382,10 @@
                     }
                   ],
                   "size": {
-                    "px": 368
+                    "px": 900
                   },
                   "min": 280,
-                  "max": 900,
+                  "max": 1400,
                   "hidden": true,
                   "padding": [
                     1,
