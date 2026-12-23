@@ -4,7 +4,7 @@ This file provides guidance to AI coding agents when working with code in this r
 
 ## What this is
 
-Personal dotfiles managed with GNU Stow. Each top-level directory (except `scripts/`, `config/`, `legacy/`) is a
+Personal dotfiles managed with GNU Stow. Each top-level directory (except `scripts/`, `config/`, `docs/`, `legacy/`) is a
 stow package whose contents mirror `$HOME`: `neovim/.config/nvim/...` → `~/.config/nvim/...`. Files are symlinked,
 so editing a file here edits the live config.
 
@@ -43,3 +43,17 @@ so editing a file here edits the live config.
 
 - Shell scripts: bash, `set -euo pipefail` in entrypoints, tab indentation, repo root resolved via
   `git rev-parse --show-toplevel`.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live in GitHub Issues on `eduardomcv/dotfiles` (public), via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default role labels, each named after its role. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `CONTEXT.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
