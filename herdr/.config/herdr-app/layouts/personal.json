@@ -264,7 +264,7 @@
             }
           },
           "size": {
-            "px": 32
+            "px": 41
           }
         }
       ],
@@ -280,13 +280,19 @@
       "type": "column",
       "children": [
         {
-          "id": "tabs",
-          "type": "block",
-          "content": {
-            "mod": "sheet-tabs"
-          },
+          "id": "work-top",
+          "type": "row",
+          "children": [
+            {
+              "id": "badge",
+              "type": "block",
+              "content": {
+                "mod": "badge"
+              }
+            }
+          ],
           "size": {
-            "px": 46
+            "px": 8
           },
           "window_drag": true
         },
@@ -408,20 +414,15 @@
           "resizable": false
         },
         {
-          "id": "work-bottom",
-          "type": "row",
-          "children": [
-            {
-              "id": "badge",
-              "type": "block",
-              "content": {
-                "mod": "badge"
-              }
-            }
-          ],
+          "id": "tabs",
+          "type": "block",
+          "content": {
+            "mod": "my-tabs"
+          },
           "size": {
-            "px": 8
-          }
+            "px": 40
+          },
+          "window_drag": true
         }
       ],
       "resizable": false
