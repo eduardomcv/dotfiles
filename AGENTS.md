@@ -21,7 +21,7 @@ so editing a file here edits the live config.
 ## Layout
 
 - A new stow package must be added to the `install_dotfiles` list in `scripts/install.sh` to be installed.
-- `legacy/` holds retired configs (agents, emacs, ghostty, hyprland/omarchy, opencode, tmux, wezterm, zed). Not installed; don't
+- `legacy/` holds retired configs (agents, emacs, ghostty, hyprland/omarchy, tmux, wezterm, zed). Not installed; don't
   update them unless asked.
 - `claude/.claude/CLAUDE.md` holds the global agent directives (inlined) and is stowed to `~/.claude/`; it is not a guide
   for this repo.

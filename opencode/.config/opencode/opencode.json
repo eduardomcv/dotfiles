@@ -6,7 +6,6 @@
   "model": "anthropic/claude-opus-5-5",
   "default_agent": "plan",
   "plugins": [
-    "superpowers@git+https://github.com/obra/superpowers.git#v7.1.0",
     "@slkiser/opencode-quota"
   ]
 }
