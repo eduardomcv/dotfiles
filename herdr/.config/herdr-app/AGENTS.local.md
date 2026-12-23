@@ -25,6 +25,8 @@ repo's `git status`.
 - `mods/my-changes` is a clone of the shipped `changes` (also not updated by Herdr; diff the two after an upgrade). It puts
   the file list beside the diff (stacked below 560px) and colors diffs with `bat`, using its built-in Catppuccin
   themes rather than Herdr's. Without `bat`, diffs stay plain. The panel's `size` is 900 and `max` 1400 to fit it.
+- `mods/my-sidebar` is a clone of the shipped `sheet-side`, with the same upgrade caveat. In the collapsed sidebar it
+  puts the toggle under the macOS window buttons (instead of a `»` at the bottom) and pads the agents list.
 - Look lives in `settings.json` and the Catppuccin themes (`themes/catppuccin-{mocha,latte}.json`), with agent
   status colors (`working`, `blocked`, `done`) set in each theme's `colors`.
 
