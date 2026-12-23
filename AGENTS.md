@@ -28,11 +28,8 @@ so editing a file here edits the live config.
 
 ## Herdr config
 
-- Read `~/.config/herdr-app/AGENTS.md` (written by the app) first.
-- Herdr doesn't notice edits to `keys.json` or `settings.json` made in the repo. Reload with
-  `touch -h ~/.config/herdr-app/{keys,settings}.json`.
-- The app writes to `settings.json` itself (zoom, Settings window), so UI changes show up in `git status`.
-- `ctrl+a` (`mods/prefix`) and `ctrl+hjkl` (`mods/nav-*`) are mods because `keys.json` has no sequences or conditions.
+- Read `~/.config/herdr-app/AGENTS.md` (written by the app) first, then `herdr/.config/herdr-app/AGENTS.local.md`
+  (this setup: reloading after repo edits, the personal layout, the key mods).
 
 ## Neovim config
 

@@ -25,6 +25,9 @@
     "chrome": "#e6e9ef",
     "canvas": "#dce0e8",
     "accent": "#8839ef",
-    "accent_foreground": "#eff1f5"
+    "accent_foreground": "#eff1f5",
+    "working": "#df8e1d",
+    "blocked": "#d20f39",
+    "done": "#40a02b"
   }
 }

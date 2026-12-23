@@ -4,8 +4,8 @@ import { closeOverlay, focused, openOverlay, props, run, theme } from "herdr";
 
 const sendKey = (keys) => (terminal) => run("terminal.send_key", { keys, terminal });
 const command = (name, args = {}) => () => run(name, args);
-// 5 cells at the configured font, matching kitty and Rex.
-const resize = (direction, px) => command("pane.resize", { direction, px });
+const resizeMode = () =>
+  openOverlay({ mod: "resize", kind: "popup", at: "top", offset: 40, width: 300, height: 64 });
 
 const ACTIONS = {
   "c": command("tab.new"),
@@ -22,10 +22,7 @@ const ACTIONS = {
   "j": command("pane.go", { direction: "down" }),
   "k": command("pane.go", { direction: "up" }),
   "l": command("pane.go", { direction: "right" }),
-  "shift-h": resize("left", 40),
-  "shift-j": resize("down", 95),
-  "shift-k": resize("up", 95),
-  "shift-l": resize("right", 40),
+  "shift-r": resizeMode,
   "b": () => openOverlay({ mod: "broadcast", kind: "popup", at: "top", offset: 40, width: 420, height: 64 }),
   "a": sendKey("ctrl-a"),
   "ctrl-a": sendKey("ctrl-a"),
@@ -38,7 +35,7 @@ for (let i = 1; i <= 10; i++) ACTIONS[String(i % 10)] = command("tab.select", { 
 
 const HINTS = [
   [["c", "new tab"], ["n / p", "next / prev tab"], ["1-0", "go to tab"], ["r", "rename tab"], ["⇧← / ⇧→", "move tab"], ["⇧x", "close tab"]],
-  [["s", "split down"], ["v", "split right"], ["hjkl", "focus pane"], ["⇧hjkl", "resize pane"], ["x", "close pane"]],
+  [["s", "split down"], ["v", "split right"], ["hjkl", "focus pane"], ["⇧r", "resize mode"], ["x", "close pane"]],
   [["a", "send ctrl+a"], ["⌃l", "clear screen"], ["b", "broadcast"], ["?", "all keys"], ["esc", "cancel"]],
 ];
 

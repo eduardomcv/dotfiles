@@ -1,0 +1,41 @@
+# Local Herdr setup
+
+This setup is stowed from a dotfiles repo (`~/Projects/dotfiles/herdr/.config/herdr-app/`). Everything here that is
+a symlink lives in that repo; edit it there, and leave the app-written files (`view.json`, `shared.json`, `.d.ts`,
+`jsconfig.json`, `layouts/.state/`) out of it.
+
+## Reloading
+
+Herdr doesn't notice edits made through the repo path. After editing a stowed file, `touch -h` its path under
+`~/.config/herdr-app/` (e.g. `touch -h ~/.config/herdr-app/{keys,settings}.json`), then look for `*.error` files and run
+`herdr-app status`. Mods still need `herdr-app check`.
+
+The app writes `settings.json` itself (zoom, Settings window, layout options), so those changes show up in the
+repo's `git status`.
+
+## Layout
+
+- `layouts/personal.json` is the active layout, a clone of the shipped `main`. Herdr never updates clones, so after
+  a Herdr upgrade, diff it against `layouts/main.json` to pick up changes. The edits against `main`: `title`, pane
+  `veil` 0.3, and a `badge` block inside the empty `work-bottom` row.
+- `mods/badge` draws nothing; it only keeps the Dock badge at the number of blocked agents. It needs a block in
+  the layout to run, which is why it sits in `work-bottom`.
+- Look lives in `settings.json` and the Catppuccin themes (`themes/catppuccin-{mocha,latte}.json`), with agent
+  status colors (`working`, `blocked`, `done`) set in each theme's `colors`.
+
+## Keys
+
+`keys.json` has no key sequences or conditions, so these are mods:
+
+- `ctrl+a` opens `mods/prefix`, a tmux-style prefix popup. Its `⇧r` opens `mods/resize`, which resizes on hjkl/arrows
+  until another key. Resize steps live in `mods/resize`.
+- `ctrl+hjkl` open `mods/nav-{left,down,up,right}`, one copy per direction (mods can't share code; keep the four in
+  sync). They move between panes, and send the key to the program instead when the tab has one pane or the
+  program is in `PASSTHROUGH`. A program needs its own `programs.json` entry to be matched there: unlisted
+  programs all report the key `program` (that's why `fzf` is in `programs.json`).
+- `⌘←` / `⌘→` go to the terminal as start / end of line (`ctrl+a` / `ctrl+e` sent as text, so they skip the prefix).
+  Tabs move with `⌘⇧[` / `⌘⇧]`, `ctrl+tab`, or the prefix's `n` / `p`.
+
+## Updates
+
+Herdr is installed as a Homebrew cask, so `settings.json` has `"updates": "off"`; update with `brew upgrade`.

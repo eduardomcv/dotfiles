@@ -5,6 +5,12 @@
       "sidebar_button": "rail",
       "space_marks": "color",
       "helpers": "show"
+    },
+    "personal": {
+      "pane_gaps": "off",
+      "sidebar_button": "rail",
+      "space_marks": "color",
+      "helpers": "show"
     }
   },
   "zoom": 1,
@@ -25,5 +31,6 @@
     "light": "catppuccin-latte",
     "dark": "catppuccin-mocha"
   },
-  "telemetry": false
+  "telemetry": false,
+  "updates": "off"
 }
