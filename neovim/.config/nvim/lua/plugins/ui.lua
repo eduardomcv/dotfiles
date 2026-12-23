@@ -18,20 +18,23 @@ local is_using_kitty = os.getenv("TERM") == "xterm-kitty" or os.getenv("KITTY_PI
 
 local is_using_rex = os.getenv("REX_BLOCK") ~= nil
 
+local is_using_herdr = os.getenv("HC_TERMINAL_ID") ~= nil
+
 if is_using_kitty then
 	-- Integrate navigation with kitty terminal
 	use({ "knubie/vim-kitty-navigator" })
-elseif is_using_rex then
-	-- Rex passes ctrl+hjkl through when nvim is focused; hand off to the neighbouring Rex pane at the window edge
+elseif is_using_rex or is_using_herdr then
+	-- Rex and Herdr pass ctrl+hjkl through when nvim is focused; hand off to the neighbouring pane at the window edge
+	local focus_command = is_using_rex and { "rex", "focus" } or { "herdr-app", "do", "pane.go", "--direction" }
 	local directions = { h = "left", j = "down", k = "up", l = "right" }
 	for key, direction in pairs(directions) do
 		vim.keymap.set("n", "<C-" .. key .. ">", function()
 			local win = vim.api.nvim_get_current_win()
 			vim.cmd("wincmd " .. key)
 			if vim.api.nvim_get_current_win() == win then
-				vim.system({ "rex", "focus", direction })
+				vim.system(vim.list_extend(vim.deepcopy(focus_command), { direction }))
 			end
-		end, { desc = "Go to the " .. direction .. " window or Rex pane" })
+		end, { desc = "Go to the " .. direction .. " window or pane" })
 	end
 else
 	-- Add C-h, C-j, C-k, C-l keymaps for window navigation

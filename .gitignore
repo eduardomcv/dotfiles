@@ -2,3 +2,7 @@
 *.bak
 
 node_modules/
+
+# Written by Herdr into each mod folder
+herdr/.config/herdr-app/mods/*/*.d.ts
+herdr/.config/herdr-app/mods/*/jsconfig.json

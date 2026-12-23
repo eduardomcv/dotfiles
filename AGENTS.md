@@ -26,6 +26,14 @@ so editing a file here edits the live config.
 - `claude/.claude/CLAUDE.md` holds the global agent directives (inlined) and is stowed to `~/.claude/`; it is not a guide
   for this repo.
 
+## Herdr config
+
+- Read `~/.config/herdr-app/AGENTS.md` (written by the app) first.
+- Herdr doesn't notice edits to `keys.json` or `settings.json` made in the repo. Reload with
+  `touch -h ~/.config/herdr-app/{keys,settings}.json`.
+- The app writes to `settings.json` itself (zoom, Settings window), so UI changes show up in `git status`.
+- `ctrl+a` (`mods/prefix`) and `ctrl+hjkl` (`mods/nav-*`) are mods because `keys.json` has no sequences or conditions.
+
 ## Neovim config
 
 - Plugins use built-in `vim.pack` (lockfile `nvim-pack-lock.json`) wrapped by the author's own `lack.nvim`
