@@ -47,5 +47,6 @@
     }
   },
   "theme": "auto",
-  "editorMode": "vim"
+  "editorMode": "vim",
+  "model": "claude-opus-5-6"
 }
