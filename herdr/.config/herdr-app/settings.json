@@ -9,7 +9,7 @@
     "personal": {
       "pane_gaps": "4",
       "sidebar_button": "rail",
-      "space_marks": "color",
+      "space_marks": "letter",
       "helpers": "show"
     }
   },
