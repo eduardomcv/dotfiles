@@ -12,6 +12,8 @@ so editing a file here edits the live config.
 
 - Full install (packages + stow + git identity prompt): `./scripts/install.sh` — run inside the repo, as non-root.
 - Stow one package manually: `stow -t ~ <package>` (dry run: `stow -nt ~ <package>`; remove: `stow -Dt ~ <package>`).
+  Before stowing `herdr` by hand, run `mkdir -p ~/.config/herdr-app/{mods,themes,layouts}` (`install.sh` does this).
+  Otherwise stow links the whole folder and everything the app writes lands in this repo.
 - Hide local edits to machine-specific files from git: `scripts/git_skip_worktree.sh` (undo: `... unskip`).
   Files covered are listed in `FILES_TO_SKIP` there (zshrc/zshenv, git config, mise config).
   Changes to those files won't show in `git status` until unskipped.
