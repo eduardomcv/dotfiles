@@ -24,7 +24,8 @@ so editing a file here edits the live config.
 ## Layout
 
 - Default packages are the ones in the `install_dotfiles` list in `scripts/install.sh`; add a new package there to have
-  it installed. `opencode`, `rex` and `vim` are optional packages: maintained, but stowed by hand.
+  it installed. `kitty`, `opencode`, `rex` and `vim` are optional packages: maintained, but stowed by hand, and
+  `install.sh` doesn't install the tools they configure.
 - `legacy/` holds legacy configs (agents, emacs, ghostty, hyprland/omarchy, tmux, wezterm, zed). Not installed; don't
   update them unless asked.
 - `claude/.claude/CLAUDE.md` holds the global agent directives (inlined) and is stowed to `~/.claude/`; it is not a guide

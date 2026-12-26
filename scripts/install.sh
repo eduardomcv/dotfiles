@@ -26,7 +26,6 @@ install_dotfiles \
 	zsh \
 	mise \
 	neovim \
-	kitty \
 	herdr \
 	claude
 

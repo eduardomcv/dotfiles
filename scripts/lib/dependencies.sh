@@ -20,6 +20,11 @@ function brew_check() {
 	fi
 }
 
+# For distros without a Herdr package: its Homebrew cask is macOS only.
+function install_herdr_linux() {
+	curl -fsSL https://releases.herdr.dev/app/install.sh | sh
+}
+
 function install_macos() {
 	brew_check
 
@@ -39,7 +44,8 @@ function install_macos() {
 
 	brew install --cask \
 		font-iosevka \
-		kitty
+		herdr-app \
+		claude-code
 }
 
 function check_rpmfusion() {
@@ -109,8 +115,7 @@ function install_dnf() {
 		fzf \
 		zoxide \
 		mise \
-		iosevka-fonts \
-		kitty
+		iosevka-fonts
 
 	brew_check
 
@@ -118,7 +123,12 @@ function install_dnf() {
 		tlrc \
 		lazygit \
 		ripgrep \
+		tree-sitter-cli \
 		neovim
+
+	brew install --cask claude-code
+
+	install_herdr_linux
 }
 
 function install_apt() {
@@ -144,8 +154,42 @@ function install_apt() {
 		eza \
 		tlrc \
 		lazygit \
+		mise \
 		tree-sitter-cli \
 		neovim
+
+	brew install --cask \
+		font-iosevka \
+		claude-code
+
+	install_herdr_linux
+}
+
+function get_aur_helper() {
+	local helper
+
+	for helper in yay paru; do
+		if command -v "$helper" >/dev/null 2>&1; then
+			echo "$helper"
+			return 0
+		fi
+	done
+
+	return 1
+}
+
+function aur_helper_check() {
+	local build_dir
+
+	if get_aur_helper >/dev/null; then
+		return 0
+	fi
+
+	echo "No AUR helper found, installing yay..."
+	build_dir="$(mktemp -d)"
+	git clone --depth=1 https://aur.archlinux.org/yay-bin.git "$build_dir/yay-bin"
+	(cd "$build_dir/yay-bin" && makepkg -si --noconfirm)
+	rm -rf "$build_dir"
 }
 
 function install_pacman() {
@@ -173,7 +217,16 @@ function install_pacman() {
 		mise \
 		lazygit \
 		tree-sitter-cli \
+		ttc-iosevka \
 		neovim
+
+	aur_helper_check
+
+	# No --noconfirm: AUR packages are user-submitted, so keep the helper's review prompts.
+	"$(get_aur_helper)" -S --needed \
+		claude-code \
+		herdr-app-bin \
+		herdr-core-bin
 }
 
 function install_dependencies() {
