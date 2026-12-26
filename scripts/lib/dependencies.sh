@@ -33,6 +33,7 @@ function install_macos() {
 		ripgrep \
 		fd \
 		bat \
+		git-delta \
 		fzf \
 		zoxide \
 		eza \
@@ -111,6 +112,7 @@ function install_dnf() {
 		stow \
 		fd \
 		bat \
+		git-delta \
 		eza \
 		fzf \
 		zoxide \
@@ -149,6 +151,7 @@ function install_apt() {
 		ripgrep \
 		fd \
 		bat \
+		git-delta \
 		fzf \
 		zoxide \
 		eza \
@@ -212,6 +215,7 @@ function install_pacman() {
 		fzf \
 		zoxide \
 		bat \
+		git-delta \
 		eza \
 		tldr \
 		mise \
