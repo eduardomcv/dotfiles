@@ -24,8 +24,8 @@ panels). They share keys, themes and the prefix.
   borders. Splits get a hairline, and unfocused panes a `veil`. Keep new UI hidden until it's needed.
 - `mods/bare-line` is the status line at the bottom. It shows with several tabs or spaces or a zoomed pane, so only the
   person's own actions resize the terminal, never an agent. Its `watch` part sits in the `top` strip and
-  toggles it, because Herdr doesn't start a mod in a hidden block. Tabs carry the status of agents in this space;
-  agents in other spaces come after the tabs, clear of the toasts at the bottom right.
+  toggles it, because Herdr doesn't start a mod in a hidden block. Tabs show the status of their own agents, with the
+  same marks as the sidebar. The sidebar is the only global view of agents: don't show other spaces' agents elsewhere.
 - The `top` strip is 30px to hold the macOS window buttons, the sidebar toggle beside them and the Changes toggle on the right.
   Drag the window by it or by the line.
 - `panel` and `panel-body` keep the ids the prefix's `f` / `g` and `⌘⌥B` use.

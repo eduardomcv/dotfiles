@@ -1,9 +1,7 @@
 import { View, div, svg } from "gpui-kit";
 import { h_flex, ScrollHandle } from "gpui-base";
-import { agents, checking, layout, layoutOptions, openOverlay, panes, props, run, settings, spaces, theme, window } from "herdr";
+import { checking, layout, layoutOptions, openOverlay, panes, props, run, settings, spaces, theme, window } from "herdr";
 
-const URGENCY = ["blocked", "done", "working"];
-const SHOWN_ELSEWHERE = 2;
 // The three macOS window buttons and the gap after them, in unzoomed px.
 const LIGHTS_WIDTH = 64;
 
@@ -26,7 +24,6 @@ function tabLabel(tab, all) {
 }
 
 const stop = (_e, cx) => cx.stop_propagation();
-const spinner = (t) => svg("mods/workspace-chrome/spinner.svg").size(11).flex_none().text_color(t.working).spin(900);
 
 export default class BareLine extends View {
   init() {
@@ -73,8 +70,6 @@ export default class BareLine extends View {
 
   tab(t, tab, space, all) {
     const status = tab.status;
-    const fill = status === "blocked" ? t.blocked : tab.active ? t.accent : null;
-    const number = status === "done" ? t.done : t.muted;
     return h_flex().id(`tab-${tab.id}`).h_full().flex_none().gap(7).items_center()
       .text_color(tab.active ? t.foreground : t.muted)
       .hover((s) => s.text_color(t.foreground))
@@ -88,28 +83,15 @@ export default class BareLine extends View {
         openOverlay({ mod: "menu", kind: "popup", width: 200, props: { tab: "tab", target: { id: tab.id, space: space.id } } });
       })
       .child(div().h(18).min_w(18).px(4).flex().flex_none().items_center().justify_center()
-        .text_color(fill ? t.accent_foreground : number)
-        .when(Boolean(fill), (el) => el.bg(fill).font_semibold())
+        .when(tab.active, (el) => el.bg(t.accent).text_color(t.accent_foreground).font_semibold())
         .child(String(tab.index)))
       .child(div().max_w(220).truncate().child(tabLabel(tab, all)))
-      .when(status === "working", (el) => el.child(spinner(t)))
-      .when(status === "blocked", (el) => el.child(div().flex_none().text_color(t.blocked).child("needs you")))
-      .when(status === "done", (el) => el.child(div().flex_none().text_color(t.done).child("finished")));
-  }
-
-  // Agents in other spaces: tabs already carry the status of the ones in this space.
-  elsewhere(t, agent) {
-    const blocked = agent.status === "blocked";
-    return h_flex().id(`agent-${agent.address}`).h(18).px(blocked ? 6 : 0).gap(7).flex_none().items_center()
-      .text_color(blocked ? t.accent_foreground : t.muted)
-      .when(blocked, (el) => el.bg(t.blocked).font_semibold())
-      .when(!blocked, (el) => el.hover((s) => s.text_color(t.foreground)))
-      .on_mouse_down("left", stop)
-      .on_click(() => run("agent.focus", { terminal: agent.address }))
-      .child(div().max_w(180).truncate().child(agent.space_name))
-      .when(agent.status === "working", (el) => el.child(spinner(t)))
-      .when(blocked, (el) => el.child("needs you"))
-      .when(agent.status === "done", (el) => el.child(div().text_color(t.done).child("finished")));
+      // The same marks as the sidebar's agents list.
+      .when(status === "working", (el) => el.child(
+        svg("mods/workspace-chrome/spinner.svg").size(12).flex_none().text_color(t.working).spin(900)))
+      .when(status === "blocked", (el) => el.child(h_flex().h(18).px(6).flex_none().items_center().rounded(5)
+        .bg(t.blocked + "26").text_color(t.blocked).text_size(10.5).font_semibold().child("Needs you")))
+      .when(status === "done", (el) => el.child(div().size(6).flex_none().rounded(3).bg(t.done)));
   }
 
   render() {
@@ -124,9 +106,6 @@ export default class BareLine extends View {
       this.selected = tabs[active]?.id;
       if (active >= 0) this.scroll.scroll_to_item(active);
     }
-    const others = agents()
-      .filter((a) => a.space !== space?.id && URGENCY.includes(a.status))
-      .sort((a, b) => URGENCY.indexOf(a.status) - URGENCY.indexOf(b.status));
     const zoomed = tabs[active]?.zoomed ? tabs[active] : null;
 
     return h_flex().id("bare-line").size_full().px(14).gap(20).items_center()
@@ -146,11 +125,6 @@ export default class BareLine extends View {
         div().id("zoomed").flex_none().text_color(t.accent)
           .on_mouse_down("left", stop)
           .on_click(() => run("pane.zoom"))
-          .child(`maximized, ${(zoomed?.panes ?? 1) - 1} hidden`)))
-      .children(others.slice(0, SHOWN_ELSEWHERE).map((a) => this.elsewhere(t, a)))
-      .when(others.length > SHOWN_ELSEWHERE, (el) => el.child(
-        div().id("more").flex_none().on_mouse_down("left", stop)
-          .on_click(() => run("mod.open", { name: "picker" }))
-          .child(`+${others.length - SHOWN_ELSEWHERE}`)));
+          .child(`maximized, ${(zoomed?.panes ?? 1) - 1} hidden`)));
   }
 }
