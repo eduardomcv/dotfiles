@@ -1,5 +1,5 @@
 import { View, div, svg } from "gpui-kit";
-import { v_flex, h_flex, Scrollbar, ScrollHandle, VirtualListScrollHandle, v_virtual_list, h_resizable, resizable_panel } from "gpui-base";
+import { v_flex, h_flex, InputState, Input, Scrollbar, ScrollHandle, VirtualListScrollHandle, v_virtual_list, h_resizable, resizable_panel } from "gpui-base";
 import { spaces, panes, focused, exec, readTextFile, watchFolder, theme, settings, window, checking, run, shared, setShared } from "herdr";
 
 // The panels share data in one VM, but their host tasks belong to separate copies.
@@ -111,7 +111,7 @@ function untabSpans(spans) {
 }
 
 const SPLIT_MIN = 560, LIST_WIDTH = 260, TREE_ROW = 28;
-const PER_FOLDER = 500, TOTAL = 5000, MAX_TREES = 20;
+const PER_FOLDER = 500, TOTAL = 5000, MAX_TREES = 20, MAX_MATCHES = 200;
 const MAX_CHARS = 400000, MAX_LINE = 4000, MAX_SPANS = 200, MAX_PAINTED = 5000;
 
 const PAINT = `COLORTERM=truecolor exec bat --no-config --color=always --style=plain --paging=never --wrap=never --tabs=0 --line-range=:${MAX_PAINTED} --theme="$1" -- "$2"`;
@@ -138,6 +138,19 @@ export default class Files extends View {
     this.tree = null; this.rows = []; this.longest = 0; this.message = null;
     this.width = 0; this.listWidth = Number(localStorage.getItem("list.width")) || LIST_WIDTH;
     this.treeScroll = ScrollHandle.new(); this.scroll = VirtualListScrollHandle.new();
+    this.filter = "";
+    this.input = InputState.new({ placeholder: "Filter files" });
+    this.input.on("change", (_e, cx) => {
+      this.filter = this.input.value().trim().toLowerCase();
+      if (this.filter && this.tree && !this.tree.names) this.listNames(this.tree, cx);
+      cx.notify();
+    });
+    this.input.on("submit", (_e, cx) => {
+      const first = this.filter && this.matches()[0];
+      if (first) this.open(under(this.tree.root, first.path), null, cx);
+    });
+    this.input.on("focus", (_e, cx) => { this.typing = true; cx.notify(); });
+    this.input.on("blur", (_e, cx) => { this.typing = false; cx.notify(); });
     this.refresh(cx);
     cx.timer.every(500, cx => this.refreshIfDue(cx));
   }
@@ -253,6 +266,8 @@ export default class Files extends View {
         }
         cx.notify();
         if (tree.file && !request.visiting) this.load(cx);
+        tree.names = null;
+        if (this.filter) this.listNames(tree, cx);
         const marks = {};
         let covered = dirtyAtListing;
         if (repo) {
@@ -281,6 +296,38 @@ export default class Files extends View {
         cx.notify();
       }
     });
+  }
+
+  // Every file git doesn't ignore. Outside a repo only the open folders are searched: the root can be all of $HOME.
+  listNames(tree, cx) {
+    const names = tree.names = [...tree.entries].flatMap(([folder, entries]) => entries.filter(e => !e.dir).map(e => folder ? `${folder}/${e.name}` : e.name));
+    cx.spawn(async cx => {
+      const r = await exec("git", ["ls-files", "--cached", "--others", "--exclude-standard", "--deduplicate", "-z"], { cwd: tree.root, on: tree.on }).catch(() => null);
+      if (r?.code !== 0 || tree.names !== names) return;
+      tree.names = r.stdout.split("\0").filter(Boolean);
+      cx.notify();
+    });
+  }
+
+  // Paths with every word of the filter, those with all of them in the file name first.
+  matches() {
+    const words = this.filter.split(/\s+/), named = [], rest = [];
+    for (const path of this.tree?.names ?? []) {
+      const lower = path.toLowerCase();
+      if (!words.every(word => lower.includes(word))) continue;
+      const name = lower.slice(lower.lastIndexOf("/") + 1);
+      (words.every(word => name.includes(word)) ? named : rest).push(path);
+      if (named.length >= MAX_MATCHES) break;
+    }
+    return [...named, ...rest].slice(0, MAX_MATCHES).map(path => {
+      const at = path.lastIndexOf("/");
+      return { path, name: path.slice(at + 1), folder: path.slice(0, Math.max(0, at)), dir: false, depth: 0 };
+    });
+  }
+
+  edit() {
+    const { root, file, line } = this.tree;
+    run("tab.new", { folder: root, argv: ["nvim", ...(line ? [`+${line}`] : []), file] });
   }
 
   toggle(path, cx) {
@@ -387,21 +434,24 @@ export default class Files extends View {
     return mark === "A" ? t.ansi2 : mark === "D" || mark === "U" ? t.ansi1 : t.blocked;
   }
 
-  treeRow({ name, dir, path, depth }, t) {
+  treeRow({ name, dir, path, depth, folder }, t) {
     const tree = this.tree, file = under(tree.root, path), mark = tree.marks[path];
     return h_flex().id(`file-${path}`).h(TREE_ROW).flex_none().pl(8 + depth * 14).pr(8).gap(7).items_center().rounded(7).cursor_pointer()
       .when(tree.file === file, e => e.bg(t.selected)).hover(s => s.bg(t.hover))
+      .drag_paths([file], { on: tree.on })
       .on_click((_e, cx) => dir ? this.toggle(path, cx) : this.open(file, null, cx))
       .child(dir ? svg(`mods/files/chevron-${tree.folders.has(path) ? "down" : "right"}.svg`).size(12).flex_none().text_color(t.dim) : div().w(12).flex_none())
       .child(svg(`mods/files/${dir ? "folder" : "file"}.svg`).size(14).flex_none().text_color(t.muted))
-      .child(div().flex_1().min_w(0).truncate().child(name))
+      .child(folder === undefined
+        ? div().flex_1().min_w(0).truncate().child(name)
+        : h_flex().flex_1().min_w(0).gap(6).child(div().flex_none().max_w_full().truncate().child(name)).child(div().flex_1().min_w(0).text_size(11).text_color(t.dim).truncate().child(folder)))
       .when(Boolean(mark), e => e.child(div().flex_none().text_size(11).text_color(this.markColor(mark, t)).child(mark)));
   }
 
   fileTree(rows, t) {
     return v_flex().id("files-tree").absolute().inset_0().overflow_y_scroll().track_scroll(this.treeScroll).p(6)
       .children(rows.map(row => this.treeRow(row, t)))
-      .when(Boolean(this.error) || !rows.length, e => e.child(div().p(8).text_color(t.dim).child(this.error || (this.loading ? "Loading files…" : this.tree ? "No files" : "No folder"))))
+      .when(Boolean(this.error) || !rows.length, e => e.child(div().p(8).text_color(t.dim).child(this.error || (this.loading ? "Loading files…" : this.filter ? "No matches" : this.tree ? "No files" : "No folder"))))
       .when(Boolean(this.tree?.limited), e => e.child(div().p(8).text_size(11).text_color(t.dim).child(`Showing up to ${PER_FOLDER} entries per folder and ${TOTAL} in total`)));
   }
 
@@ -411,7 +461,8 @@ export default class Files extends View {
       .child(div().flex_1().min_w(0).truncate().text_color(t.muted).child(path ?? file))
       .when(Boolean(mark), e => e
         .child(div().flex_none().text_size(11).text_color(this.markColor(mark, t)).child(mark))
-        .child(this.action("diff", "View diff", t, () => this.viewDiff())));
+        .child(this.action("diff", "View diff", t, () => this.viewDiff())))
+      .child(this.action("edit", "Edit", t, () => this.edit()));
   }
 
   action(id, label, t, run) {
@@ -457,15 +508,23 @@ export default class Files extends View {
     }
     if (this.tree?.file && this.dark !== undefined && this.dark !== settings().dark) { this.dark = settings().dark; this.load(cx); }
 
-    const t = theme(), size = settings().font_size, rows = this.visible();
+    const t = theme(), size = settings().font_size, rows = this.filter ? this.matches() : this.visible();
     const name = this.tree?.root.split("/").pop() ?? "";
     if (!checking() && shared("files.root") !== name) setShared("files.root", name);
-    if (this.reveal) {
+    if (this.reveal && !this.filter) {
       const at = rows.findIndex(row => row.path === this.reveal);
       if (at >= 0) { this.treeScroll.scroll_to_item(at); this.reveal = null; }
     }
     const split = !this.width || this.width >= SPLIT_MIN;
-    const tree = () => [this.fileTree(rows, t), Scrollbar.vertical("files-tree").absolute().inset_0()];
+    const tree = () => v_flex().size_full().min_h(0)
+      .child(div().id("files-filter").flex_none().h(28).mt(6).mx(6).px(8).flex().items_center().rounded(7).border_1().border_color(this.typing ? t.accent : t.border).cursor_text()
+        .on_key_down((e, cx) => {
+          if (e.key !== "escape") return;
+          cx.stop_propagation();
+          this.input.set_value(""); this.filter = ""; this.input.blur(); cx.notify();
+        })
+        .child(Input.new(this.input).h_full().text_size(12).text_color(t.foreground)))
+      .child(div().flex_1().min_h(0).relative().child(this.fileTree(rows, t)).child(Scrollbar.vertical("files-tree").absolute().inset_0()));
     return v_flex().id("files").on_size_change(({ width }, cx) => {
       const before = this.width; this.width = width / settings().zoom;
       if (!before || (before >= SPLIT_MIN) !== (this.width >= SPLIT_MIN)) cx.notify();
@@ -473,10 +532,10 @@ export default class Files extends View {
       .child(split
         ? div().flex_1().min_h(0).relative().child(div().absolute().inset_0().child(h_resizable("files-split").size_full()
           .on_resize(([list]) => { this.listWidth = Math.round(list); localStorage.setItem("list.width", String(this.listWidth)); })
-          .child(resizable_panel().size(this.listWidth).size_range(140, 600).child(div().size_full().relative().border_r(1).border_color(t.border).children(tree())))
+          .child(resizable_panel().size(this.listWidth).size_range(140, 600).child(div().size_full().relative().border_r(1).border_color(t.border).child(tree())))
           .child(resizable_panel().size_range(240).child(v_flex().size_full().min_w(0).child(this.preview(t, size))))))
         : v_flex().flex_1().min_h(0)
-          .child(div().flex_1().min_h(44).relative().children(tree()))
+          .child(div().flex_1().min_h(80).child(tree()))
           .when(Boolean(this.tree?.file), e => e.child(v_flex().flex_1().min_h(0).border_t(1).border_color(t.border).child(this.preview(t, size)))));
   }
 }
