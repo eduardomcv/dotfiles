@@ -1,6 +1,6 @@
 import { View, div, svg } from "gpui-kit";
 import { h_flex, ScrollHandle } from "gpui-base";
-import { checking, layout, layoutOptions, openOverlay, panes, props, run, settings, spaces, theme, window } from "herdr";
+import { checking, layout, layoutOptions, nextCommand, openOverlay, panes, props, run, settings, spaces, theme, window } from "herdr";
 
 // The three macOS window buttons and the gap after them, in unzoomed px.
 const LIGHTS_WIDTH = 64;
@@ -23,11 +23,30 @@ function tabLabel(tab, all) {
   return lead?.program?.name ?? "terminal";
 }
 
+const shownPanel = (root) => {
+  const panel = findNode(root, "panel");
+  return panel && !panel.hidden ? findNode(root, "panel-body")?.active : null;
+};
+
+function togglePanel(child) {
+  if (shownPanel(layout()) === child) return run("layout.hide", { id: "panel" });
+  run("layout.select", { stack: "panel-body", child });
+  run("layout.show", { id: "panel" });
+}
+
 const stop = (_e, cx) => cx.stop_propagation();
 
 export default class BareLine extends View {
-  init() {
+  init(_props, cx) {
     this.scroll = ScrollHandle.new();
+    if (props()?.part !== "watch" || checking()) return;
+    // keys.json: "bare-line.changes" and "bare-line.files".
+    cx.spawn(async () => {
+      for (;;) {
+        const command = await nextCommand();
+        if (command === "changes" || command === "files") togglePanel(command);
+      }
+    });
   }
 
   // The top strip. It also toggles the line, since a hidden block isn't started, so the line can't show itself.
@@ -45,17 +64,14 @@ export default class BareLine extends View {
     const w = window();
     const lights = w?.platform === "macos" && !w.fullscreen ? (root?.traffic_lights?.[0] ?? 0) + LIGHTS_WIDTH : 0;
     const sidebar = findNode(root, "sidebar");
-    const panel = findNode(root, "panel");
+    const panel = shownPanel(root);
     const sidebarOpen = Boolean(sidebar) && !sidebar.hidden;
-    const changesOpen = Boolean(panel) && !panel.hidden && findNode(root, "panel-body")?.active === "changes";
     return h_flex().size_full().pr(10).pl(Math.max(10, lights / (settings().zoom ?? 1))).items_center().justify_between()
       .child(this.toggle(t, "sidebar", "mods/workspace-chrome/sidebar.svg", "spaces and agents", sidebarOpen,
         () => run("layout.toggle", { id: "sidebar" })))
-      .child(this.toggle(t, "changes", "mods/my-changes/changes.svg", "changes", changesOpen, () => {
-        if (changesOpen) return run("layout.hide", { id: "panel" });
-        run("layout.select", { stack: "panel-body", child: "changes" });
-        run("layout.show", { id: "panel" });
-      }));
+      .child(h_flex().gap(4)
+        .child(this.toggle(t, "files", "mods/files/file.svg", "files", panel === "files", () => togglePanel("files")))
+        .child(this.toggle(t, "changes", "mods/my-changes/changes.svg", "changes", panel === "changes", () => togglePanel("changes"))));
   }
 
   toggle(t, id, icon, name, open, action) {
