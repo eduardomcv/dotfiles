@@ -1,9 +1,10 @@
-import { View, div, svg } from "gpui-kit";
+import { View, div, svg, image, PathBuilder, Background } from "gpui-kit";
 import { h_flex, ScrollHandle } from "gpui-base";
-import { checking, layout, layoutOptions, nextCommand, openOverlay, panes, props, run, settings, spaces, theme, window } from "herdr";
+import { checking, home, layout, nextCommand, openOverlay, panes, props, run, settings, shared, spaces, theme, window } from "herdr";
 
 // The three macOS window buttons and the gap after them, in unzoomed px.
 const LIGHTS_WIDTH = 64;
+const TAB_GAP = 4;
 
 const findNode = (node, id) =>
   node?.id === id ? node : (node?.children ?? []).reduce((found, child) => found ?? findNode(child, id), null);
@@ -11,16 +12,25 @@ const findNode = (node, id) =>
 // Drops the status glyph agents put in front of their title.
 const clean = (title) => (title ?? "").replace(/^[^\p{L}\p{N}~/]+/u, "").trim();
 
-function tabLabel(tab, all) {
-  if (tab.named) return tab.name;
+function leadPane(tab, all) {
   const mine = all.filter((p) => p.tab === tab.id);
-  const lead = mine.find((p) => p.program?.agent) ?? mine.find((p) => p.focused) ?? mine[0];
+  return mine.find((p) => p.program?.agent) ?? mine.find((p) => p.focused) ?? mine[0];
+}
+
+function tabLabel(tab, lead) {
+  if (tab.named) return tab.name;
   if (lead?.program?.agent) {
     const title = clean(lead.title);
     if (title && title !== lead.terminal && !/^[~/]/.test(title)) return title;
   }
   if (lead?.program?.shell) return lead.cwd?.split("/").filter(Boolean).pop() ?? lead.program.name;
   return lead?.program?.name ?? "terminal";
+}
+
+function tabTooltip(label, lead) {
+  const title = clean(lead?.title);
+  const cwd = lead?.cwd?.replace(home(), "~");
+  return [...new Set([label, title, cwd, lead?.branch])].filter(Boolean).join(" · ");
 }
 
 const shownPanel = (root) => {
@@ -39,7 +49,11 @@ const stop = (_e, cx) => cx.stop_propagation();
 export default class BareLine extends View {
   init(_props, cx) {
     this.scroll = ScrollHandle.new();
-    if (props()?.part !== "watch" || checking()) return;
+    this.widths = new Map();
+    this.hidden = { left: [], right: [] };
+    this.pressed = this.over = this.hovered = null;
+    this.follow = true; // keep the active tab in view, until the person scrolls away
+    if (props()?.part === "sidebar" || checking()) return;
     // keys.json: "bare-line.changes" and "bare-line.files".
     cx.spawn(async () => {
       for (;;) {
@@ -47,31 +61,6 @@ export default class BareLine extends View {
         if (command === "changes" || command === "files") togglePanel(command);
       }
     });
-  }
-
-  // The top strip. It also toggles the line, since a hidden block isn't started, so the line can't show itself.
-  watch() {
-    const all = spaces();
-    const tabs = all.find((s) => s.active)?.tabs ?? [];
-    const wanted = layoutOptions().line === "always" || all.length > 1 || tabs.length > 1 || tabs.some((x) => x.active && x.zoomed);
-    const root = layout();
-    const line = findNode(root, "line");
-    if (line && !checking() && Boolean(line.hidden) === wanted) run(wanted ? "layout.show" : "layout.hide", { id: "line" });
-    return this.bar(theme(), root);
-  }
-
-  bar(t, root) {
-    const w = window();
-    const lights = w?.platform === "macos" && !w.fullscreen ? (root?.traffic_lights?.[0] ?? 0) + LIGHTS_WIDTH : 0;
-    const sidebar = findNode(root, "sidebar");
-    const panel = shownPanel(root);
-    const sidebarOpen = Boolean(sidebar) && !sidebar.hidden;
-    return h_flex().size_full().pr(10).pl(Math.max(10, lights / (settings().zoom ?? 1))).items_center().justify_between()
-      .child(this.toggle(t, "sidebar", "mods/workspace-chrome/sidebar.svg", "spaces and agents", sidebarOpen,
-        () => run("layout.toggle", { id: "sidebar" })))
-      .child(h_flex().gap(4)
-        .child(this.toggle(t, "files", "mods/files/file.svg", "files", panel === "files", () => togglePanel("files")))
-        .child(this.toggle(t, "changes", "mods/my-changes/changes.svg", "changes", panel === "changes", () => togglePanel("changes"))));
   }
 
   toggle(t, id, icon, name, open, action) {
@@ -84,49 +73,178 @@ export default class BareLine extends View {
       .child(svg(icon).size(15));
   }
 
-  tab(t, tab, space, all) {
-    const status = tab.status;
-    return h_flex().id(`tab-${tab.id}`).h_full().flex_none().gap(7).items_center()
+  // Beside the window buttons, so it stays put when the sidebar opens under it.
+  sidebarToggle(t, root, open) {
+    const w = window();
+    const lights = w?.platform === "macos" && !w.fullscreen ? (root?.traffic_lights?.[0] ?? 0) + LIGHTS_WIDTH : 0;
+    return div().flex_none().pl(Math.max(10, lights / (settings().zoom ?? 1)))
+      .child(this.toggle(t, "sidebar", "mods/workspace-chrome/sidebar.svg", "spaces and agents", open,
+        () => run("layout.toggle", { id: "sidebar" })));
+  }
+
+  // The scroll position only settles after layout, so look a moment later.
+  measure(cx) {
+    if (this.measuring) return;
+    this.measuring = cx.timer.after(30, (cx) => {
+      this.measuring = null;
+      const next = this.outOfView();
+      if (`${next.left}|${next.right}` === `${this.hidden.left}|${this.hidden.right}`) return;
+      this.hidden = next;
+      cx.notify();
+    });
+  }
+
+  outOfView() {
+    const start = this.scroll.offset().x;
+    const end = start + this.scroll.viewport_size().width;
+    const left = [], right = [];
+    if (end <= start) return { left, right };
+    let x = 0;
+    for (const id of this.order ?? []) {
+      const width = this.widths.get(id) ?? 0;
+      if (x < start - 1) left.push(id);
+      else if (x + width > end + 1) right.push(id);
+      x += width + TAB_GAP;
+    }
+    return { left, right };
+  }
+
+  cancelDrag(cx) {
+    if (this.pressed === null) return;
+    this.pressed = this.over = null;
+    cx.notify();
+  }
+
+  // One slot for the number, the agent's status or the program, so tabs keep their width.
+  mark(t, tab, program, numbers) {
+    const slot = h_flex().size(16).flex_none().items_center().justify_center();
+    if (numbers) return slot.text_color(t.accent).font_semibold().child(String(tab.index));
+    // The same marks as the sidebar's compact agents list.
+    if (tab.status === "working") return slot.child(svg("mods/workspace-chrome/spinner.svg").size(12).text_color(t.working).spin(900));
+    if (tab.status === "blocked") return slot.rounded(5).bg(t.blocked + "26").text_color(t.blocked).text_size(10.5).font_semibold().child("!");
+    if (tab.status === "done") return slot.child(div().size(7).rounded_full().bg(t.done));
+    if (!program?.icon) return slot.child(svg("mods/workspace-chrome/terminal.svg").size(14));
+    return slot.child(program.tint ? svg(program.icon).size(14) : image(program.icon).size(14).opacity(tab.active ? 1 : 0.7));
+  }
+
+  tab(t, tab, at, tabs, space, all, numbers) {
+    const lead = leadPane(tab, all);
+    const label = tabLabel(tab, lead);
+    const hovered = this.hovered === tab.id;
+    const from = tabs.findIndex((x) => x.id === this.pressed);
+    const target = from >= 0 && from !== at && this.over === tab.id;
+    const zoomed = tab.zoomed ? all.find((p) => p.tab === tab.id && p.zoomed) : null;
+    return h_flex().id(`tab-${tab.id}`).relative().h(24).pl(7).pr(5).gap(6).flex_none().items_center().rounded(6)
       .text_color(tab.active ? t.foreground : t.muted)
-      .hover((s) => s.text_color(t.foreground))
+      .when(tab.active, (el) => el.bg(t.selected))
+      .when(!tab.active, (el) => el.hover((s) => s.bg(t.hover).text_color(t.foreground)))
+      .when(from === at && this.over !== tab.id, (el) => el.opacity(0.5))
+      .tooltip(tabTooltip(label, lead))
+      .on_size_change(({ width }, cx) => {
+        this.widths.set(tab.id, width / (settings().zoom ?? 1));
+        this.measure(cx);
+      })
+      .on_hover((over, cx) => {
+        if (over) this.hovered = tab.id;
+        else if (this.hovered === tab.id) this.hovered = null;
+        cx.notify();
+      })
       .on_mouse_down("left", (e, cx) => {
         cx.stop_propagation();
-        run(e.click_count === 2 ? "tab.rename" : "tab.select", { id: tab.id });
+        if (e.click_count === 2) return run("tab.rename", { id: tab.id });
+        this.pressed = this.over = tab.id;
+        run("tab.select", { id: tab.id });
+      })
+      .on_mouse_move((_e, cx) => {
+        if (this.pressed === null || this.over === tab.id) return;
+        this.over = tab.id;
+        cx.notify();
+      })
+      .on_mouse_up("left", (_e, cx) => {
+        if (target) run("tab.move", { id: this.pressed, index: at + 1 });
+        this.cancelDrag(cx);
       })
       .on_mouse_down("middle", () => run("tab.close", { id: tab.id }))
       .on_mouse_down("right", (_e, cx) => {
         cx.stop_propagation();
         openOverlay({ mod: "menu", kind: "popup", width: 200, props: { tab: "tab", target: { id: tab.id, space: space.id } } });
       })
-      .child(div().h(18).min_w(18).px(4).flex().flex_none().items_center().justify_center()
-        .when(tab.active, (el) => el.bg(t.accent).text_color(t.accent_foreground).font_semibold())
-        .child(String(tab.index)))
-      .child(div().max_w(220).truncate().child(tabLabel(tab, all)))
-      // The same marks as the sidebar's agents list.
-      .when(status === "working", (el) => el.child(
-        svg("mods/workspace-chrome/spinner.svg").size(12).flex_none().text_color(t.working).spin(900)))
-      .when(status === "blocked", (el) => el.child(h_flex().h(18).px(6).flex_none().items_center().rounded(5)
-        .bg(t.blocked + "26").text_color(t.blocked).text_size(10.5).font_semibold().child("Needs you")))
-      .when(status === "done", (el) => el.child(div().size(6).flex_none().rounded(3).bg(t.done)));
+      .child(this.mark(t, tab, lead?.program, numbers))
+      .child(div().max_w(200).truncate().child(label))
+      .when(Boolean(zoomed), (el) => el.child(
+        div().id(`zoom-${tab.id}`).flex_none().text_color(t.accent)
+          .accessibility_label("Restore panes").tooltip("Restore panes")
+          .on_mouse_down("left", stop).on_click(() => run("pane.zoom", { pane: zoomed.pane }))
+          .child(svg("mods/pane/unzoom.svg").size(12))))
+      .child(h_flex().size(16).flex_none().items_center().justify_center()
+        .when(!hovered && tab.panes > 1, (el) => el.text_size(11).text_color(t.dim).child(String(tab.panes)))
+        .when(hovered, (el) => el.child(
+          div().id(`close-${tab.id}`).size(16).flex().items_center().justify_center().rounded(4).text_color(t.muted)
+            .hover((s) => s.bg(t.hover).text_color(t.foreground))
+            .accessibility_label("Close tab").tooltip("Close tab")
+            .on_mouse_down("left", stop).on_click(() => run("tab.close", { id: tab.id }))
+            .child(svg("mods/pane/close.svg").size(11)))))
+      .when(target, (el) => el.child(div().absolute().top(3).bottom(3).w(2).bg(t.accent)
+        .when(from < at, (line) => line.right(0)).when(from > at, (line) => line.left(0))));
   }
 
-  render() {
-    if (props()?.part === "watch") return this.watch();
+  // How many tabs are out of view on that side. The list it opens is the Personal tab bar's.
+  more(t, side, ids) {
+    if (!ids.length) return div().px(5).text_size(12).text_color(t.dim).opacity(0.5).child(side === "left" ? "‹" : "›");
+    const label = `${ids.length} more tab${ids.length === 1 ? "" : "s"}`;
+    return div().id(`more-${side}`).flex_none().px(5).h(22).flex().items_center().rounded(4).text_size(12)
+      .hover((s) => s.bg(t.hover).text_color(t.foreground)).accessibility_label(label).tooltip(label)
+      .on_mouse_down("left", stop)
+      .on_click(() => openOverlay({ mod: "my-tabs", kind: "popup", width: 220, height: Math.min(310, ids.length * 31 + 10), props: { hidden: ids } }))
+      .child(side === "left" ? `‹ ${ids.length}` : `${ids.length} ›`);
+  }
+
+  fade(t, side) {
+    const rect = PathBuilder.fill().move_to("0%", "0%").line_to("100%", "0%").line_to("100%", "100%").line_to("0%", "100%").close().build();
+    const paint = Background.linear_gradient(side === "left" ? 270 : 90, `${t.background}00`, t.background);
+    return div().absolute().top(0).h_full().w(28).when(side === "left", (el) => el.left(0)).when(side === "right", (el) => el.right(0))
+      .child(globalThis.window.paint_path(rect, paint).absolute().top(0).left(0).size_full());
+  }
+
+  render(cx) {
     const t = theme();
+    const root = layout();
+    if (props()?.part === "sidebar") return h_flex().size_full().items_center().child(this.sidebarToggle(t, root, true));
+
     const all = spaces();
     const allPanes = panes();
     const space = all.find((s) => s.active);
     const tabs = space?.tabs ?? [];
     const active = tabs.findIndex((x) => x.active);
-    if (tabs[active]?.id !== this.selected) {
-      this.selected = tabs[active]?.id;
-      if (active >= 0) this.scroll.scroll_to_item(active);
-    }
-    const zoomed = tabs[active]?.zoomed ? tabs[active] : null;
+    // A lone tab says nothing the terminal doesn't, unless panes are hidden behind a zoom.
+    const shown = tabs.length > 1 || tabs[active]?.zoomed ? tabs : [];
+    const sidebar = findNode(root, "sidebar");
+    const sidebarOpen = Boolean(sidebar) && !sidebar.hidden;
+    const panel = shownPanel(root);
 
-    return h_flex().id("bare-line").size_full().px(14).gap(20).items_center()
-      .bg(t.background).text_size(settings().font_size ?? 14).text_color(t.muted)
-      .when(all.length > 1 && Boolean(space), (el) => el.child(
+    this.order = shown.map((x) => x.id);
+    const ids = new Set(this.order);
+    for (const id of this.widths.keys()) if (!ids.has(id)) this.widths.delete(id);
+    const shape = `${this.order}|${tabs[active]?.id}`;
+    if (shape !== this.shape) {
+      this.shape = shape;
+      this.follow = true;
+      if (shown.length) this.scroll.scroll_to_item(active);
+      this.measure(cx);
+    }
+    const left = this.hidden.left.filter((id) => ids.has(id));
+    const right = this.hidden.right.filter((id) => ids.has(id));
+    const overflows = left.length + right.length > 0;
+    const numbers = shared("prefix.open") === true;
+
+    return h_flex().id("bare-line").size_full().min_w(0).pr(10).gap(8).items_center().text_size(13).text_color(t.muted)
+      .on_window_mouse_move((e, cx) => {
+        if (e.pressed_button !== "left") this.cancelDrag(cx);
+      })
+      .when(!sidebarOpen, (el) => el.child(this.sidebarToggle(t, root, false)))
+      .when(sidebarOpen, (el) => el.pl(10))
+      // The open sidebar already marks the space.
+      .when(!sidebarOpen && all.length > 1 && Boolean(space), (el) => el.child(
         div().id("space").flex_none().max_w(200).truncate().text_color(t.accent)
           .on_mouse_down("left", stop)
           .on_click(() => run("mod.open", { name: "picker" }))
@@ -135,12 +253,25 @@ export default class BareLine extends View {
             openOverlay({ mod: "menu", kind: "popup", width: 216, props: { tab: "space", target: { id: space.id } } });
           })
           .child(space?.name ?? "")))
-      .child(h_flex().id("tabs").flex_initial().min_w(0).h_full().gap(20).overflow_x_scroll().track_scroll(this.scroll)
-        .children(tabs.map((tab) => this.tab(t, tab, space, allPanes))))
-      .when(Boolean(zoomed), (el) => el.child(
-        div().id("zoomed").flex_none().text_color(t.accent)
-          .on_mouse_down("left", stop)
-          .on_click(() => run("pane.zoom"))
-          .child(`maximized, ${(zoomed?.panes ?? 1) - 1} hidden`)));
+      // Both slots stay while anything is out of view: the tabs don't move as the counts change during a scroll.
+      .when(overflows, (el) => el.child(h_flex().w(34).flex_none().justify_center().child(this.more(t, "left", left))))
+      .child(div().relative().flex_initial().min_w(0).h_full()
+        .child(h_flex().id("tabs").h_full().gap(TAB_GAP).items_center().overflow_x_scroll().track_scroll(this.scroll)
+          .on_size_change((_size, cx) => {
+            if (shown.length && this.follow) this.scroll.scroll_to_item(active);
+            this.measure(cx);
+          })
+          .on_scroll_wheel((_e, cx) => {
+            this.follow = false;
+            this.measure(cx);
+          })
+          .children(shown.map((tab, at) => this.tab(t, tab, at, tabs, space, allPanes, numbers))))
+        .when(left.length > 0, (el) => el.child(this.fade(t, "left")))
+        .when(right.length > 0, (el) => el.child(this.fade(t, "right"))))
+      .when(overflows, (el) => el.child(h_flex().w(34).flex_none().justify_center().child(this.more(t, "right", right))))
+      .child(div().flex_1())
+      .child(h_flex().gap(4).flex_none()
+        .child(this.toggle(t, "files", "mods/files/file.svg", "files", panel === "files", () => togglePanel("files")))
+        .child(this.toggle(t, "changes", "mods/my-changes/changes.svg", "changes", panel === "changes", () => togglePanel("changes"))));
   }
 }

@@ -22,17 +22,18 @@ panels). They share keys, themes and the prefix.
 
 - `layouts/bare.json` is an original layout, not a clone. The terminal fills the window: no pane headers or
   borders. Splits get a hairline, and unfocused panes a `veil`. Keep new UI hidden until it's needed.
-- `mods/bare-line` is the status line at the bottom. It shows with several tabs or spaces or a zoomed pane, so only the
-  person's own actions resize the terminal, never an agent. Its `watch` part sits in the `top` strip and
-  toggles it, because Herdr doesn't start a mod in a hidden block. Tabs show the status of their own agents, with the
-  same marks as the sidebar. The sidebar is the only global view of agents: don't show other spaces' agents elsewhere.
-- The `top` strip is 30px to hold the macOS window buttons, the sidebar toggle beside them, and the
-  Files and Changes toggles on the right (`⌘G` for Changes, delivered to `bare-line` as a mod command).
-  Drag the window by it or by the line.
+- `mods/bare-line` draws the 30px strip at the top of `space`: the tabs, and the Files and Changes toggles on the right
+  (`⌘G` for Changes, delivered to `bare-line` as a mod command). The strip is always there, so tabs never resize the
+  terminal. Tabs show only when there are several or a pane is zoomed. Drag the window by its empty part.
+- A tab's first slot holds its program's icon, or its own agents' status with the sidebar's compact marks, or its number
+  while the prefix is open (`mods/prefix` sets the shared `prefix.open`). Slots have fixed widths so tabs don't shift.
+  The list behind the overflow counts is the popup of `mods/my-tabs`.
+- The sidebar is the only global view of agents: don't show other spaces' agents elsewhere.
 - `panel` and `panel-body` keep the ids the prefix's `f` / `g` and `⌘⌥B` use.
-- `sidebar` is global, so it runs the full height; the status line sits in `space` beside it, since tabs belong to a
-  space. It starts hidden (`⌘B`) and holds the `spaces` and `agents` parts of `mods/my-sidebar`. Its `min` of 200 keeps
-  it above the width where that mod folds to a rail.
+- `sidebar` is global and tabs belong to a space, so it is a full-height column beside `space`, never under the tabs. Its
+  `sidebar-top` holds the macOS window buttons and the toggle; while it is hidden, the strip makes room for both. It
+  starts hidden (`⌘B`) and holds the `spaces` and `agents` parts of `mods/my-sidebar`. Its `min` of 200 keeps it above
+  the width where that mod folds to a rail.
 
 ### Personal
 

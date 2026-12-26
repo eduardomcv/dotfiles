@@ -1,6 +1,6 @@
 import { View, div } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";
-import { agents, checking, closeOverlay, focused, layout, notify, openOverlay, panes, props, run, theme } from "herdr";
+import { agents, checking, closeOverlay, focused, layout, notify, openOverlay, panes, props, run, setShared, theme } from "herdr";
 
 const sendKey = (keys) => (terminal) => run("terminal.send_key", { keys, terminal });
 const command = (name, args = {}) => () => run(name, args);
@@ -84,10 +84,16 @@ export default class Prefix extends View {
     this.handle = cx.focus_handle();
     this.handle.focus();
     this.hints = checking();
+    // Bare's tabs show their numbers while this is open.
+    if (!checking()) setShared("prefix.open", true);
     cx.timer.after(HINT_DELAY, (cx) => {
       this.hints = true;
       cx.notify();
     });
+  }
+
+  async close() {
+    setShared("prefix.open", false);
   }
 
   press(e) {
