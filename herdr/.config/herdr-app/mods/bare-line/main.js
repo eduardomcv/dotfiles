@@ -54,11 +54,10 @@ export default class BareLine extends View {
     this.pressed = this.over = this.hovered = null;
     this.follow = true; // keep the active tab in view, until the person scrolls away
     if (props()?.part === "sidebar" || checking()) return;
-    // keys.json: "bare-line.changes" and "bare-line.files".
+    // keys.json: "bare-line.changes".
     cx.spawn(async () => {
       for (;;) {
-        const command = await nextCommand();
-        if (command === "changes" || command === "files") togglePanel(command);
+        if (await nextCommand() === "changes") togglePanel("changes");
       }
     });
   }
@@ -270,8 +269,6 @@ export default class BareLine extends View {
         .when(right.length > 0, (el) => el.child(this.fade(t, "right"))))
       .when(overflows, (el) => el.child(h_flex().w(34).flex_none().justify_center().child(this.more(t, "right", right))))
       .child(div().flex_1())
-      .child(h_flex().gap(4).flex_none()
-        .child(this.toggle(t, "files", "mods/files/file.svg", "files", panel === "files", () => togglePanel("files")))
-        .child(this.toggle(t, "changes", "mods/my-changes/changes.svg", "changes", panel === "changes", () => togglePanel("changes"))));
+      .child(this.toggle(t, "changes", "mods/my-changes/changes.svg", "changes", panel === "changes", () => togglePanel("changes")));
   }
 }
