@@ -33,8 +33,8 @@ Herdr ships.
 - `panel` and `panel-body` keep the ids the prefix's `f` / `g` and `⌘⌥B` use.
 - `sidebar` is global and tabs belong to a space, so it is a full-height column beside `space`, never under the tabs. Its
   `sidebar-top` holds the macOS window buttons and the toggle; while it is hidden, the strip makes room for both. It
-  starts hidden (`⌘B`) and holds the `spaces` and `agents` parts of `mods/my-sidebar`. Its `min` of 200 keeps it above
-  the width where that mod folds to a rail.
+  starts hidden (`⌘B`) and holds the `spaces` and `agents` parts of `mods/my-sidebar`. Its `min` is 200
+  because that mod has no narrow version.
 
 ### Mods and themes
 
@@ -44,9 +44,10 @@ The cloned mods below are never updated by Herdr; after an upgrade, diff each ag
   It needs a block in the layout to run, which is why it sits in `top`.
 - `mods/my-changes` is a clone of the shipped `changes`. It puts the file list beside the diff (stacked below 560px) and
   colors diffs with `bat`, using its built-in Catppuccin themes rather than Herdr's. Without `bat`, diffs stay plain.
-- `mods/my-sidebar` is a clone of the shipped `sheet-side`. `bare` uses only its `spaces` and `agents` parts, not `top`
-  and `foot`.
-- `mods/my-tabs` is a clone of the shipped `sheet-tabs`. `bare` uses only its popup, not the tab bar.
+- `mods/my-sidebar` is a clone of the shipped `sheet-side`. Only the `spaces` and `agents` parts and
+  the space menu are left; the top row, footer, machines menu and collapsed rail were removed.
+- `mods/my-tabs` is a clone of the shipped `sheet-tabs`. Only the popup listing hidden tabs is left;
+  `bare-line` opens it.
 - Look lives in `settings.json` and the Catppuccin themes (`themes/catppuccin-{mocha,latte}.json`), with agent
   status colors (`working`, `blocked`, `done`) set in each theme's `colors`.
 
