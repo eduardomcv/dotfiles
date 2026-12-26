@@ -1,6 +1,6 @@
 import { View, div } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";
-import { closeOverlay, focused, layout, openOverlay, props, run, theme } from "herdr";
+import { agents, checking, closeOverlay, focused, layout, notify, openOverlay, panes, props, run, theme } from "herdr";
 
 const sendKey = (keys) => (terminal) => run("terminal.send_key", { keys, terminal });
 const command = (name, args = {}) => () => run(name, args);
@@ -20,6 +20,20 @@ const togglePanel = (child) => () => {
   }
 };
 
+const URGENCY = ["blocked", "done", "working", "idle"];
+const urgentAgent = () => {
+  const [agent] = agents()
+    .filter((a) => !a.focused)
+    .sort((a, b) => URGENCY.indexOf(a.status) - URGENCY.indexOf(b.status));
+  if (agent) run("agent.focus", { terminal: agent.address });
+};
+
+// Herdr ignores a zoom on a lone pane without saying so.
+const zoom = () => {
+  if (panes().filter((p) => p.tab === focused()?.tab).length > 1) run("pane.zoom");
+  else notify({ title: "Nothing to maximize", body: "This tab has only one pane.", timeout: 2500 });
+};
+
 const ACTIONS = {
   "c": command("tab.new"),
   "n": command("tab.next"),
@@ -35,6 +49,10 @@ const ACTIONS = {
   "j": command("pane.go", { direction: "down" }),
   "k": command("pane.go", { direction: "up" }),
   "l": command("pane.go", { direction: "right" }),
+  "z": zoom,
+  "shift-s": command("mod.open", { name: "picker" }),
+  "i": urgentAgent,
+  "[": command("mod.open", { name: "copy-mode" }),
   "shift-r": resizeMode,
   "b": () => openOverlay({ mod: "broadcast", kind: "popup", at: "top", offset: 10000, width: 420, height: 88, frame: "none" }),
   "f": togglePanel("files"),
@@ -49,21 +67,27 @@ const ACTIONS = {
 for (let i = 1; i <= 10; i++) ACTIONS[String(i % 10)] = command("tab.select", { index: i });
 
 const HINTS = [
-  [["c", "new tab"], ["n / p", "next / prev tab"], ["1-0", "go to tab"], ["r", "rename tab"], ["⇧← / ⇧→", "move tab"], ["⇧x", "close tab"]],
-  [["s", "split down"], ["v", "split right"], ["hjkl", "focus pane"], ["⇧r", "resize mode"], ["x", "close pane"], ["f / g", "files / changes"]],
-  [["a", "send ctrl+a"], ["⌃l", "clear screen"], ["b", "broadcast"], ["?", "all keys"], ["esc", "cancel"]],
+  [["c", "new tab"], ["n / p", "next / prev tab"], ["1-0", "go to tab"], ["r", "rename tab"], ["⇧←→", "move tab"], ["⇧x", "close tab"], ["⇧s", "go to space"]],
+  [["s", "split down"], ["v", "split right"], ["hjkl", "focus pane"], ["⇧r", "resize mode"], ["x", "close pane"], ["z", "maximize pane"], ["f / g", "files / changes"]],
+  [["[", "copy mode"], ["i", "agent needing you"], ["a", "send ctrl+a"], ["⌃l", "clear screen"], ["b", "broadcast"], ["?", "all keys"], ["esc", "cancel"]],
 ];
 
 const MODIFIER_KEYS = new Set(["shift", "control", "ctrl", "alt", "platform", "cmd", "function", "fn", "capslock"]);
 
 // Herdr has no bottom placement: a huge offset clamps to the edge, and this transparent strip lifts the box off it.
 const BOTTOM_GAP = 24;
+const HINT_DELAY = 500;
 
 export default class Prefix extends View {
   init(_props, cx) {
     this.terminal = focused()?.terminal;
     this.handle = cx.focus_handle();
     this.handle.focus();
+    this.hints = checking();
+    cx.timer.after(HINT_DELAY, (cx) => {
+      this.hints = true;
+      cx.notify();
+    });
   }
 
   press(e) {
@@ -71,7 +95,7 @@ export default class Prefix extends View {
     const m = e.modifiers;
     const chord = [m.control && "ctrl", m.alt && "alt", m.platform && "cmd", m.shift && "shift", e.key].filter(Boolean).join("-");
     closeOverlay(props().overlay);
-    ACTIONS[chord]?.(this.terminal);
+    (ACTIONS[chord] ?? ACTIONS[e.key_char])?.(this.terminal);
   }
 
   render() {
@@ -85,7 +109,9 @@ export default class Prefix extends View {
       })
       .size_full()
       .pb(BOTTOM_GAP)
-      .child(
+      .when(!this.hints, (el) => el.justify_end().items_center().child(
+        div().px(10).py(6).bg(t.accent).text_color(t.accent_foreground).text_size(13).font_semibold().child("ctrl+a")))
+      .when(this.hints, (el) => el.child(
         h_flex()
           .flex_1()
           .items_start()
@@ -102,6 +128,6 @@ export default class Prefix extends View {
                     .child(div().w(52).text_color(t.accent).child(keys))
                     .child(div().text_color(t.muted).child(label))))),
           ),
-      );
+      ));
   }
 }

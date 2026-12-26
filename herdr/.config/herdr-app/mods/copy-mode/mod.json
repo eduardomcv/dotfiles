@@ -1,0 +1,6 @@
+{
+  "place": "none",
+  "title": "Copy mode",
+  "palette": [{ "title": "Copy mode", "command": "mod.open", "args": { "name": "copy-mode" }, "words": "select vi scrollback" }],
+  "overlay": { "kind": "popup", "at": "top", "offset": 10000, "width": 420, "height": 56, "frame": "none" }
+}

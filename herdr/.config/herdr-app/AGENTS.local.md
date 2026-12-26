@@ -13,9 +13,26 @@ Herdr doesn't notice edits made through the repo path. After editing a stowed fi
 The app writes `settings.json` itself (zoom, Settings window, layout options), so those changes show up in the
 repo's `git status`.
 
-## Layout
+## Layouts
 
-- `layouts/personal.json` is the active layout, a clone of the shipped `main`. Herdr never updates clones, so after
+Two layouts, switched with `⌘⇧L` or `herdr-app do layout.switch`: `bare` (terminal first) and `personal` (sidebar and
+panels). They share keys, themes and the prefix.
+
+### Bare
+
+- `layouts/bare.json` is an original layout, not a clone. The terminal fills the window: no sidebar, pane headers or
+  borders. Splits get a hairline, and unfocused panes a `veil`. Keep new UI hidden until it's needed.
+- `mods/bare-line` is the status line at the bottom. It shows with several tabs or spaces or a zoomed pane, so only the
+  person's own actions resize the terminal, never an agent. Its `watch` part sits in the `top` strip and
+  toggles it, because Herdr doesn't start a mod in a hidden block. Tabs carry the status of agents in this space;
+  agents in other spaces come after the tabs, clear of the toasts at the bottom right.
+- The `top` strip is 30px to hold the macOS window buttons. `bare-line` shrinks it to 8px in full screen, where they're
+  gone. Drag the window by it or by the line.
+- `panel` and `panel-body` keep the ids the prefix's `f` / `g` and `⌘⌥B` use. `⌘B` opens the picker here.
+
+### Personal
+
+- `layouts/personal.json` is a clone of the shipped `main`. Herdr never updates clones, so after
   a Herdr upgrade, diff it against `layouts/main.json` to pick up changes. The edits against `main`: `title`, pane
   `veil` 0.3, the tab bar (`my-tabs`) at the bottom of `work`, with the empty `work-bottom` row moved to the top as
   `work-top` and holding a `badge` block, and `my-changes` in a wider `panel`,
@@ -41,6 +58,9 @@ repo's `git status`.
 
 - `ctrl+a` opens `mods/prefix`, a tmux-style prefix popup. Its `⇧r` opens `mods/resize`, which resizes on hjkl/arrows
   until another key. Resize steps live in `mods/resize`.
+  Key hints show after half a second.
+- The prefix's `[` opens `mods/copy-mode`: vi motions over the scrollback, `v` / `V` to select, `y` to copy. A one-cell
+  selection stands in for the cursor. `/` hands over to Herdr's find bar.
 - `ctrl+hjkl` open `mods/nav-{left,down,up,right}`, one copy per direction (mods can't share code; keep the four in
   sync). They move between panes, and send the key to the program instead when the tab has one pane or the
   program is in `PASSTHROUGH`. A program needs its own `programs.json` entry to be matched there: unlisted

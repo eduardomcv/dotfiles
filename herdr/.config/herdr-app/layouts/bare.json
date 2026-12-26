@@ -1,0 +1,78 @@
+{
+  "id": "root",
+  "title": "Bare",
+  "type": "column",
+  "titlebar": "none",
+  "traffic_lights": [14, 10],
+  "background": "background",
+  "terminal_padding": [14, 4],
+  "resizable": false,
+  "options": {
+    "line": {
+      "kind": "choice",
+      "label": "Status line",
+      "description": "When needed: with several tabs or spaces, or a maximized pane.",
+      "default": "auto",
+      "choices": [
+        { "value": "auto", "label": "When needed" },
+        { "value": "always", "label": "Always" }
+      ]
+    }
+  },
+  "children": [
+    {
+      "id": "top",
+      "type": "row",
+      "size": { "px": 30 },
+      "window_drag": true,
+      "resizable": false,
+      "children": [
+        { "id": "badge", "type": "block", "content": { "mod": "badge" } },
+        { "id": "line-watch", "type": "block", "content": { "mod": "bare-line", "props": { "part": "watch" } } }
+      ]
+    },
+    {
+      "id": "work",
+      "type": "row",
+      "divider": { "width": 1, "color": "border", "hover": "accent" },
+      "children": [
+        {
+          "id": "main",
+          "type": "block",
+          "background": "border",
+          "content": {
+            "tab": "active",
+            "pane": { "background": "background", "gap": 1, "veil": 0.45, "lone": false }
+          }
+        },
+        {
+          "id": "panel",
+          "type": "column",
+          "size": { "px": 760 },
+          "min": 280,
+          "max": 1400,
+          "hidden": true,
+          "children": [
+            {
+              "id": "panel-body",
+              "type": "stack",
+              "active": "changes",
+              "children": [
+                { "id": "files", "type": "block", "content": { "mod": "files", "props": { "bare": true } } },
+                { "id": "changes", "type": "block", "content": { "mod": "my-changes", "props": { "bare": true } } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "line",
+      "type": "block",
+      "size": { "px": 30 },
+      "hidden": true,
+      "window_drag": true,
+      "content": { "mod": "bare-line", "props": { "part": "line" } }
+    }
+  ]
+}

@@ -62,6 +62,9 @@
     "ctrl-shift-t": "tab.new",
     "ctrl-shift-enter": "pane.split:right"
   },
+  "layout:bare": {
+    "cmd-b": "mod.open:picker"
+  },
   "terminal": {
     "cmd-f": "terminal.search",
     "cmd-a": "terminal.select_all",
