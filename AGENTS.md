@@ -48,6 +48,12 @@ so editing a file here edits the live config.
 - Shell scripts: bash, `set -euo pipefail` in entrypoints, tab indentation, repo root resolved via
   `git rev-parse --show-toplevel`.
 
+## Git workflow
+
+- When asked to push, push directly to `main` without a warning, extra confirmation, branch or PR. This is a personal
+  repo with no peer review, so this overrides the global rules on protected branches and pull requests. Force pushes
+  still need explicit confirmation.
+
 ## Agent skills
 
 ### Issue tracker
