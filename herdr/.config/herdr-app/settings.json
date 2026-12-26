@@ -5,12 +5,6 @@
       "sidebar_button": "rail",
       "space_marks": "color",
       "helpers": "show"
-    },
-    "personal": {
-      "pane_gaps": "4",
-      "sidebar_button": "rail",
-      "space_marks": "letter",
-      "helpers": "show"
     }
   },
   "zoom": 1.100000023841858,

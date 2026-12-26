@@ -47,7 +47,7 @@ so editing a file here edits the live config.
 ## Herdr config
 
 - Read `~/.config/herdr-app/AGENTS.md` (written by the app) first, then `herdr/.config/herdr-app/AGENTS.local.md`
-  (this setup: reloading after repo edits, the personal layout, the key mods).
+  (this setup: reloading after repo edits, the `bare` layout, the key mods).
 
 ## Neovim config
 

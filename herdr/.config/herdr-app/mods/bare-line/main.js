@@ -187,7 +187,7 @@ export default class BareLine extends View {
         .when(from < at, (line) => line.right(0)).when(from > at, (line) => line.left(0))));
   }
 
-  // How many tabs are out of view on that side. The list it opens is the Personal tab bar's.
+  // How many tabs are out of view on that side. The list it opens is the popup of my-tabs.
   more(t, side, ids) {
     if (!ids.length) return div().px(5).text_size(12).text_color(t.dim).opacity(0.5).child(side === "left" ? "‹" : "›");
     const label = `${ids.length} more tab${ids.length === 1 ? "" : "s"}`;

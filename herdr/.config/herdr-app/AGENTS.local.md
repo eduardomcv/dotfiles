@@ -15,8 +15,8 @@ repo's `git status`.
 
 ## Layouts
 
-Two layouts, switched with `⌘⇧L` or `herdr-app do layout.switch`: `bare` (terminal first) and `personal` (sidebar and
-panels). They share keys, themes and the prefix.
+The layout in use is `bare` (terminal first). `⌘⇧L` or `herdr-app do layout.switch` switches between it and the ones
+Herdr ships.
 
 ### Bare
 
@@ -36,25 +36,17 @@ panels). They share keys, themes and the prefix.
   starts hidden (`⌘B`) and holds the `spaces` and `agents` parts of `mods/my-sidebar`. Its `min` of 200 keeps it above
   the width where that mod folds to a rail.
 
-### Personal
+### Mods and themes
 
-- `layouts/personal.json` is a clone of the shipped `main`. Herdr never updates clones, so after
-  a Herdr upgrade, diff it against `layouts/main.json` to pick up changes. The edits against `main`: `title`, pane
-  `veil` 0.3, the tab bar (`my-tabs`) at the bottom of `work`, with the empty `work-bottom` row moved to the top as
-  `work-top` and holding a `badge` block, and `my-changes` in a wider `panel`,
-  which gets a `border` and `radius` instead of `corners` in the `pane_gaps` options (Herdr ignores `corners` on a
-  bordered container).
+The cloned mods below are never updated by Herdr; after an upgrade, diff each against the shipped mod it came from.
+
 - `mods/badge` is an original mod that draws nothing; it only keeps the Dock badge at the number of blocked agents.
-  It needs a block in the layout to run, which is why it sits in `work-top`.
-- `mods/my-changes` is a clone of the shipped `changes` (also not updated by Herdr; diff the two after an upgrade). It puts
-  the file list beside the diff (stacked below 560px) and colors diffs with `bat`, using its built-in Catppuccin
-  themes rather than Herdr's. Without `bat`, diffs stay plain. The panel's `size` is 900 and `max` 1400 to fit it.
-- `mods/my-sidebar` is a clone of the shipped `sheet-side`, with the same upgrade caveat. In the collapsed sidebar it
-  puts the toggle under the macOS window buttons (instead of a `»` at the bottom) and pads the agents list. Its footer has
-  the settings button first and an inset line on top, level with the sheet's bottom edge: keep `sidebar-footer` 1px
-  taller than `tabs`.
-- `mods/my-tabs` is a clone of the shipped `sheet-tabs`, with the same upgrade caveat. Its tabs hang from the sheet
-  instead of standing on it, and it makes `work-top` taller when the sidebar is too narrow for the macOS window buttons.
+  It needs a block in the layout to run, which is why it sits in `top`.
+- `mods/my-changes` is a clone of the shipped `changes`. It puts the file list beside the diff (stacked below 560px) and
+  colors diffs with `bat`, using its built-in Catppuccin themes rather than Herdr's. Without `bat`, diffs stay plain.
+- `mods/my-sidebar` is a clone of the shipped `sheet-side`. `bare` uses only its `spaces` and `agents` parts, not `top`
+  and `foot`.
+- `mods/my-tabs` is a clone of the shipped `sheet-tabs`. `bare` uses only its popup, not the tab bar.
 - Look lives in `settings.json` and the Catppuccin themes (`themes/catppuccin-{mocha,latte}.json`), with agent
   status colors (`working`, `blocked`, `done`) set in each theme's `colors`.
 
