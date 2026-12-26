@@ -1,6 +1,6 @@
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex, InputState, Input, Scrollbar, v_virtual_list, h_resizable, resizable_panel } from "gpui-base";
-import { spaces, panes, focused, exec, readTextFile, watchFolder, theme, settings, window } from "herdr";
+import { spaces, panes, focused, exec, readTextFile, watchFolder, theme, settings, window, checking, shared, setShared } from "herdr";
 
 // The panels share data in one VM, but their host tasks belong to separate copies.
 const scans = globalThis[Symbol.for("herdr.repoStatus.v2")] ??= new Map();
@@ -406,6 +406,9 @@ export default class Changes extends View {
       this.refreshIfDue(cx);
     }
     const t = theme(), size = settings().font_size, add = this.files.reduce((n, f) => n + f.add, 0), del = this.files.reduce((n, f) => n + f.del, 0);
+    // bare-line draws the header, in a block of its own so the window can be dragged by it.
+    const summary = { files: this.files.length, add, del };
+    if (!checking() && JSON.stringify(shared("changes.summary")) !== JSON.stringify(summary)) setShared("changes.summary", summary);
     const enabled = Boolean(this.message.trim() && this.root && !this.busy && !this.loading);
     const split = !this.width || this.width >= SPLIT_MIN;
     return v_flex().id("changes").on_size_change(({ width }, cx) => {
@@ -416,10 +419,6 @@ export default class Changes extends View {
       .on_key_down((e, cx) => {
         if (e.key === "escape" && this.typing) { this.typing = false; this.handle.focus(); cx.stop_propagation(); cx.notify(); }
       })
-      .child(h_flex().h(32).flex_none().px(14).gap(8).items_center().text_size(12.5)
-        .child(div().font_medium().child("Changes"))
-        .child(div().px(5).py(1).rounded(4).border_1().border_color(t.border).text_size(10).text_color(t.muted).child(`${this.files.length} files`))
-        .child(div().flex_1()).child(div().text_size(11).text_color(t.ansi2).child(`+${add}`)).child(div().text_size(11).text_color(t.ansi1).child(`−${del}`)))
       .child(split
         ? div().flex_1().min_h(0).relative().child(div().absolute().inset_0().child(h_resizable("changes-split").size_full()
           .on_resize(([list]) => { this.listWidth = Math.round(list); localStorage.setItem("list.width", String(this.listWidth)); })

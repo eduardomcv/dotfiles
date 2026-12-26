@@ -53,7 +53,7 @@ export default class BareLine extends View {
     this.hidden = { left: [], right: [] };
     this.pressed = this.over = this.hovered = null;
     this.follow = true; // keep the active tab in view, until the person scrolls away
-    if (props()?.part === "sidebar" || checking()) return;
+    if (props()?.part !== "tabs" || checking()) return;
     // keys.json: "bare-line.changes".
     cx.spawn(async () => {
       for (;;) {
@@ -205,10 +205,27 @@ export default class BareLine extends View {
       .child(globalThis.window.paint_path(rect, paint).absolute().top(0).left(0).size_full());
   }
 
+  // The counts come from my-changes, which draws the rest of the panel.
+  changesHeader(t) {
+    const { files = 0, add = 0, del = 0 } = shared("changes.summary") ?? {};
+    return h_flex().size_full().min_w(0).pl(14).pr(10).gap(8).items_center().text_size(12.5).text_color(t.foreground)
+      .child(div().font_medium().child("Changes"))
+      .child(div().px(5).py(1).rounded(4).border_1().border_color(t.border).text_size(10).text_color(t.muted).child(`${files} files`))
+      .child(div().flex_1())
+      .child(div().text_size(11).text_color(t.ansi2).child(`+${add}`))
+      .child(div().text_size(11).text_color(t.ansi1).child(`−${del}`))
+      .child(this.changesToggle(t, true));
+  }
+
+  changesToggle(t, open) {
+    return this.toggle(t, "changes", "mods/my-changes/changes.svg", "changes", open, () => togglePanel("changes"));
+  }
+
   render(cx) {
     const t = theme();
     const root = layout();
     if (props()?.part === "sidebar") return h_flex().size_full().items_center().child(this.sidebarToggle(t, root, true));
+    if (props()?.part === "changes") return this.changesHeader(t);
 
     const all = spaces();
     const allPanes = panes();
@@ -236,7 +253,8 @@ export default class BareLine extends View {
     const overflows = left.length + right.length > 0;
     const numbers = shared("prefix.open") === true;
 
-    return h_flex().id("bare-line").size_full().min_w(0).pr(10).gap(8).items_center().text_size(13).text_color(t.muted)
+    // 9, not 10: the 1px badge block sits after the strip, and the button must line up with the one in changesHeader.
+    return h_flex().id("bare-line").size_full().min_w(0).pr(9).gap(8).items_center().text_size(13).text_color(t.muted)
       .on_window_mouse_move((e, cx) => {
         if (e.pressed_button !== "left") this.cancelDrag(cx);
       })
@@ -269,6 +287,7 @@ export default class BareLine extends View {
         .when(right.length > 0, (el) => el.child(this.fade(t, "right"))))
       .when(overflows, (el) => el.child(h_flex().w(34).flex_none().justify_center().child(this.more(t, "right", right))))
       .child(div().flex_1())
-      .child(this.toggle(t, "changes", "mods/my-changes/changes.svg", "changes", panel === "changes", () => togglePanel("changes")));
+      // While open, the panel's own header has the button, in the same place.
+      .when(panel !== "changes", (el) => el.child(this.changesToggle(t, false)));
   }
 }

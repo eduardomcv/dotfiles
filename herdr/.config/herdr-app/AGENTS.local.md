@@ -22,15 +22,19 @@ Herdr ships.
 
 - `layouts/bare.json` is an original layout, not a clone. The terminal fills the window: no pane headers or
   borders. Splits get a hairline, and unfocused panes a `veil`. Keep new UI hidden until it's needed.
-- `mods/bare-line` draws the 30px strip at the top of `space`: the tabs, and the Changes toggle on the right (`⌘G`,
-  delivered to `bare-line` as a mod command). Files has no button, only the prefix's `f`. The strip is always there, so
-  tabs never resize the terminal. Tabs show only when there are several or a pane is zoomed. Drag the window by its
-  empty part.
+- `mods/bare-line` draws the 30px strip at the top of `space`: the tabs, and the button that opens Changes on the right
+  (`⌘G`, delivered to `bare-line` as a mod command). Files has no button, only the prefix's `f`. The strip is
+  always there, so tabs never resize the terminal. Tabs show only when there are several or a pane is zoomed. Drag the
+  window by its empty part.
 - A tab's first slot holds its program's icon, or its own agents' status with the sidebar's compact marks, or its number
   while the prefix is open (`mods/prefix` sets the shared `prefix.open`). Slots have fixed widths so tabs don't shift.
   The list behind the overflow counts is the popup of `mods/my-tabs`.
 - The sidebar is the only global view of agents: don't show other spaces' agents elsewhere.
-- `panel` and `panel-body` keep the ids the prefix's `f` / `g` and `⌘⌥B` use.
+- `panel` is a full-height column beside `space`, like the sidebar, though its content follows the focused pane.
+  `panel`, `panel-body` and `changes` keep the ids the prefix's `f` / `g` and `⌘⌥B` use.
+- `changes-top` is the header of Changes, drawn by `mods/bare-line` in its own block so the window can be dragged by it.
+  `mods/my-changes` shares its counts as `changes.summary`. While Changes is open, the button is there instead of in the
+  strip, in the same place. The header of Files belongs to the shipped mod, so it doesn't drag the window.
 - `sidebar` is global and tabs belong to a space, so it is a full-height column beside `space`, never under the tabs. Its
   `sidebar-top` holds the macOS window buttons and the toggle; while it is hidden, the strip makes room for both. It
   starts hidden (`⌘B`) and holds the `spaces` and `agents` parts of `mods/my-sidebar`. Its `min` is 200

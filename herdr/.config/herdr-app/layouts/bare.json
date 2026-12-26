@@ -64,36 +64,43 @@
           ]
         },
         {
-          "id": "work",
-          "type": "row",
-          "divider": { "width": 1, "color": "border", "hover": "accent" },
+          "id": "main",
+          "type": "block",
+          "background": "border",
+          "content": {
+            "tab": "active",
+            "pane": { "background": "background", "gap": 1, "veil": 0.45, "lone": false }
+          }
+        }
+      ]
+    },
+    {
+      "id": "panel",
+      "type": "column",
+      "size": { "px": 760 },
+      "min": 280,
+      "max": 1400,
+      "hidden": true,
+      "children": [
+        {
+          "id": "panel-body",
+          "type": "stack",
+          "active": "changes",
           "children": [
+            { "id": "files", "type": "block", "content": { "mod": "files", "props": { "bare": true } } },
             {
-              "id": "main",
-              "type": "block",
-              "background": "border",
-              "content": {
-                "tab": "active",
-                "pane": { "background": "background", "gap": 1, "veil": 0.45, "lone": false }
-              }
-            },
-            {
-              "id": "panel",
+              "id": "changes",
               "type": "column",
-              "size": { "px": 760 },
-              "min": 280,
-              "max": 1400,
-              "hidden": true,
+              "resizable": false,
               "children": [
                 {
-                  "id": "panel-body",
-                  "type": "stack",
-                  "active": "changes",
-                  "children": [
-                    { "id": "files", "type": "block", "content": { "mod": "files", "props": { "bare": true } } },
-                    { "id": "changes", "type": "block", "content": { "mod": "my-changes" } }
-                  ]
-                }
+                  "id": "changes-top",
+                  "type": "block",
+                  "size": { "px": 30 },
+                  "window_drag": true,
+                  "content": { "mod": "bare-line", "props": { "part": "changes" } }
+                },
+                { "id": "changes-body", "type": "block", "content": { "mod": "my-changes" } }
               ]
             }
           ]
