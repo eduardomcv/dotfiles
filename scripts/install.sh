@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Generic install script. Attempts to find the available package manager,
-# install dependencies, and stow dotfiles to the user's home directory.
+# install dependencies, and stow the default packages to the user's home directory.
 # This script should be called inside the dotfiles git repository,
 # since all scripts are sourced relative to the dotfiles's root directory.
 

@@ -21,8 +21,8 @@ repo's `git status`.
   `work-top` and holding a `badge` block, and `my-changes` in a wider `panel`,
   which gets a `border` and `radius` instead of `corners` in the `pane_gaps` options (Herdr ignores `corners` on a
   bordered container).
-- `mods/badge` draws nothing; it only keeps the Dock badge at the number of blocked agents. It needs a block in
-  the layout to run, which is why it sits in `work-top`.
+- `mods/badge` is an original mod that draws nothing; it only keeps the Dock badge at the number of blocked agents.
+  It needs a block in the layout to run, which is why it sits in `work-top`.
 - `mods/my-changes` is a clone of the shipped `changes` (also not updated by Herdr; diff the two after an upgrade). It puts
   the file list beside the diff (stacked below 560px) and colors diffs with `bat`, using its built-in Catppuccin
   themes rather than Herdr's. Without `bat`, diffs stay plain. The panel's `size` is 900 and `max` 1400 to fit it.
@@ -37,7 +37,7 @@ repo's `git status`.
 
 ## Keys
 
-`keys.json` has no key sequences or conditions, so these are mods:
+`keys.json` has no key sequences or conditions, so these are original mods:
 
 - `ctrl+a` opens `mods/prefix`, a tmux-style prefix popup. Its `⇧r` opens `mods/resize`, which resizes on hjkl/arrows
   until another key. Resize steps live in `mods/resize`.

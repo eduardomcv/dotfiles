@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# This script makes git skip changes in the files listed in $FILES_TO_SKIP
+# Hides local edits to the machine-specific files listed in $MACHINE_SPECIFIC_FILES from git.
 
 set -euo pipefail
 
@@ -9,7 +9,7 @@ REPO_ROOT="$(git rev-parse --show-toplevel)"
 # Skip by default
 UPDATE_INDEX_ARG="--skip-worktree"
 
-FILES_TO_SKIP=(
+MACHINE_SPECIFIC_FILES=(
 	"zsh/.zshrc"
 	"zsh/.zshenv"
 	"git/.config/git/config"
@@ -23,6 +23,6 @@ if [[ "$#" -gt 0 ]]; then
 	fi
 fi
 
-for FILE in "${FILES_TO_SKIP[@]}"; do
+for FILE in "${MACHINE_SPECIFIC_FILES[@]}"; do
 	git update-index "$UPDATE_INDEX_ARG" "$REPO_ROOT/$FILE"
 done

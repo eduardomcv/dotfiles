@@ -5,7 +5,7 @@ This file provides guidance to AI coding agents when working with code in this r
 ## What this is
 
 Personal dotfiles managed with GNU Stow. Each top-level directory (except `scripts/`, `config/`, `docs/`, `legacy/`) is a
-stow package whose contents mirror `$HOME`: `neovim/.config/nvim/...` → `~/.config/nvim/...`. Files are symlinked,
+package whose contents mirror `$HOME`: `neovim/.config/nvim/...` → `~/.config/nvim/...`. Files are symlinked,
 so editing a file here edits the live config.
 
 ## Commands
@@ -16,7 +16,7 @@ so editing a file here edits the live config.
   `mkdir -p ~/.claude` (`install.sh` does this). Otherwise stow links the whole folder and everything the app writes
   lands in this repo.
 - Hide local edits to machine-specific files from git: `scripts/git_skip_worktree.sh` (undo: `... unskip`).
-  Files covered are listed in `FILES_TO_SKIP` there (zshrc/zshenv, git config, mise config).
+  Files covered are listed in `MACHINE_SPECIFIC_FILES` there (zshrc/zshenv, git config, mise config).
   Changes to those files won't show in `git status` until unskipped.
 - Logitech config (system-wide, sudo): `scripts/install_logiops_config.sh` copies `config/logid.cfg` to `/etc/logid.cfg`.
 - No test suite or build.
@@ -25,7 +25,7 @@ so editing a file here edits the live config.
 
 - Default packages are the ones in the `install_dotfiles` list in `scripts/install.sh`; add a new package there to have
   it installed. `opencode`, `rex` and `vim` are optional packages: maintained, but stowed by hand.
-- `legacy/` holds retired configs (agents, emacs, ghostty, hyprland/omarchy, tmux, wezterm, zed). Not installed; don't
+- `legacy/` holds legacy configs (agents, emacs, ghostty, hyprland/omarchy, tmux, wezterm, zed). Not installed; don't
   update them unless asked.
 - `claude/.claude/CLAUDE.md` holds the global agent directives (inlined) and is stowed to `~/.claude/`; it is not a guide
   for this repo.

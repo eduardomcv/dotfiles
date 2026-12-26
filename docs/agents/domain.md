@@ -18,7 +18,7 @@ This is a single-context repo:
 ├── CONTEXT.md
 ├── docs/adr/
 │   └── 0001-<decision>.md
-└── <stow packages>/
+└── <packages>/
 ```
 
 ## Use the glossary's vocabulary

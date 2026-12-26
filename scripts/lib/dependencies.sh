@@ -100,7 +100,6 @@ function install_dnf() {
 		cmake \
 		gcc-c++ \
 		libtool \
-		libvterm-devel \
 		wl-clipboard \
 		zsh \
 		stow \
