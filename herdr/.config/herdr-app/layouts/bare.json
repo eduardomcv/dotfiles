@@ -17,6 +17,16 @@
         { "value": "auto", "label": "When needed" },
         { "value": "always", "label": "Always" }
       ]
+    },
+    "space_marks": {
+      "kind": "choice",
+      "label": "Space marks",
+      "description": "How spaces are marked in the sidebar.",
+      "default": "letter",
+      "choices": [
+        { "value": "color", "label": "Color" },
+        { "value": "letter", "label": "Letter" }
+      ]
     }
   },
   "children": [
@@ -27,52 +37,79 @@
       "window_drag": true,
       "resizable": false,
       "children": [
-        { "id": "badge", "type": "block", "content": { "mod": "badge" } },
+        { "id": "badge", "type": "block", "size": { "px": 1 }, "content": { "mod": "badge" } },
         { "id": "line-watch", "type": "block", "content": { "mod": "bare-line", "props": { "part": "watch" } } }
       ]
     },
     {
-      "id": "work",
+      "id": "body",
       "type": "row",
       "divider": { "width": 1, "color": "border", "hover": "accent" },
       "children": [
         {
-          "id": "main",
-          "type": "block",
-          "background": "border",
-          "content": {
-            "tab": "active",
-            "pane": { "background": "background", "gap": 1, "veil": 0.45, "lone": false }
-          }
+          "id": "sidebar",
+          "type": "column",
+          "size": { "px": 268 },
+          "min": 200,
+          "max": 480,
+          "hidden": true,
+          "divider": { "width": 1, "color": "border", "hover": "accent" },
+          "children": [
+            { "id": "spaces", "type": "block", "min": 90, "content": { "mod": "my-sidebar", "props": { "part": "spaces" } } },
+            { "id": "agents", "type": "block", "min": 90, "content": { "mod": "my-sidebar", "props": { "part": "agents" } } }
+          ]
         },
         {
-          "id": "panel",
+          "id": "space",
           "type": "column",
-          "size": { "px": 760 },
-          "min": 280,
-          "max": 1400,
-          "hidden": true,
+          "resizable": false,
           "children": [
             {
-              "id": "panel-body",
-              "type": "stack",
-              "active": "changes",
+              "id": "work",
+              "type": "row",
+              "divider": { "width": 1, "color": "border", "hover": "accent" },
               "children": [
-                { "id": "files", "type": "block", "content": { "mod": "files", "props": { "bare": true } } },
-                { "id": "changes", "type": "block", "content": { "mod": "my-changes", "props": { "bare": true } } }
+                {
+                  "id": "main",
+                  "type": "block",
+                  "background": "border",
+                  "content": {
+                    "tab": "active",
+                    "pane": { "background": "background", "gap": 1, "veil": 0.45, "lone": false }
+                  }
+                },
+                {
+                  "id": "panel",
+                  "type": "column",
+                  "size": { "px": 760 },
+                  "min": 280,
+                  "max": 1400,
+                  "hidden": true,
+                  "children": [
+                    {
+                      "id": "panel-body",
+                      "type": "stack",
+                      "active": "changes",
+                      "children": [
+                        { "id": "files", "type": "block", "content": { "mod": "files", "props": { "bare": true } } },
+                        { "id": "changes", "type": "block", "content": { "mod": "my-changes", "props": { "bare": true } } }
+                      ]
+                    }
+                  ]
+                }
               ]
+            },
+            {
+              "id": "line",
+              "type": "block",
+              "size": { "px": 30 },
+              "hidden": true,
+              "window_drag": true,
+              "content": { "mod": "bare-line", "props": { "part": "line" } }
             }
           ]
         }
       ]
-    },
-    {
-      "id": "line",
-      "type": "block",
-      "size": { "px": 30 },
-      "hidden": true,
-      "window_drag": true,
-      "content": { "mod": "bare-line", "props": { "part": "line" } }
     }
   ]
 }

@@ -4,8 +4,8 @@ import { agents, checking, layout, layoutOptions, openOverlay, panes, props, run
 
 const URGENCY = ["blocked", "done", "working"];
 const SHOWN_ELSEWHERE = 2;
-// Room for the macOS window buttons, which go away in full screen.
-const TOP = { windowed: 30, fullscreen: 8 };
+// The three macOS window buttons and the gap after them, in unzoomed px.
+const LIGHTS_WIDTH = 64;
 
 const findNode = (node, id) =>
   node?.id === id ? node : (node?.children ?? []).reduce((found, child) => found ?? findNode(child, id), null);
@@ -33,7 +33,7 @@ export default class BareLine extends View {
     this.scroll = ScrollHandle.new();
   }
 
-  // Runs in the always-visible top strip: a hidden block isn't started, so the line can't show itself.
+  // The top strip. It also toggles the line, since a hidden block isn't started, so the line can't show itself.
   watch() {
     const all = spaces();
     const tabs = all.find((s) => s.active)?.tabs ?? [];
@@ -41,10 +41,34 @@ export default class BareLine extends View {
     const root = layout();
     const line = findNode(root, "line");
     if (line && !checking() && Boolean(line.hidden) === wanted) run(wanted ? "layout.show" : "layout.hide", { id: "line" });
-    const height = window()?.fullscreen ? TOP.fullscreen : TOP.windowed;
-    const top = findNode(root, "top");
-    if (top && !checking() && top.size?.px !== height) run("layout.resize", { id: "top", px: height });
-    return div().size_full();
+    return this.bar(theme(), root);
+  }
+
+  bar(t, root) {
+    const w = window();
+    const lights = w?.platform === "macos" && !w.fullscreen ? (root?.traffic_lights?.[0] ?? 0) + LIGHTS_WIDTH : 0;
+    const sidebar = findNode(root, "sidebar");
+    const panel = findNode(root, "panel");
+    const sidebarOpen = Boolean(sidebar) && !sidebar.hidden;
+    const changesOpen = Boolean(panel) && !panel.hidden && findNode(root, "panel-body")?.active === "changes";
+    return h_flex().size_full().pr(10).pl(Math.max(10, lights / (settings().zoom ?? 1))).items_center().justify_between()
+      .child(this.toggle(t, "sidebar", "mods/workspace-chrome/sidebar.svg", "spaces and agents", sidebarOpen,
+        () => run("layout.toggle", { id: "sidebar" })))
+      .child(this.toggle(t, "changes", "mods/my-changes/changes.svg", "changes", changesOpen, () => {
+        if (changesOpen) return run("layout.hide", { id: "panel" });
+        run("layout.select", { stack: "panel-body", child: "changes" });
+        run("layout.show", { id: "panel" });
+      }));
+  }
+
+  toggle(t, id, icon, name, open, action) {
+    const label = `${open ? "Hide" : "Show"} ${name}`;
+    return div().id(`toggle-${id}`).w(28).h(22).flex().flex_none().items_center().justify_center().rounded(4)
+      .text_color(open ? t.accent : t.muted)
+      .hover((s) => s.bg(t.hover).text_color(open ? t.accent : t.foreground))
+      .accessibility_label(label).tooltip(label)
+      .on_mouse_down("left", stop).on_click(action)
+      .child(svg(icon).size(15));
   }
 
   tab(t, tab, space, all) {

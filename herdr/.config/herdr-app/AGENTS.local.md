@@ -20,15 +20,18 @@ panels). They share keys, themes and the prefix.
 
 ### Bare
 
-- `layouts/bare.json` is an original layout, not a clone. The terminal fills the window: no sidebar, pane headers or
+- `layouts/bare.json` is an original layout, not a clone. The terminal fills the window: no pane headers or
   borders. Splits get a hairline, and unfocused panes a `veil`. Keep new UI hidden until it's needed.
 - `mods/bare-line` is the status line at the bottom. It shows with several tabs or spaces or a zoomed pane, so only the
   person's own actions resize the terminal, never an agent. Its `watch` part sits in the `top` strip and
   toggles it, because Herdr doesn't start a mod in a hidden block. Tabs carry the status of agents in this space;
   agents in other spaces come after the tabs, clear of the toasts at the bottom right.
-- The `top` strip is 30px to hold the macOS window buttons. `bare-line` shrinks it to 8px in full screen, where they're
-  gone. Drag the window by it or by the line.
-- `panel` and `panel-body` keep the ids the prefix's `f` / `g` and `⌘⌥B` use. `⌘B` opens the picker here.
+- The `top` strip is 30px to hold the macOS window buttons, the sidebar toggle beside them and the Changes toggle on the right.
+  Drag the window by it or by the line.
+- `panel` and `panel-body` keep the ids the prefix's `f` / `g` and `⌘⌥B` use.
+- `sidebar` is global, so it runs the full height; the status line sits in `space` beside it, since tabs belong to a
+  space. It starts hidden (`⌘B`) and holds the `spaces` and `agents` parts of `mods/my-sidebar`. Its `min` of 200 keeps
+  it above the width where that mod folds to a rail.
 
 ### Personal
 
