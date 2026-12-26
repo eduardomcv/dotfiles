@@ -15,6 +15,11 @@ so editing a file here edits the live config.
   Before stowing `herdr` or `claude` by hand, run `mkdir -p ~/.config/herdr-app/{mods,themes,layouts}` or
   `mkdir -p ~/.claude` (`install.sh` does this). Otherwise stow links the whole folder and everything the app writes
   lands in this repo.
+- Call `stow` directly to link packages: `install_dotfiles` in `scripts/lib/dotfiles.sh` reports conflicts as a missing
+  package. If a real file is in the way, show how it differs from the repo's and ask which one wins. Don't leave a
+  backup file behind.
+- Check packages: `scripts/status.sh` (read-only) lists each package's kind and link state, hidden files, broken links
+  and mismatches with this file. Run it before and after changing packages.
 - Hide local edits to machine-specific files from git: `scripts/git_skip_worktree.sh` (undo: `... unskip`).
   Files covered are listed in `MACHINE_SPECIFIC_FILES` there (zshrc/zshenv, git config, mise config).
   Changes to those files won't show in `git status` until unskipped.
@@ -30,6 +35,14 @@ so editing a file here edits the live config.
   update them unless asked.
 - `claude/.claude/CLAUDE.md` holds the global agent directives (inlined) and is stowed to `~/.claude/`; it is not a guide
   for this repo.
+
+## Moving packages
+
+- Unlink a package before moving it to `legacy/`; afterwards `stow -D` exits 0 but leaves broken links. The same goes for
+  other machines, so remind the user to unlink there before pulling.
+- If the package has files in `MACHINE_SPECIFIC_FILES`, their local edits may be private and this repo is public. Before
+  moving it, save the edits outside the repo, run `git update-index --no-skip-worktree <file>` and `git restore <file>`,
+  and take the file off the list.
 
 ## Herdr config
 
