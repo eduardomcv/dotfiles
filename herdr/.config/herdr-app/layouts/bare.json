@@ -91,7 +91,7 @@
                   "active": "changes",
                   "children": [
                     { "id": "files", "type": "block", "content": { "mod": "files", "props": { "bare": true } } },
-                    { "id": "changes", "type": "block", "content": { "mod": "my-changes", "props": { "bare": true } } }
+                    { "id": "changes", "type": "block", "content": { "mod": "my-changes" } }
                   ]
                 }
               ]
