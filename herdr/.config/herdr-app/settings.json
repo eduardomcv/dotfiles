@@ -17,7 +17,7 @@
   "sounds": {
     "enabled": true
   },
-  "font": "Iosevka",
+  "font": "Iosevka Term",
   "font_size": 14.0,
   "font_weight": 400,
   "font_ligatures": false,
