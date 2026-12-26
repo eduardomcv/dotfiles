@@ -177,7 +177,7 @@ function install_pacman() {
 		neovim
 }
 
-function install_packages() {
+function install_dependencies() {
 	local dotfiles_dir
 	local os_base
 

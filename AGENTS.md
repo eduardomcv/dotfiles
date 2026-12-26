@@ -10,10 +10,11 @@ so editing a file here edits the live config.
 
 ## Commands
 
-- Full install (packages + stow + git identity prompt): `./scripts/install.sh` — run inside the repo, as non-root.
+- Full install (dependencies + stow + git identity prompt): `./scripts/install.sh` — run inside the repo, as non-root.
 - Stow one package manually: `stow -t ~ <package>` (dry run: `stow -nt ~ <package>`; remove: `stow -Dt ~ <package>`).
-  Before stowing `herdr` by hand, run `mkdir -p ~/.config/herdr-app/{mods,themes,layouts}` (`install.sh` does this).
-  Otherwise stow links the whole folder and everything the app writes lands in this repo.
+  Before stowing `herdr` or `claude` by hand, run `mkdir -p ~/.config/herdr-app/{mods,themes,layouts}` or
+  `mkdir -p ~/.claude` (`install.sh` does this). Otherwise stow links the whole folder and everything the app writes
+  lands in this repo.
 - Hide local edits to machine-specific files from git: `scripts/git_skip_worktree.sh` (undo: `... unskip`).
   Files covered are listed in `FILES_TO_SKIP` there (zshrc/zshenv, git config, mise config).
   Changes to those files won't show in `git status` until unskipped.
@@ -22,7 +23,8 @@ so editing a file here edits the live config.
 
 ## Layout
 
-- A new stow package must be added to the `install_dotfiles` list in `scripts/install.sh` to be installed.
+- Default packages are the ones in the `install_dotfiles` list in `scripts/install.sh`; add a new package there to have
+  it installed. `opencode`, `rex` and `vim` are optional packages: maintained, but stowed by hand.
 - `legacy/` holds retired configs (agents, emacs, ghostty, hyprland/omarchy, tmux, wezterm, zed). Not installed; don't
   update them unless asked.
 - `claude/.claude/CLAUDE.md` holds the global agent directives (inlined) and is stowed to `~/.claude/`; it is not a guide

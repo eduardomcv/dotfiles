@@ -13,8 +13,8 @@ require_non_root
 
 create_user_bin
 
-source "$DOTFILES_DIR/scripts/lib/packages.sh"
-install_packages
+source "$DOTFILES_DIR/scripts/lib/dependencies.sh"
+install_dependencies
 
 source "$DOTFILES_DIR/scripts/lib/dotfiles.sh"
 # Pre-create so stow links files individually instead of folding the whole dir

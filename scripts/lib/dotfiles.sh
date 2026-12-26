@@ -33,16 +33,16 @@ function install_dotfiles() {
 	cd "$stow_dir" || return 1
 
 	# Simulate stowing from args
-	for config in "$@"; do
-		if ! stow -nt "$DOTFILES_STOW_TARGET" "$config" 2>/dev/null; then
-			echo "Error: the stow directory $stow_dir does not contain a config for $config"
+	for package in "$@"; do
+		if ! stow -nt "$DOTFILES_STOW_TARGET" "$package" 2>/dev/null; then
+			echo "Error: the stow directory $stow_dir does not contain a package named $package"
 			return 1
 		fi
 	done
 
 	# Stow packages from args
-	for config in "$@"; do
-		stow -t "$DOTFILES_STOW_TARGET" "$config"
+	for package in "$@"; do
+		stow -t "$DOTFILES_STOW_TARGET" "$package"
 	done
 
 	# Revert to original directory
@@ -64,15 +64,15 @@ function uninstall_dotfiles() {
 	cd "$stow_dir" || return 1
 
 	# Simulate un-stowing from args
-	for config in "$@"; do
-		if ! stow -nDt "$DOTFILES_STOW_TARGET" "$config" 2>/dev/null; then
-			echo "Error: the stow directory $stow_dir does not contain a config for $config"
+	for package in "$@"; do
+		if ! stow -nDt "$DOTFILES_STOW_TARGET" "$package" 2>/dev/null; then
+			echo "Error: the stow directory $stow_dir does not contain a package named $package"
 			return 1
 		fi
 	done
 
-	for config in "$@"; do
-		stow -Dt "$DOTFILES_STOW_TARGET" "$config"
+	for package in "$@"; do
+		stow -Dt "$DOTFILES_STOW_TARGET" "$package"
 	done
 
 	# Revert to original directory
