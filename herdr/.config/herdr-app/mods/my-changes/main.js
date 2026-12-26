@@ -1,6 +1,6 @@
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex, InputState, Input, Scrollbar, v_virtual_list, h_resizable, resizable_panel } from "gpui-base";
-import { spaces, panes, focused, exec, readTextFile, watchFolder, theme, settings, window, checking, shared, setShared } from "herdr";
+import { spaces, panes, focused, exec, readTextFile, watchFolder, theme, settings, window, checking, run, shared, setShared } from "herdr";
 
 // The panels share data in one VM, but their host tasks belong to separate copies.
 const scans = globalThis[Symbol.for("herdr.repoStatus.v2")] ??= new Map();
@@ -263,6 +263,10 @@ export default class Changes extends View {
         if (!this.current(context)) return;
         this.root = root; this.on = on; this.hasHead = hasHead; this.files = files; this.limited = entries.length > 1000; this.error = null;
         if (this.open && !files.some((f) => f.path === this.open)) { this.open = null; this.setLines([]); }
+        const asked = this.wanted && this.wantedPath(files);
+        if (asked && asked !== this.open) { this.open = asked; this.setLines([]); }
+        if (asked) this.closed = false;
+        this.wanted = null;
         // The first file's diff shows until you pick another.
         if (!this.open && !this.closed && files.length) this.open = files[0].path;
         if (this.open) {
@@ -351,6 +355,18 @@ export default class Changes extends View {
     cx.notify();
   }
 
+  // my-files asks for a diff by absolute path.
+  wantedPath(files) {
+    const { on, file } = this.wanted;
+    return on === this.on ? files.find((f) => `${this.root}/${f.path}` === file)?.path : null;
+  }
+
+  viewFile(file) {
+    const line = this.rows.find((row) => row.kind === "+") ?? this.rows.find((row) => row.kind === " ");
+    setShared("files.open", { on: this.on, file: `${this.root}/${file.path}`, line: line?.number });
+    run("layout.select", { stack: "panel-body", child: "files" });
+  }
+
   commit(cx) {
     if (!this.message.trim() || !this.root || this.busy || this.loading || this.context?.key !== key()) return;
     const root = this.root, on = this.on, context = this.context, message = this.message.trim();
@@ -390,7 +406,22 @@ export default class Changes extends View {
       })).when(!this.files.length, (e) => e.child(div().p(8).text_color(t.dim).child(this.error || (this.loading ? "Loading changes…" : this.root ? "No uncommitted changes" : "No folder"))));
   }
 
+  // The same bar as the preview of my-files.
+  diffBar(t) {
+    const file = this.files.find((f) => f.path === this.open);
+    if (!file) return null;
+    return h_flex().h(30).flex_none().pl(12).pr(6).gap(8).items_center().border_b(1).border_color(t.border).text_size(12)
+      .child(div().flex_1().min_w(0).truncate().text_color(t.muted).child(file.path))
+      .when(file.status !== "D", (e) => e.child(div().id("changes-file").flex_none().h(20).px(7).flex().items_center().rounded(4).text_size(11).text_color(t.muted).cursor_pointer()
+        .hover((s) => s.bg(t.hover).text_color(t.foreground)).on_click(() => this.viewFile(file)).child("View file")));
+  }
+
   diff(t, size) {
+    const bar = this.diffBar(t);
+    return v_flex().flex_1().min_h(0).min_w(0).when(Boolean(bar), (e) => e.child(bar)).child(this.diffBody(t, size));
+  }
+
+  diffBody(t, size) {
     return div().flex_1().min_h(0).relative().font_family(settings().font_family ?? "JetBrains Mono").text_size(size)
         .child(div().id("changes-diff-x").size_full().overflow_x_scrollbar()
           .child(div().w_full().min_w(Math.max(300, this.longest * charWidth(size) + this.gutter(size) + 20)).h_full().child(v_virtual_list("changes-diff", this.rows.length, rowHeight(size), (i) => String(i),
@@ -404,6 +435,13 @@ export default class Changes extends View {
     else {
       if (this.dark !== undefined && this.dark !== settings().dark) { this.dark = settings().dark; this.context.dirtyAt = Date.now(); this.context.watchAt = 0; }
       this.refreshIfDue(cx);
+    }
+    const request = checking() ? null : shared("changes.open");
+    if (request) {
+      this.wanted = request; setShared("changes.open", null);
+      const path = this.loading ? null : this.wantedPath(this.files);
+      if (path) { this.wanted = null; if (path !== this.open) this.pick(path, cx); }
+      else if (!this.loading) this.refresh(cx, true);
     }
     const t = theme(), size = settings().font_size, add = this.files.reduce((n, f) => n + f.add, 0), del = this.files.reduce((n, f) => n + f.del, 0);
     // bare-line draws the header, in a block of its own so the window can be dragged by it.

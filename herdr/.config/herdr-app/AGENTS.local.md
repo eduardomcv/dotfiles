@@ -30,11 +30,14 @@ Herdr ships.
   while the prefix is open (`mods/prefix` sets the shared `prefix.open`). Slots have fixed widths so tabs don't shift.
   The list behind the overflow counts is the popup of `mods/my-tabs`.
 - The sidebar is the only global view of agents: don't show other spaces' agents elsewhere.
-- `panel` is a full-height column beside `space`, like the sidebar, though its content follows the focused pane.
-  `panel`, `panel-body` and `changes` keep the ids the prefix's `f` / `g` and `⌘⌥B` use.
-- `changes-top` is the header of Changes, drawn by `mods/bare-line` in its own block so the window can be dragged by it.
-  `mods/my-changes` shares its counts as `changes.summary`. While Changes is open, the button is there instead of in the
-  strip, in the same place. The header of Files belongs to the shipped mod, so it doesn't drag the window.
+- `panel` is a full-height column beside `space`, like the sidebar, though its content follows the focused pane. It has
+  two views, Changes and Files. `panel`, `panel-body`, `files` and `changes` keep the ids the prefix's `f` / `g` and
+  `⌘⌥B` use.
+- `panel-top` is the header of both views, drawn by `mods/bare-line` in its own block so the window can be dragged by it.
+  `mods/my-changes` shares its counts as `changes.summary`, and `mods/my-files` the name of its root as `files.root`.
+  While the panel is open, the button is there instead of in the strip, in the same place.
+- The views open files in each other through shared `files.open` (`{on, file, line?}`) and `changes.open` (`{on, file}`),
+  with absolute paths. The receiving view clears the request once it has read it.
 - `sidebar` is global and tabs belong to a space, so it is a full-height column beside `space`, never under the tabs. Its
   `sidebar-top` holds the macOS window buttons and the toggle; while it is hidden, the strip makes room for both. It
   starts hidden (`⌘B`) and holds the `spaces` and `agents` parts of `mods/my-sidebar`. Its `min` is 200
@@ -48,6 +51,9 @@ The cloned mods below are never updated by Herdr; after an upgrade, diff each ag
   It needs a block in the layout to run, which is why it sits in `top`.
 - `mods/my-changes` is a clone of the shipped `changes`. It puts the file list beside the diff (stacked below 560px) and
   colors diffs with `bat`, using its built-in Catppuccin themes rather than Herdr's. Without `bat`, diffs stay plain.
+- `mods/my-files` is a clone of the shipped `files`, mostly rewritten: the tree starts at the repo root, sits beside the
+  preview, and the preview draws rows colored by `bat` like the diffs. The row and `bat` code is copied from
+  `my-changes` (mods can't share code), so keep the two in sync. It is read-only on purpose.
 - `mods/my-sidebar` is a clone of the shipped `sheet-side`. Only the `spaces` and `agents` parts and
   the space menu are left; the top row, footer, machines menu and collapsed rail were removed.
 - `mods/my-tabs` is a clone of the shipped `sheet-tabs`. Only the popup listing hidden tabs is left;

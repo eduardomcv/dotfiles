@@ -81,28 +81,22 @@
       "min": 280,
       "max": 1400,
       "hidden": true,
+      "resizable": false,
       "children": [
+        {
+          "id": "panel-top",
+          "type": "block",
+          "size": { "px": 30 },
+          "window_drag": true,
+          "content": { "mod": "bare-line", "props": { "part": "panel" } }
+        },
         {
           "id": "panel-body",
           "type": "stack",
           "active": "changes",
           "children": [
-            { "id": "files", "type": "block", "content": { "mod": "files", "props": { "bare": true } } },
-            {
-              "id": "changes",
-              "type": "column",
-              "resizable": false,
-              "children": [
-                {
-                  "id": "changes-top",
-                  "type": "block",
-                  "size": { "px": 30 },
-                  "window_drag": true,
-                  "content": { "mod": "bare-line", "props": { "part": "changes" } }
-                },
-                { "id": "changes-body", "type": "block", "content": { "mod": "my-changes" } }
-              ]
-            }
+            { "id": "files", "type": "block", "content": { "mod": "my-files" } },
+            { "id": "changes", "type": "block", "content": { "mod": "my-changes" } }
           ]
         }
       ]
