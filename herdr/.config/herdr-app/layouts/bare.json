@@ -5,6 +5,7 @@
   "titlebar": "none",
   "traffic_lights": [14, 10],
   "background": "background",
+  "link_handlers": ["my-files"],
   "terminal_padding": [14, 4],
   "divider": { "width": 1, "color": "border", "hover": "accent" },
   "options": {

@@ -54,6 +54,7 @@ The cloned mods below are never updated by Herdr; after an upgrade, diff each ag
 - `mods/my-files` is a clone of the shipped `files`, mostly rewritten: the tree starts at the repo root, sits beside the
   preview, and the preview draws rows colored by `bat` like the diffs. The row and `bat` code is copied from
   `my-changes` (mods can't share code), so keep the two in sync. It is read-only on purpose.
+  Its `link.js` opens `⌘`-clicked paths of local text files in Files, only in `bare` (the layout's `link_handlers`).
 - `mods/my-sidebar` is a clone of the shipped `sheet-side`. Only the `spaces` and `agents` parts and
   the space menu are left; the top row, footer, machines menu and collapsed rail were removed.
 - `mods/my-tabs` is a clone of the shipped `sheet-tabs`. Only the popup listing hidden tabs is left;
