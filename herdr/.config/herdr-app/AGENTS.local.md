@@ -45,7 +45,7 @@ Herdr ships.
   with absolute paths. The receiving view clears the request once it has read it.
 - `sidebar` is global and tabs belong to a space, so it is a full-height column beside `space`, never under the tabs. Its
   `sidebar-top` holds the macOS window buttons and the toggle; while it is hidden, the strip makes room for both. It
-  starts hidden (`⌘B`) and holds the `spaces` and `agents` parts of `mods/my-sidebar`. Its `min` is 200
+  starts hidden (`⌘B`) and holds the `spaces`, `agents` and `foot` parts of `mods/my-sidebar`. Its `min` is 200
   because that mod has no narrow version.
 
 ### Mods and themes
@@ -63,8 +63,9 @@ The cloned mods below are never updated by Herdr; after an upgrade, diff each ag
   outside a repo. `⌘`-click on a row selects the file or folder in Finder (macOS, local files only).
   Its `link.js` opens `⌘`-clicked paths of local text files in Files, only in `bare` (the layout's `link_handlers`).
   Herdr doesn't see bare filenames as links, so only paths with a folder in them (`scripts/status.sh:40`) reach it.
-- `mods/my-sidebar` is a clone of the shipped `sheet-side`. Only the `spaces` and `agents` parts and
-  the space menu are left; the top row, footer, machines menu and collapsed rail were removed.
+- `mods/my-sidebar` is a clone of the shipped `sheet-side`. Only the `spaces`, `agents` and `foot` parts and their
+  menus are left; the top row and collapsed rail were removed. The footer (`foot`) has the
+  machine switcher and the Settings button.
 - `mods/my-tabs` is a clone of the shipped `sheet-tabs`. Only the popup listing hidden tabs is left;
   `bare-line` opens it.
 - `mods/my-toast` is a clone of the shipped `toast` that shows notifications at the top right, only in `bare` (the layout's

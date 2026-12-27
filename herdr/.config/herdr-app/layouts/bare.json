@@ -46,7 +46,8 @@
             { "id": "spaces", "type": "block", "min": 90, "content": { "mod": "my-sidebar", "props": { "part": "spaces" } } },
             { "id": "agents", "type": "block", "min": 90, "content": { "mod": "my-sidebar", "props": { "part": "agents" } } }
           ]
-        }
+        },
+        { "id": "sidebar-footer", "type": "block", "size": { "px": 32 }, "content": { "mod": "my-sidebar", "props": { "part": "foot" } } }
       ]
     },
     {

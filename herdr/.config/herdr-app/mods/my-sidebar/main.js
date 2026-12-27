@@ -1,6 +1,6 @@
 import { View, div, image } from "gpui-kit";
 import { h_flex, v_flex, ScrollHandle } from "gpui-base";
-import { agents, checking, keys, layout, openOverlay, props, run, spaces, theme, window } from "herdr";
+import { agents, checking, keys, layout, openOverlay, props, run, spaces, theme, updates, window } from "herdr";
 import { AgentList, groupedBySpace } from "./agents.js";
 import { SidebarMenu, formatShortcut, icon } from "./menus.js";
 import { SpaceList } from "./spaces.js";
@@ -53,6 +53,23 @@ export default class SheetSide extends View {
   heading(t, title) {
     return h_flex().h(30).flex_none().px(8).items_center().justify_between()
       .text_size(11.5).font_medium().text_color(t.dim).child(title);
+  }
+
+  footer(t, mac) {
+    const machine = spaces().find(s => s.active)?.machine ?? null;
+    const openMachines = () => openOverlay({ mod: "my-sidebar", kind: "popup", width: 220, height: 320,
+      props: { menu: "machines" } });
+    const { app, mode } = updates();
+    const update = Boolean(app.ready || (app.available && !(mode === "auto" && app.downloading)));
+    const hint = formatShortcut(keys().find(k => k.section === "global" && k.action === "app.settings")?.keys, mac);
+    const settings = this.button(t, "sheet-settings", "settings", ["Settings", hint].filter(Boolean).join(" "), () => run("app.settings"))
+      .relative().when(update, el => el.child(div().absolute().top(3).right(3).size(5).rounded_full().bg(t.accent)));
+    return h_flex().size_full().px(8).items_center().justify_between().border_t(1).border_color(t.border)
+      .child(h_flex().id("sheet-machines").h(28).min_w(0).px(8).gap(9).items_center().rounded(7)
+        .text_size(12.5).text_color(t.muted).hover(s => s.bg(t.hover).text_color(t.foreground)).cursor_pointer().on_click(openMachines)
+        .child(icon(machine ? "server" : "monitor", 15))
+        .child(div().min_w(0).truncate().child(machine ?? "This computer")).child(icon("chevron-down", 13)))
+      .child(settings);
   }
 
   revealSpace() {
@@ -111,6 +128,7 @@ export default class SheetSide extends View {
     const t = theme();
     if (this.menu) return this.menu.render(t);
     if (this.part === "agents") return this.agents ? this.agentList(t) : div().size_full();
+    if (this.part === "foot") return this.footer(t, window()?.platform === "macos");
     const width = findNode(layout(), "sidebar")?.size?.px ?? DEFAULT_SIDEBAR_WIDTH;
     return this.spaces ? this.spaceList(t, window()?.platform === "macos", width) : div().size_full();
   }
