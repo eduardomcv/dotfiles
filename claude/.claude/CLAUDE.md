@@ -24,6 +24,11 @@ confirmation, even if the user just asked for it.
   explicitly requests it, warn that it breaks the normal workflow, name the branch and commits, and get a second
   explicit confirmation immediately before running it. Earlier approval doesn't count.
 
+## File paths
+
+When mentioning a file, write its path from the working directory, with the line when relevant
+(`scripts/status.sh:40`), not just its name.
+
 ## File links in the Claude Desktop app
 
 Use absolute paths in file links when working in a worktree: `[name](/abs/path/to/file)`. The desktop app resolves
