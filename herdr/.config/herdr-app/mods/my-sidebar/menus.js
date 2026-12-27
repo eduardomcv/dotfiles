@@ -115,10 +115,12 @@ export class SidebarMenu {
       closeOverlay(props().overlay);
       run(name, { id });
     } });
-    const worktree = (label, action) => ({ label, icon: "git-branch", action: () => {
+    const newKey = keys().find(b => b.section === "global" && b.action === "mod.open:my-worktree")?.keys;
+    const worktree = (label, action) => ({ label, icon: "git-branch",
+      hint: action === "new" ? formatShortcut(newKey, window()?.platform === "macos") : "", action: () => {
       closeOverlay(props().overlay);
-      openOverlay({ mod: "worktree", kind: "dialog",
-        ...(action === "open" ? { width: 560, height: 480 } : { width: 440, height: 260 }),
+      openOverlay({ mod: "my-worktree", kind: "dialog",
+        ...(action === "open" ? { width: 560, height: 480 } : { width: 440, height: 280 }),
         props: { space: id, action } });
     } });
     return [

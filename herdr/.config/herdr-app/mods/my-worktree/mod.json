@@ -1,0 +1,21 @@
+{
+  "place": "none",
+  "title": "New worktree",
+  "overlay": {
+    "kind": "dialog",
+    "width": 440,
+    "height": 280
+  },
+  "palette": [
+    {
+      "title": "New worktree",
+      "command": "mod.open",
+      "args": { "name": "my-worktree" },
+      "words": "git branch checkout space"
+    }
+  ],
+  "cloned_from": {
+    "name": "worktree",
+    "version": "0.1.21"
+  }
+}

@@ -1,7 +1,7 @@
 // Workspace spaces adapted from Herdr's shipped spaces mod. Worktrees sit under their checkout,
 // grouped by machine when more than one is known. After a space's name, the repo
 // its first terminal is in now, only where unusual: branch, ahead/behind. Agent state lives in the agents list, not here. Click to
-// switch, right-click for its menu, drag to reorder.
+// switch, right-click or the kebab for its menu, drag to reorder.
 
 import { div, svg } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
@@ -109,6 +109,7 @@ export class SpaceList {
     this.born = {};
     this.pressed = null;
     this.over = null;
+    this.hovered = null; // the space under the pointer: its row shows the kebab
     this.activeAt = -1; // the active space's place among the list's children (headers and rows), -1 when not drawn
     this.machines = [];
     this.machinesLoaded = false;
@@ -501,6 +502,18 @@ export class SpaceList {
       .when(g.behind > 0, (el) => el.child(div().flex_none().child(`\u2193${g.behind}`)));
   }
 
+  // Its slot stays when it's hidden, so the row doesn't shift under the pointer.
+  kebab(w, t) {
+    const slot = h_flex().size(20).mr(-4).flex_none();
+    if (!w.active && this.hovered !== w.id) return slot;
+    return slot.id(`space-menu-${w.id}`).items_center().justify_center().rounded(5)
+      .text_color(t.dim).hover(s => s.bg(t.hover).text_color(t.foreground)).cursor_pointer()
+      .accessibility_label("Space options").tooltip("Space options")
+      .on_mouse_down("left", (_e, cx) => cx.stop_propagation())
+      .on_click(() => this.menu(w))
+      .child(svg("mods/my-sidebar/kebab.svg").size(14));
+  }
+
   row({ w, i, g, tree }, t, fill, fromIndex, sp) {
     const on = w.active;
     const emoji = EMOJI.exec(w.name)?.[0];
@@ -546,6 +559,12 @@ export class SpaceList {
         cx.notify();
       })
       .on_mouse_down("right", () => this.menu(w))
+      .on_hover((hovered, cx) => {
+        if (hovered) this.hovered = w.id;
+        else if (this.hovered === w.id) this.hovered = null;
+        else return;
+        cx.notify();
+      })
       .child(
         h_flex()
           .gap(9)
@@ -555,7 +574,8 @@ export class SpaceList {
           .when(!tree && !letters, el => el.child(h_flex().w(15).flex_none().items_center().justify_center()
             .child(emoji ? div().text_size(13).child(emoji) : div().size(9).rounded(3).bg(fill))))
           .child(div().flex_initial().min_w(SIDE_MIN).truncate().text_color(on ? t.foreground : t.muted).child(emoji && !tree ? w.name.slice(emoji.length).trimStart() : w.name))
-          .child(g ? this.gitTail(g, tree, w.name, t) : div().flex_1()),
+          .child(g ? this.gitTail(g, tree, w.name, t) : div().flex_1())
+          .child(this.kebab(w, t)),
       );
   }
 

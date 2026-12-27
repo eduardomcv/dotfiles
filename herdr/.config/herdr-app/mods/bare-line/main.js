@@ -308,7 +308,7 @@ export default class BareLine extends View {
           .on_click(() => run("mod.open", { name: "picker" }))
           .on_mouse_down("right", (_e, cx) => {
             cx.stop_propagation();
-            openOverlay({ mod: "menu", kind: "popup", width: 216, props: { tab: "space", target: { id: space.id } } });
+            openOverlay({ mod: "my-sidebar", kind: "popup", width: 216, height: 260, props: { menu: "space", space: space.id } });
           })
           .child(space?.name ?? "")))
       // Both slots stay while anything is out of view: the tabs don't move as the counts change during a scroll.

@@ -65,7 +65,11 @@ The cloned mods below are never updated by Herdr; after an upgrade, diff each ag
   Herdr doesn't see bare filenames as links, so only paths with a folder in them (`scripts/status.sh:40`) reach it.
 - `mods/my-sidebar` is a clone of the shipped `sheet-side`. Only the `spaces`, `agents` and `foot` parts and their
   menus are left; the top row and collapsed rail were removed. The footer (`foot`) has the
-  machine switcher and the Settings button.
+  machine switcher and the Settings button. A space's menu opens on right-click or from the kebab on its row, which shows
+  on the active and hovered rows. `bare-line` opens the same menu from the space's name while the sidebar is hidden.
+- `mods/my-worktree` is a clone of the shipped `worktree` dialog that adds buttons to create, remove and cancel with the
+  mouse. Without props it makes a new worktree for the active space, which is how `⌘⇧N` and the palette open it. The
+  layouts Herdr ships still open the original from their menus.
 - `mods/my-tabs` is a clone of the shipped `sheet-tabs`. Only the popup listing hidden tabs is left;
   `bare-line` opens it.
 - `mods/my-toast` is a clone of the shipped `toast` that shows notifications at the top right, only in `bare` (the layout's
@@ -80,7 +84,7 @@ The cloned mods below are never updated by Herdr; after an upgrade, diff each ag
 
 - `ctrl+a` opens `mods/prefix`, a tmux-style prefix popup. Its `⇧r` opens `mods/resize`, which resizes on hjkl/arrows
   until another key. Resize steps live in `mods/resize`.
-  Key hints show after half a second.
+  Key hints show after half a second. `w` / `⇧w` open the new / open worktree dialogs of `mods/my-worktree`.
 - The prefix's `[` opens `mods/copy-mode`: vi motions over the scrollback, `v` / `V` to select, `y` to copy. A one-cell
   selection stands in for the cursor. `/` hands over to Herdr's find bar.
 - `ctrl+hjkl` open `mods/nav-{left,down,up,right}`, one copy per direction (mods can't share code; keep the four in

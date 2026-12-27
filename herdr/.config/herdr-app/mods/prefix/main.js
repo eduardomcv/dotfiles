@@ -7,6 +7,9 @@ const command = (name, args = {}) => () => run(name, args);
 const resizeMode = () =>
   openOverlay({ mod: "resize", kind: "popup", at: "top", offset: 10000, width: 300, height: 88, frame: "none" });
 
+const openWorktree = () =>
+  openOverlay({ mod: "my-worktree", kind: "dialog", width: 560, height: 480, props: { space: focused()?.space, action: "open" } });
+
 const findNode = (node, id) =>
   node?.id === id ? node : (node?.children ?? []).reduce((found, child) => found ?? findNode(child, id), null);
 const togglePanel = (child) => () => {
@@ -51,6 +54,8 @@ const ACTIONS = {
   "l": command("pane.go", { direction: "right" }),
   "z": zoom,
   "shift-s": command("mod.open", { name: "picker" }),
+  "w": command("mod.open", { name: "my-worktree" }),
+  "shift-w": openWorktree,
   "i": urgentAgent,
   "[": command("mod.open", { name: "copy-mode" }),
   "shift-r": resizeMode,
@@ -67,7 +72,7 @@ const ACTIONS = {
 for (let i = 1; i <= 10; i++) ACTIONS[String(i % 10)] = command("tab.select", { index: i });
 
 const HINTS = [
-  [["c", "new tab"], ["n / p", "next / prev tab"], ["1-0", "go to tab"], ["r", "rename tab"], ["⇧←→", "move tab"], ["⇧x", "close tab"], ["⇧s", "go to space"]],
+  [["c", "new tab"], ["n / p", "next / prev tab"], ["1-0", "go to tab"], ["r", "rename tab"], ["⇧←→", "move tab"], ["⇧x", "close tab"], ["⇧s", "go to space"], ["w / ⇧w", "new / open worktree"]],
   [["s", "split down"], ["v", "split right"], ["hjkl", "focus pane"], ["⇧r", "resize mode"], ["x", "close pane"], ["z", "maximize pane"], ["f / g", "files / changes"]],
   [["[", "copy mode"], ["i", "agent needing you"], ["a", "send ctrl+a"], ["⌃l", "clear screen"], ["b", "broadcast"], ["?", "all keys"], ["esc", "cancel"]],
 ];
