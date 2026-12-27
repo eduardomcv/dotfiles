@@ -6,6 +6,7 @@
   "traffic_lights": [14, 10],
   "background": "background",
   "link_handlers": ["my-files"],
+  "toast": "my-toast",
   "terminal_padding": [14, 4],
   "divider": { "width": 1, "color": "border", "hover": "accent" },
   "options": {

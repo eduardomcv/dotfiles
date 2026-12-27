@@ -63,6 +63,9 @@ The cloned mods below are never updated by Herdr; after an upgrade, diff each ag
   the space menu are left; the top row, footer, machines menu and collapsed rail were removed.
 - `mods/my-tabs` is a clone of the shipped `sheet-tabs`. Only the popup listing hidden tabs is left;
   `bare-line` opens it.
+- `mods/my-toast` is a clone of the shipped `toast` that shows notifications at the top right, only in `bare` (the layout's
+  `toast`). Herdr fixes its own at the bottom right, so each one hands its content to a single window and closes. That
+  window does the stacking and the timeouts (8s for errors, 5s for the rest, close to Herdr's).
 - Look lives in `settings.json` and the Catppuccin themes (`themes/catppuccin-{mocha,latte}.json`), with agent
   status colors (`working`, `blocked`, `done`) set in each theme's `colors`.
 
