@@ -4,7 +4,7 @@
   "update": "disable",
   "formatter": true,
   "model": "anthropic/claude-opus-5-5",
-  "default_agent": "plan",
+  "default_agent": "build",
   "permissions": [
     { "action": "shell", "resource": "git push", "effect": "ask" },
     { "action": "shell", "resource": "git push -u*", "effect": "ask" },
@@ -13,7 +13,5 @@
     { "action": "shell", "resource": "git push *:main*", "effect": "ask" },
     { "action": "shell", "resource": "git push *:master*", "effect": "ask" }
   ],
-  "plugins": [
-    "@slkiser/opencode-quota"
-  ]
+  "plugins": ["@slkiser/opencode-quota"]
 }
