@@ -12,9 +12,9 @@ so editing a file here edits the live config.
 
 - Full install (dependencies + stow + git identity prompt): `./scripts/install.sh` — run inside the repo, as non-root.
 - Stow one package manually: `stow -t ~ <package>` (dry run: `stow -nt ~ <package>`; remove: `stow -Dt ~ <package>`).
-  Before stowing `herdr` or `claude` by hand, run `mkdir -p ~/.config/herdr-app/{mods,themes,layouts}` or
-  `mkdir -p ~/.claude` (`install.sh` does this). Otherwise stow links the whole folder and everything the app writes
-  lands in this repo.
+  Before stowing `herdr`, `agents` or `claude` by hand, run `mkdir -p ~/.config/herdr-app/{mods,themes,layouts}` or
+  `mkdir -p ~/.agents/skills ~/.claude/skills` (`install.sh` does this). Otherwise stow links the whole folder and
+  everything the app writes lands in this repo.
 - Call `stow` directly to link packages: `install_dotfiles` in `scripts/lib/dotfiles.sh` reports conflicts as a missing
   package. If a real file is in the way, show how it differs from the repo's and ask which one wins. Don't leave a
   backup file behind.
@@ -31,10 +31,21 @@ so editing a file here edits the live config.
 - Default packages are the ones in the `install_dotfiles` list in `scripts/install.sh`; add a new package there to have
   it installed. `kitty`, `opencode` and `vim` are optional packages: maintained, but stowed by hand, and
   `install.sh` doesn't install the tools they configure.
-- `legacy/` holds legacy configs (agents, emacs, ghostty, hyprland/omarchy, rex, tmux, wezterm, zed). Not installed;
+- `legacy/` holds legacy configs (emacs, ghostty, hyprland/omarchy, rex, tmux, wezterm, zed). Not installed;
   don't update them unless asked.
-- `claude/.claude/CLAUDE.md` holds the global agent directives (inlined) and is stowed to `~/.claude/`; it is not a guide
-  for this repo.
+
+## Global agent config
+
+- `agents/.agents/AGENTS.md` holds the global directives every agent shares; it is not a guide for this repo. Claude Code
+  imports it from `claude/.claude/CLAUDE.md`, which adds only what is specific to Claude. OpenCode reads it through the
+  symlink `opencode/.config/opencode/AGENTS.md`. `claude` and `opencode` therefore need `agents` linked.
+- Only custom skills that work in any agent belong here, in `agents/.agents/skills/<name>/`. OpenCode finds them in
+  `~/.agents/skills`. Claude Code doesn't look there, so also add a relative symlink:
+  `ln -s ../../../agents/.agents/skills/<name> claude/.claude/skills/<name>`. Then restow both packages.
+- Don't store or share third-party skills and plugins (such as those from Claude's marketplace); each agent installs its
+  own.
+- Permission formats differ per agent, so keep the `git push` prompts in `claude/.claude/settings.json` and
+  `opencode/.config/opencode/opencode.json` in sync.
 
 ## Moving packages
 

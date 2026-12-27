@@ -19,7 +19,7 @@ install_dependencies
 source "$DOTFILES_DIR/scripts/lib/dotfiles.sh"
 # Pre-create so stow links files individually instead of folding the whole dir
 # into a symlink (which would let runtime state land in this repo).
-mkdir -p "$HOME/.claude" "$HOME/.config/herdr-app/mods" "$HOME/.config/herdr-app/themes" "$HOME/.config/herdr-app/layouts"
+mkdir -p "$HOME/.agents/skills" "$HOME/.claude/skills" "$HOME/.config/herdr-app/mods" "$HOME/.config/herdr-app/themes" "$HOME/.config/herdr-app/layouts"
 
 install_dotfiles \
 	git \
@@ -27,6 +27,7 @@ install_dotfiles \
 	mise \
 	neovim \
 	herdr \
+	agents \
 	claude
 
 source "$DOTFILES_DIR/scripts/lib/git.sh"
