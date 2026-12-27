@@ -23,7 +23,7 @@ Herdr ships.
 - `layouts/bare.json` is an original layout, not a clone. The terminal fills the window: no pane headers or
   borders. Splits get a hairline, and unfocused panes a `veil`. Keep new UI hidden until it's needed.
 - `mods/bare-line` draws the 30px strip at the top of `space`: the tabs, and the buttons for Files and Changes on the
-  right (`⌘⇧E` and `⌘G`, delivered to `bare-line` as mod commands). The strip is
+  right (`⌘E` and `⌘G`, delivered to `bare-line` as mod commands). The strip is
   always there, so tabs never resize the terminal. Tabs show only when there are several or a pane is zoomed. Drag the
   window by its empty part.
 - A tab's first slot holds its program's icon, or its own agents' status with the sidebar's compact marks, or its number
