@@ -56,7 +56,7 @@ The cloned mods below are never updated by Herdr; after an upgrade, diff each ag
   preview, and the preview draws rows colored by `bat` like the diffs. The row and `bat` code is copied from
   `my-changes` (mods can't share code), so keep the two in sync. It is read-only on purpose:
   Edit opens the file in `nvim` in a new tab. The filter searches what git doesn't ignore, or only the open folders
-  outside a repo.
+  outside a repo. `⌘`-click on a row selects the file or folder in Finder (macOS, local files only).
   Its `link.js` opens `⌘`-clicked paths of local text files in Files, only in `bare` (the layout's `link_handlers`).
   Herdr doesn't see bare filenames as links, so only paths with a folder in them (`scripts/status.sh:40`) reach it.
 - `mods/my-sidebar` is a clone of the shipped `sheet-side`. Only the `spaces` and `agents` parts and

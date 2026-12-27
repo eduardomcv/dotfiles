@@ -1,6 +1,6 @@
 import { View, div, svg } from "gpui-kit";
 import { v_flex, h_flex, InputState, Input, Scrollbar, ScrollHandle, VirtualListScrollHandle, v_virtual_list, h_resizable, resizable_panel } from "gpui-base";
-import { spaces, panes, focused, exec, readTextFile, watchFolder, theme, settings, window, checking, run, shared, setShared } from "herdr";
+import { spaces, panes, focused, exec, readTextFile, watchFolder, theme, settings, window, checking, run, notify, shared, setShared } from "herdr";
 
 // The panels share data in one VM, but their host tasks belong to separate copies.
 const scans = globalThis[Symbol.for("herdr.repoStatus.v2")] ??= new Map();
@@ -330,6 +330,15 @@ export default class Files extends View {
     run("tab.new", { folder: root, argv: ["nvim", ...(line ? [`+${line}`] : []), file] });
   }
 
+  // Selects it in its parent folder: a plain `open` would launch a folder that is an app bundle.
+  showInFinder(file, cx) {
+    if (this.tree.on) { notify({ title: "Can't show in Finder", body: `This file is on ${this.tree.on}`, level: "warning" }); return; }
+    cx.spawn(async () => {
+      const error = await exec("open", ["-R", file]).then(r => r.code === 0 ? null : r.stderr.trim(), String);
+      if (error !== null) notify({ title: "Can't show in Finder", body: error, level: "error" });
+    });
+  }
+
   toggle(path, cx) {
     const tree = this.tree;
     if (tree.folders.has(path)) {
@@ -439,7 +448,8 @@ export default class Files extends View {
     return h_flex().id(`file-${path}`).h(TREE_ROW).flex_none().pl(8 + depth * 14).pr(8).gap(7).items_center().rounded(7).cursor_pointer()
       .when(tree.file === file, e => e.bg(t.selected)).hover(s => s.bg(t.hover))
       .drag_paths([file], { on: tree.on })
-      .on_click((_e, cx) => dir ? this.toggle(path, cx) : this.open(file, null, cx))
+      .on_click((e, cx) => e.modifiers.platform && window()?.platform === "macos" ? this.showInFinder(file, cx)
+        : dir ? this.toggle(path, cx) : this.open(file, null, cx))
       .child(dir ? svg(`mods/files/chevron-${tree.folders.has(path) ? "down" : "right"}.svg`).size(12).flex_none().text_color(t.dim) : div().w(12).flex_none())
       .child(svg(`mods/files/${dir ? "folder" : "file"}.svg`).size(14).flex_none().text_color(t.muted))
       .child(folder === undefined
