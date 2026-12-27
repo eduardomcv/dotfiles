@@ -63,7 +63,8 @@
     "ctrl-shift-enter": "pane.split:right"
   },
   "layout:bare": {
-    "cmd-g": "bare-line.changes"
+    "cmd-g": "bare-line.changes",
+    "cmd-shift-e": "bare-line.files"
   },
   "terminal": {
     "cmd-f": "terminal.search",

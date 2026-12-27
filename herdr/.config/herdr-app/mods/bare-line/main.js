@@ -54,10 +54,11 @@ export default class BareLine extends View {
     this.pressed = this.over = this.hovered = null;
     this.follow = true; // keep the active tab in view, until the person scrolls away
     if (props()?.part !== "tabs" || checking()) return;
-    // keys.json: "bare-line.changes".
+    // keys.json: "bare-line.changes" and "bare-line.files".
     cx.spawn(async () => {
       for (;;) {
-        if (await nextCommand() === "changes") togglePanel("changes");
+        const command = await nextCommand();
+        if (command === "changes" || command === "files") togglePanel(command);
       }
     });
   }
@@ -208,29 +209,22 @@ export default class BareLine extends View {
   // Shared by both views of the panel. The details come from my-changes and my-files, which draw the rest.
   panelHeader(t, view) {
     const { files = 0, add = 0, del = 0 } = shared("changes.summary") ?? {};
-    return h_flex().size_full().min_w(0).pl(8).pr(10).gap(8).items_center().text_size(12.5)
-      .child(this.viewTab(t, "changes", "Changes", view))
-      .child(this.viewTab(t, "files", "Files", view))
+    return h_flex().size_full().min_w(0).pl(14).pr(10).gap(8).items_center().text_size(12.5).text_color(t.foreground)
+      .child(div().flex_none().font_medium().child(view === "files" ? "Files" : "Changes"))
       .child(div().flex_1())
       .when(view === "changes", (el) => el
         .child(div().flex_none().text_size(11).text_color(t.dim).child(`${files} file${files === 1 ? "" : "s"}`))
         .child(div().flex_none().text_size(11).text_color(t.ansi2).child(`+${add}`))
         .child(div().flex_none().text_size(11).text_color(t.ansi1).child(`−${del}`)))
       .when(view === "files", (el) => el.child(div().min_w(0).truncate().text_size(11).text_color(t.dim).child(shared("files.root") ?? "")))
-      .child(this.toggle(t, "panel", "mods/my-changes/changes.svg", view, true, () => run("layout.hide", { id: "panel" })));
+      .child(this.panelToggles(t, view));
   }
 
-  viewTab(t, id, label, view) {
-    return div().id(`view-${id}`).flex_none().h(22).px(8).flex().items_center().rounded(5)
-      .text_color(view === id ? t.foreground : t.muted)
-      .when(view === id, (el) => el.bg(t.selected))
-      .when(view !== id, (el) => el.hover((s) => s.bg(t.hover).text_color(t.foreground)))
-      .on_mouse_down("left", stop).on_click(() => run("layout.select", { stack: "panel-body", child: id }))
-      .child(label);
-  }
-
-  changesToggle(t) {
-    return this.toggle(t, "changes", "mods/my-changes/changes.svg", "changes", false, () => togglePanel("changes"));
+  // The same buttons in the same place whether the panel is open or not.
+  panelToggles(t, view) {
+    return h_flex().flex_none().gap(2)
+      .child(this.toggle(t, "files", "mods/files/folder.svg", "files", view === "files", () => togglePanel("files")))
+      .child(this.toggle(t, "changes", "mods/my-changes/changes.svg", "changes", view === "changes", () => togglePanel("changes")));
   }
 
   render(cx) {
@@ -265,7 +259,7 @@ export default class BareLine extends View {
     const overflows = left.length + right.length > 0;
     const numbers = shared("prefix.open") === true;
 
-    // 9, not 10: the 1px badge block sits after the strip, and the button must line up with the one in panelHeader.
+    // 9, not 10: the 1px badge block sits after the strip, and the buttons must line up with those in panelHeader.
     return h_flex().id("bare-line").size_full().min_w(0).pr(9).gap(8).items_center().text_size(13).text_color(t.muted)
       .on_window_mouse_move((e, cx) => {
         if (e.pressed_button !== "left") this.cancelDrag(cx);
@@ -299,7 +293,7 @@ export default class BareLine extends View {
         .when(right.length > 0, (el) => el.child(this.fade(t, "right"))))
       .when(overflows, (el) => el.child(h_flex().w(34).flex_none().justify_center().child(this.more(t, "right", right))))
       .child(div().flex_1())
-      // While open, the panel's own header has the button, in the same place.
-      .when(!panel, (el) => el.child(this.changesToggle(t)));
+      // While open, the panel's own header has the buttons.
+      .when(!panel, (el) => el.child(this.panelToggles(t, null)));
   }
 }

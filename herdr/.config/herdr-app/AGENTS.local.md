@@ -22,8 +22,8 @@ Herdr ships.
 
 - `layouts/bare.json` is an original layout, not a clone. The terminal fills the window: no pane headers or
   borders. Splits get a hairline, and unfocused panes a `veil`. Keep new UI hidden until it's needed.
-- `mods/bare-line` draws the 30px strip at the top of `space`: the tabs, and the button that opens Changes on the right
-  (`⌘G`, delivered to `bare-line` as a mod command). Files has no button, only the prefix's `f`. The strip is
+- `mods/bare-line` draws the 30px strip at the top of `space`: the tabs, and the buttons for Files and Changes on the
+  right (`⌘⇧E` and `⌘G`, delivered to `bare-line` as mod commands). The strip is
   always there, so tabs never resize the terminal. Tabs show only when there are several or a pane is zoomed. Drag the
   window by its empty part.
 - A tab's first slot holds its program's icon, or its own agents' status with the sidebar's compact marks, or its number
@@ -35,7 +35,8 @@ Herdr ships.
   `⌘⌥B` use.
 - `panel-top` is the header of both views, drawn by `mods/bare-line` in its own block so the window can be dragged by it.
   `mods/my-changes` shares its counts as `changes.summary`, and `mods/my-files` the name of its root as `files.root`.
-  While the panel is open, the button is there instead of in the strip, in the same place.
+  While the panel is open, the two buttons are there instead of in the strip, in the same place: the lit one closes
+  the panel, the other switches view.
 - The views open files in each other through shared `files.open` (`{on, file, line?}`) and `changes.open` (`{on, file}`),
   with absolute paths. The receiving view clears the request once it has read it.
 - `sidebar` is global and tabs belong to a space, so it is a full-height column beside `space`, never under the tabs. Its
