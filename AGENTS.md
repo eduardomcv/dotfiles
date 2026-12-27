@@ -10,14 +10,14 @@ so editing a file here edits the live config.
 
 ## Commands
 
-- Full install (dependencies + stow + git identity prompt): `./scripts/install.sh` — run inside the repo, as non-root.
+- Full install (dependencies + stow + hiding machine-specific files + git identity prompt if unset):
+  `./scripts/install.sh` — run inside the repo, as non-root.
 - Stow one package manually: `stow -t ~ <package>` (dry run: `stow -nt ~ <package>`; remove: `stow -Dt ~ <package>`).
   Before stowing `herdr`, `agents` or `claude` by hand, run `mkdir -p ~/.config/herdr-app/{mods,themes,layouts}` or
   `mkdir -p ~/.agents/skills ~/.claude/skills` (`install.sh` does this). Otherwise stow links the whole folder and
   everything the app writes lands in this repo.
-- Call `stow` directly to link packages: `install_dotfiles` in `scripts/lib/dotfiles.sh` reports conflicts as a missing
-  package. If a real file is in the way, show how it differs from the repo's and ask which one wins. Don't leave a
-  backup file behind.
+- If a real file is in the way of a package, `stow` reports a conflict and links nothing. Show how the file differs from
+  the repo's and ask which one wins. Don't leave a backup file behind.
 - Check packages: `scripts/status.sh` (read-only) lists each package's kind and link state, hidden files, broken links
   and mismatches with this file. Run it before and after changing packages.
 - Hide local edits to machine-specific files from git: `scripts/git_skip_worktree.sh` (undo: `... unskip`).

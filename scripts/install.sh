@@ -30,5 +30,8 @@ install_dotfiles \
 	agents \
 	claude
 
+# Before the identity prompt: git writes the answers through the link into a tracked file.
+"$DOTFILES_DIR/scripts/git_skip_worktree.sh"
+
 source "$DOTFILES_DIR/scripts/lib/git.sh"
 set_user_git_info

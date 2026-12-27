@@ -17,6 +17,7 @@ function check_can_install_dotfiles() {
 function install_dotfiles() {
 	local stow_dir
 	local original_dir
+	local stow_output
 
 	if ! check_can_install_dotfiles; then
 		return 1
@@ -34,8 +35,9 @@ function install_dotfiles() {
 
 	# Simulate stowing from args
 	for package in "$@"; do
-		if ! stow -nt "$DOTFILES_STOW_TARGET" "$package" 2>/dev/null; then
-			echo "Error: the stow directory $stow_dir does not contain a package named $package"
+		if ! stow_output="$(stow -nt "$DOTFILES_STOW_TARGET" "$package" 2>&1)"; then
+			echo "Error: can't link $package, so no packages were linked:" >&2
+			echo "$stow_output" >&2
 			return 1
 		fi
 	done

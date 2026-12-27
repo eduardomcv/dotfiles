@@ -4,6 +4,11 @@ function set_user_git_info() {
 	local git_username=""
 	local git_email=""
 
+	if [[ -n "$(git config --global user.name)" && -n "$(git config --global user.email)" ]]; then
+		echo "Git name and email are already set."
+		return 0
+	fi
+
 	echo -n "(git config) Enter full name: "
 	IFS=$'\n' read -r git_username
 
