@@ -29,7 +29,8 @@ Herdr ships.
 - A tab's first slot holds its program's icon, or its own agents' status with the sidebar's compact marks, or its number
   while the prefix is open (`mods/prefix` sets the shared `prefix.open`). Slots have fixed widths so tabs don't shift.
   The list behind the overflow counts is the popup of `mods/my-tabs`.
-- The sidebar is the only global view of agents: don't show other spaces' agents elsewhere.
+- The sidebar is the only global view of agents: don't show other spaces' agents elsewhere. The one exception is the dot on
+  its button while it is hidden: an agent outside the shown tab is blocked. It names no agent, only the tooltip counts.
 - `panel` is a full-height column beside `space`, like the sidebar, though its content follows the focused pane. It has
   two views, Changes and Files. `panel`, `panel-body`, `files` and `changes` keep the ids the prefix's `f` / `g` and
   `⌘⌥B` use.

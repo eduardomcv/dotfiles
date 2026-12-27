@@ -1,6 +1,6 @@
 import { View, div, svg, image, PathBuilder, Background } from "gpui-kit";
 import { h_flex, ScrollHandle } from "gpui-base";
-import { checking, exec, focused, home, layout, nextCommand, openOverlay, panes, props, run, setShared, settings, shared, spaces, theme, window } from "herdr";
+import { agents, checking, exec, focused, home, layout, nextCommand, openOverlay, panes, props, run, setShared, settings, shared, spaces, theme, window } from "herdr";
 
 // The three macOS window buttons and the gap after them, in unzoomed px.
 const LIGHTS_WIDTH = 64;
@@ -91,7 +91,7 @@ export default class BareLine extends View {
     });
   }
 
-  toggle(t, id, icon, name, open, action, badge = false) {
+  toggle(t, id, icon, name, open, action, badge = null) {
     const label = `${open ? "Hide" : "Show"} ${name}`;
     return div().id(`toggle-${id}`).relative().w(28).h(22).flex().flex_none().items_center().justify_center().rounded(4)
       .text_color(open ? t.accent : t.muted)
@@ -99,16 +99,20 @@ export default class BareLine extends View {
       .accessibility_label(label).tooltip(label)
       .on_mouse_down("left", stop).on_click(action)
       .child(svg(icon).size(15))
-      .when(badge, (el) => el.child(div().absolute().top(2).right(3).size(6).rounded_full().bg(t.accent)));
+      .when(Boolean(badge), (el) => el.child(div().absolute().top(2).right(3).size(6).rounded_full().bg(badge)));
   }
 
   // Beside the window buttons, so it stays put when the sidebar opens under it.
   sidebarToggle(t, root, open) {
     const w = window();
     const lights = w?.platform === "macos" && !w.fullscreen ? (root?.traffic_lights?.[0] ?? 0) + LIGHTS_WIDTH : 0;
+    // The open sidebar lists the agents itself, and those in the shown tab are already in view.
+    const shownTab = spaces().find((s) => s.active)?.tabs.find((x) => x.active)?.id;
+    const waiting = open ? 0 : agents().filter((a) => a.status === "blocked" && a.tab !== shownTab).length;
+    const name = waiting ? `spaces and agents (${waiting} need${waiting === 1 ? "s" : ""} you)` : "spaces and agents";
     return div().flex_none().pl(Math.max(10, lights / (settings().zoom ?? 1)))
-      .child(this.toggle(t, "sidebar", "mods/workspace-chrome/sidebar.svg", "spaces and agents", open,
-        () => run("layout.toggle", { id: "sidebar" })));
+      .child(this.toggle(t, "sidebar", "mods/workspace-chrome/sidebar.svg", name, open,
+        () => run("layout.toggle", { id: "sidebar" }), waiting ? t.blocked : null));
   }
 
   // The scroll position only settles after layout, so look a moment later.
@@ -255,7 +259,7 @@ export default class BareLine extends View {
     return h_flex().flex_none().gap(2)
       .child(this.toggle(t, "files", "mods/files/folder.svg", "files", view === "files", () => togglePanel("files")))
       .child(this.toggle(t, "changes", "mods/my-changes/changes.svg", dirty ? "uncommitted changes" : "changes", view === "changes",
-        () => togglePanel("changes"), dirty && view !== "changes"));
+        () => togglePanel("changes"), dirty && view !== "changes" ? t.accent : null));
   }
 
   render(cx) {
