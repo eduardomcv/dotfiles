@@ -37,6 +37,9 @@ Herdr ships.
   `mods/my-changes` shares its counts as `changes.summary`, and `mods/my-files` the name of its root as `files.root`.
   While the panel is open, the two buttons are there instead of in the strip, in the same place: the lit one closes
   the panel, the other switches view.
+- The dot on the Changes button means the focused pane's repo has uncommitted changes. `mods/bare-line` checks with its own
+  `git status` (every 3s while the window is active) and shares it as `changes.dirty`, because `my-changes` doesn't run
+  until the panel is first opened. The dot is hidden while Changes is open.
 - The views open files in each other through shared `files.open` (`{on, file, line?}`) and `changes.open` (`{on, file}`),
   with absolute paths. The receiving view clears the request once it has read it.
 - `sidebar` is global and tabs belong to a space, so it is a full-height column beside `space`, never under the tabs. Its

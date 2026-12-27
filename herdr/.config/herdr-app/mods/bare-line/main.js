@@ -1,6 +1,6 @@
 import { View, div, svg, image, PathBuilder, Background } from "gpui-kit";
 import { h_flex, ScrollHandle } from "gpui-base";
-import { checking, home, layout, nextCommand, openOverlay, panes, props, run, settings, shared, spaces, theme, window } from "herdr";
+import { checking, exec, focused, home, layout, nextCommand, openOverlay, panes, props, run, setShared, settings, shared, spaces, theme, window } from "herdr";
 
 // The three macOS window buttons and the gap after them, in unzoomed px.
 const LIGHTS_WIDTH = 64;
@@ -44,6 +44,14 @@ function togglePanel(child) {
   run("layout.show", { id: "panel" });
 }
 
+// The folder my-changes shows: the focused terminal's, on its machine.
+function location() {
+  const space = spaces().find((s) => s.active), f = focused();
+  const pane = f?.pane ? panes().find((p) => p.pane === f.pane) : null;
+  const on = f?.pane === null ? (f.terminal?.includes("/") ? f.terminal.split("/")[0] : null) : space?.machine ?? null;
+  return { cwd: pane?.cwd || f?.cwd || space?.folder, on };
+}
+
 const stop = (_e, cx) => cx.stop_propagation();
 
 export default class BareLine extends View {
@@ -61,16 +69,37 @@ export default class BareLine extends View {
         if (command === "changes" || command === "files") togglePanel(command);
       }
     });
+    cx.timer.every(500, (cx) => this.checkChanges(cx));
   }
 
-  toggle(t, id, icon, name, open, action) {
+  // my-changes only runs once the panel has been opened, so the badge needs its own look at the repo.
+  checkChanges(cx) {
+    if (window()?.active === false) return;
+    const { cwd, on } = location(), key = JSON.stringify([on, cwd]);
+    if (this.scan?.key === key && (this.scan.running || Date.now() < this.scan.next)) return;
+    const scan = this.scan = { key, running: true };
+    cx.spawn(async () => {
+      const started = Date.now();
+      const args = ["--no-optional-locks", "-c", "core.fsmonitor=false", "status", "--porcelain", "--no-renames", "--untracked-files=normal"];
+      const result = cwd ? await exec("git", args, { cwd, on }).catch(() => null) : null;
+      scan.running = false;
+      // Slow repos are looked at less often.
+      scan.next = Date.now() + Math.max(3000, 10 * (Date.now() - started));
+      if (this.scan !== scan) return;
+      const dirty = result?.code === 0 && result.stdout !== "";
+      if (shared("changes.dirty") !== dirty) setShared("changes.dirty", dirty);
+    });
+  }
+
+  toggle(t, id, icon, name, open, action, badge = false) {
     const label = `${open ? "Hide" : "Show"} ${name}`;
-    return div().id(`toggle-${id}`).w(28).h(22).flex().flex_none().items_center().justify_center().rounded(4)
+    return div().id(`toggle-${id}`).relative().w(28).h(22).flex().flex_none().items_center().justify_center().rounded(4)
       .text_color(open ? t.accent : t.muted)
       .hover((s) => s.bg(t.hover).text_color(open ? t.accent : t.foreground))
       .accessibility_label(label).tooltip(label)
       .on_mouse_down("left", stop).on_click(action)
-      .child(svg(icon).size(15));
+      .child(svg(icon).size(15))
+      .when(badge, (el) => el.child(div().absolute().top(2).right(3).size(6).rounded_full().bg(t.accent)));
   }
 
   // Beside the window buttons, so it stays put when the sidebar opens under it.
@@ -222,9 +251,11 @@ export default class BareLine extends View {
 
   // The same buttons in the same place whether the panel is open or not.
   panelToggles(t, view) {
+    const dirty = shared("changes.dirty") === true;
     return h_flex().flex_none().gap(2)
       .child(this.toggle(t, "files", "mods/files/folder.svg", "files", view === "files", () => togglePanel("files")))
-      .child(this.toggle(t, "changes", "mods/my-changes/changes.svg", "changes", view === "changes", () => togglePanel("changes")));
+      .child(this.toggle(t, "changes", "mods/my-changes/changes.svg", dirty ? "uncommitted changes" : "changes", view === "changes",
+        () => togglePanel("changes"), dirty && view !== "changes"));
   }
 
   render(cx) {
