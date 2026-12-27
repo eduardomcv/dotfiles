@@ -51,6 +51,26 @@ It's safe to run again. It doesn't change the login shell, so if that isn't Zsh 
 chsh -s "$(command -v zsh)"
 ```
 
+### With a coding agent
+
+If the machine already has a coding agent, it can check for conflicts first and verify the result. Clone the repo, start
+the agent inside it and paste:
+
+```text
+Set up this machine with these dotfiles. Read README.md and AGENTS.md first.
+
+1. Run scripts/status.sh. For each package in conflict, show me how my files differ from the repo's and ask which
+   version wins. Don't delete, move or overwrite anything until I answer.
+2. If my global git name or email isn't set, ask me for both and set them with `git config --global`.
+3. Tell me what scripts/install.sh will change on this system, then ask me to run it in my own terminal, because it can
+   ask for my password. Wait until I say it's done.
+4. Run scripts/status.sh again and fix any problems with the default packages. Then ask which optional packages I want
+   and link those.
+5. If my login shell isn't Zsh, give me the command to change it.
+
+Don't commit or push anything.
+```
+
 ## Everyday use
 
 Run these from the root of the repo:
