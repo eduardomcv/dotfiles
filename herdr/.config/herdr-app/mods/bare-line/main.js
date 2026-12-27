@@ -217,7 +217,7 @@ export default class BareLine extends View {
         .child(div().flex_none().text_size(11).text_color(t.ansi2).child(`+${add}`))
         .child(div().flex_none().text_size(11).text_color(t.ansi1).child(`−${del}`)))
       .when(view === "files", (el) => el.child(div().min_w(0).truncate().text_size(11).text_color(t.dim).child(shared("files.root") ?? "")))
-      .child(this.toggle(t, "panel", "mods/my-changes/changes.svg", "panel", true, () => run("layout.hide", { id: "panel" })));
+      .child(this.toggle(t, "panel", "mods/my-changes/changes.svg", view, true, () => run("layout.hide", { id: "panel" })));
   }
 
   viewTab(t, id, label, view) {

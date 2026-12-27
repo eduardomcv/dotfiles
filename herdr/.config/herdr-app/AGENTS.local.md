@@ -57,6 +57,7 @@ The cloned mods below are never updated by Herdr; after an upgrade, diff each ag
   Edit opens the file in `nvim` in a new tab. The filter searches what git doesn't ignore, or only the open folders
   outside a repo.
   Its `link.js` opens `⌘`-clicked paths of local text files in Files, only in `bare` (the layout's `link_handlers`).
+  Herdr doesn't see bare filenames as links, so only paths with a folder in them (`scripts/status.sh:40`) reach it.
 - `mods/my-sidebar` is a clone of the shipped `sheet-side`. Only the `spaces` and `agents` parts and
   the space menu are left; the top row, footer, machines menu and collapsed rail were removed.
 - `mods/my-tabs` is a clone of the shipped `sheet-tabs`. Only the popup listing hidden tabs is left;
