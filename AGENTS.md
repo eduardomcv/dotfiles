@@ -4,22 +4,23 @@ This file provides guidance to AI coding agents when working with code in this r
 
 ## What this is
 
-Personal dotfiles managed with GNU Stow. Each top-level directory (except `scripts/`, `config/`, `docs/`, `legacy/`) is a
-package whose contents mirror `$HOME`: `neovim/.config/nvim/...` → `~/.config/nvim/...`. Files are symlinked,
-so editing a file here edits the live config.
+Personal dotfiles managed with GNU Stow. Each top-level directory (except `scripts/`, `config/`, `docs/`, `optional/`,
+`legacy/`) is a default package, and each directory in `optional/` is an optional one. Their contents mirror `$HOME`:
+`neovim/.config/nvim/...` → `~/.config/nvim/...`. Files are symlinked, so editing a file here edits the live config.
 
 ## Commands
 
 - Full install (dependencies + stow + hiding machine-specific files + git identity prompt if unset):
   `./scripts/install.sh` — run inside the repo, as non-root.
 - Stow one package manually: `stow -t ~ <package>` (dry run: `stow -nt ~ <package>`; remove: `stow -Dt ~ <package>`).
+  For an optional package add `-d optional`: `stow -d optional -t ~ <package>`.
   Before stowing `herdr`, `agents` or `claude` by hand, run `mkdir -p ~/.config/herdr-app/{mods,themes,layouts}` or
   `mkdir -p ~/.agents/skills ~/.claude/skills` (`install.sh` does this). Otherwise stow links the whole folder and
   everything the app writes lands in this repo.
 - If a real file is in the way of a package, `stow` reports a conflict and links nothing. Show how the file differs from
   the repo's and ask which one wins. Don't leave a backup file behind.
 - Check packages: `scripts/status.sh` (read-only) lists each package's kind and link state, hidden files, broken links
-  and mismatches with this file. Run it before and after changing packages.
+  and mismatches with `install.sh`. Run it before and after changing packages.
 - Hide local edits to machine-specific files from git: `scripts/git_skip_worktree.sh` (undo: `... unskip`).
   Files covered are listed in `MACHINE_SPECIFIC_FILES` there (zshrc/zshenv, git config, mise config).
   Changes to those files won't show in `git status` until unskipped.
@@ -29,28 +30,28 @@ so editing a file here edits the live config.
 ## Layout
 
 - Default packages are the ones in the `install_dotfiles` list in `scripts/install.sh`; add a new package there to have
-  it installed. `kitty`, `opencode` and `vim` are optional packages: maintained, but stowed by hand, and
-  `install.sh` doesn't install the tools they configure.
-- `legacy/` holds legacy configs (emacs, ghostty, hyprland/omarchy, rex, tmux, wezterm, zed). Not installed;
-  don't update them unless asked.
+  it installed.
+- `optional/` holds optional packages: maintained, but stowed by hand, and `install.sh` doesn't install the tools they
+  configure.
+- `legacy/` holds legacy configs. Not installed; don't update them unless asked.
 
 ## Global agent config
 
 - `agents/.agents/AGENTS.md` holds the global directives every agent shares; it is not a guide for this repo. Claude Code
   imports it from `claude/.claude/CLAUDE.md`, which adds only what is specific to Claude. OpenCode reads it through the
-  symlink `opencode/.config/opencode/AGENTS.md`. `claude` and `opencode` therefore need `agents` linked.
+  symlink `optional/opencode/.config/opencode/AGENTS.md`. `claude` and `opencode` therefore need `agents` linked.
 - Only custom skills that work in any agent belong here, in `agents/.agents/skills/<name>/`. OpenCode finds them in
   `~/.agents/skills`. Claude Code doesn't look there, so also add a relative symlink:
   `ln -s ../../../agents/.agents/skills/<name> claude/.claude/skills/<name>`. Then restow both packages.
 - Don't store or share third-party skills and plugins (such as those from Claude's marketplace); each agent installs its
   own.
 - Permission formats differ per agent, so keep the `git push` prompts in `claude/.claude/settings.json` and
-  `opencode/.config/opencode/opencode.json` in sync.
+  `optional/opencode/.config/opencode/opencode.json` in sync.
 
 ## Moving packages
 
-- Unlink a package before moving it to `legacy/`; afterwards `stow -D` exits 0 but leaves broken links. The same goes for
-  other machines, so remind the user to unlink there before pulling.
+- Unlink a package before moving it (to `optional/`, `legacy/` or back); afterwards `stow -D` exits 0 but leaves broken
+  links. The same goes for other machines, so remind the user to unlink there before pulling.
 - If the package has files in `MACHINE_SPECIFIC_FILES`, their local edits may be private and this repo is public. Before
   moving it, save the edits outside the repo, run `git update-index --no-skip-worktree <file>` and `git restore <file>`,
   and take the file off the list.

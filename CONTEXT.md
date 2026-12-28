@@ -7,19 +7,19 @@ Personal configuration for the tools used on every machine, kept in one repo and
 ### Packages
 
 **Package**:
-A top-level directory holding one tool's configuration, laid out as it appears under the home directory.
+A directory holding one tool's configuration, laid out as it appears under the home directory.
 _Avoid_: Config, module, stow directory
 
 **Default package**:
-A package that every install links.
+A package that every install links, kept at the top level of the repo.
 _Avoid_: Core package, installed package
 
 **Optional package**:
-A maintained package that is linked by hand on the machines that want it.
+A maintained package that is linked by hand on the machines that want it, kept in `optional/`.
 _Avoid_: Extra, unused package
 
 **Legacy config**:
-Retired configuration kept for reference, neither installed nor maintained.
+Retired configuration kept for reference in `legacy/`, neither installed nor maintained.
 _Avoid_: Old package, archived package, deprecated config
 
 **Dependency**:

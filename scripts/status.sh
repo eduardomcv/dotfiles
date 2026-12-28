@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reports the kind and link state of every package, plus hidden files, broken links and AGENTS.md mismatches. Read-only.
+# Reports the kind and link state of every package, plus hidden files, broken links and install.sh mismatches. Read-only.
 
 set -euo pipefail
 
@@ -14,12 +14,6 @@ DEFAULT_PACKAGES="$(awk '
 	/^install_dotfiles/ { inside = 1; sub(/^install_dotfiles/, "") }
 	inside { more = /\\$/; gsub(/\\/, ""); print; if (!more) exit }
 ' scripts/install.sh | xargs)"
-OPTIONAL_LINE="$(tr '\n' ' ' <AGENTS.md | grep -oE '[^.:]*optional packages' | head -n 1 || true)"
-LEGACY_LINE="$(grep -E 'holds legacy configs' AGENTS.md || true)"
-
-function is_default() {
-	[[ " $DEFAULT_PACKAGES " == *" $1 "* ]]
-}
 
 # Compares each file with its counterpart under $HOME, so it works for folded and unfolded links.
 function link_state() {
@@ -50,34 +44,32 @@ function link_state() {
 	fi
 }
 
+function report() {
+	printf '%-10s %-12s %s\n' "$1" "$2" "$3"
+}
+
 for dir in */; do
 	package="${dir%/}"
 	case "$package" in
-	scripts | config | docs | legacy) continue ;;
+	scripts | config | docs | optional | legacy) continue ;;
 	esac
 
-	if is_default "$package"; then
-		kind="default"
-		if [[ "$OPTIONAL_LINE" == *"\`$package\`"* ]]; then
-			PROBLEMS+=("$package is in install.sh but AGENTS.md lists it as optional")
-		fi
-	else
-		kind="optional"
-		if [[ "$OPTIONAL_LINE" != *"\`$package\`"* ]]; then
-			PROBLEMS+=("$package is not in install.sh and AGENTS.md doesn't list it as optional")
-		fi
+	report "default" "$package" "$(link_state "$package")"
+	if [[ " $DEFAULT_PACKAGES " != *" $package "* ]]; then
+		PROBLEMS+=("$package is a top-level package but install.sh doesn't link it: add it there or move it to optional/")
 	fi
-	printf '%-10s %-12s %s\n' "$kind" "$package" "$(link_state "$package")"
 done
 
 for package in $DEFAULT_PACKAGES; do
 	[[ -d "$package" ]] || PROBLEMS+=("install.sh links $package, which doesn't exist")
 done
 
+for dir in optional/*/; do
+	report "optional" "$(basename "$dir")" "$(link_state "${dir%/}")"
+done
+
 for dir in legacy/*/; do
-	package="$(basename "$dir")"
-	printf '%-10s %s\n' "legacy" "$package"
-	grep -qw -- "$package" <<<"$LEGACY_LINE" || PROBLEMS+=("legacy/$package is missing from the legacy list in AGENTS.md")
+	report "legacy" "$(basename "$dir")" "-"
 done
 
 HERDR_KEYMAP="herdr/.config/herdr-app/$(herdr_keymap)"
@@ -93,8 +85,8 @@ while IFS= read -r link; do
 	[[ -n "$link" ]] && PROBLEMS+=("broken link: $link -> $(readlink "$link")")
 done < <(
 	find_broken_links "$HOME" -maxdepth 1
-	# The top-level directories that packages, current or legacy, put files in.
-	git ls-files | sed -nE 's#^(legacy/)?[^/]+/(\.[^/]+)/.*#\2#p' | sort -u | while IFS= read -r top; do
+	# The top-level directories that packages of any kind put files in.
+	git ls-files | sed -nE 's#^((optional|legacy)/)?[^/]+/(\.[^/]+)/.*#\3#p' | sort -u | while IFS= read -r top; do
 		[[ -d "$HOME/$top" ]] && find_broken_links "$HOME/$top" -mindepth 1 -maxdepth 5
 	done
 )

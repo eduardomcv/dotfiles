@@ -7,8 +7,12 @@ If you're visiting, borrow whatever looks useful, but don't run the installer: i
 
 ## Packages
 
-Each package is a top-level directory laid out as it appears under `$HOME`: `neovim/.config/nvim/init.lua` is linked to
+Each package is a directory laid out as it appears under `$HOME`: `neovim/.config/nvim/init.lua` is linked to
 `~/.config/nvim/init.lua`.
+
+### Default
+
+The top-level packages, which the installer links on every machine.
 
 | Package    | Configures                                      | Notes                                               |
 | ---------- | ----------------------------------------------- | --------------------------------------------------- |
@@ -19,12 +23,20 @@ Each package is a top-level directory laid out as it appears under `$HOME`: `neo
 | `herdr`    | Herdr                                           | A terminal-first layout, themes and mods            |
 | `agents`   | Coding agents                                   | Global directives shared by every agent             |
 | `claude`   | [Claude Code](https://claude.com/claude-code)   | Needs `agents`                                      |
-| `kitty`    | [kitty](https://sw.kovidgoyal.net/kitty/)       | Optional                                            |
-| `opencode` | [OpenCode](https://opencode.ai)                 | Optional, needs `agents`                            |
-| `vim`      | [Vim](https://www.vim.org)                      | Optional                                            |
 
-The installer links every package except the optional ones, which are linked by hand and need their tool installed
-separately. `legacy/` keeps retired configs for reference; they are neither installed nor maintained.
+### Optional
+
+Kept in `optional/`. Link them by hand on the machines that want them, and install their tool separately.
+
+| Package    | Configures                                | Notes          |
+| ---------- | ----------------------------------------- | -------------- |
+| `kitty`    | [kitty](https://sw.kovidgoyal.net/kitty/) |                |
+| `opencode` | [OpenCode](https://opencode.ai)           | Needs `agents` |
+| `vim`      | [Vim](https://www.vim.org)                |                |
+
+### Legacy
+
+`legacy/` keeps retired configs for reference; they are neither installed nor maintained.
 
 ## Setup
 
@@ -81,6 +93,8 @@ stow -nvt ~ <package>    # preview linking a package
 stow -t ~ <package>      # link it
 stow -Dt ~ <package>     # unlink it
 ```
+
+For an optional package, add `-d optional`: `stow -d optional -t ~ <package>`.
 
 Before linking `herdr`, `agents` or `claude` by hand, create the folders their tools write to. Otherwise Stow links the
 whole folder and those files end up in this repo:
