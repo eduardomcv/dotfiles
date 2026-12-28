@@ -81,10 +81,29 @@ Don't use `stow --adopt` to get past a conflict: it overwrites the repo's files 
 
 - Read `~/.config/herdr-app/AGENTS.md` (written by the app) first, then `herdr/.config/herdr-app/AGENTS.local.md`
   (this setup: reloading after repo edits, the Offstage layout, the key mods).
-- The layout, its mods and the Catppuccin themes live in their own public repo, `eduardomcv/herdr-offstage`, cloned beside
-  this one. `scripts/link_offstage.sh` (run by `install.sh`) clones and links it; it never pulls. Change the layout there.
 - Keys are per system: `keys.macos.json` and `keys.linux.json`. `scripts/link_herdr_keys.sh` (run by `install.sh`) links
   the right one as `~/.config/herdr-app/keys.json`; run it after stowing `herdr` by hand.
+
+### Offstage layout
+
+The Herdr layout, its `offstage-*` mods and the Catppuccin themes live in their own public repo, `eduardomcv/herdr-offstage`,
+cloned beside this one (`../herdr-offstage`) and linked into `~/.config/herdr-app/`. The keyboard mods (`prefix`, `nav-*`,
+etc.), keymaps and settings stay here.
+
+- **Set up:** `scripts/link_offstage.sh` (run by `install.sh`) clones the repo if it's missing and links it. Run it after
+  stowing `herdr` by hand. If a real file is in the way it links nothing: show how the file differs and ask which one wins.
+- **Change:** read `../herdr-offstage/AGENTS.md` and `RECIPE.md` first. Edits there are live once Herdr reloads: `touch -h` the
+  link under `~/.config/herdr-app/`, run `herdr-app check` on each changed mod, then `herdr-app status`. If an error stays
+  after the fix, switch to another layout and back.
+- **Add, rename or remove a file or mod:** run the link script again after adding. It doesn't remove old links, so delete those
+  by hand, and only if they are symlinks into `herdr-offstage`.
+- **Keep in sync:** the layout's keys are in its `keys.json` and in `keys.macos.json` here. `mods/prefix` here uses its
+  `offstage-worktree` mod and its `panel`, `panel-body`, `files` and `changes` ids.
+- **Commit:** separately in each repo. Pushing `herdr-offstage` publishes to everyone at herdr.dev/layouts, so push it only when
+  asked to for that repo.
+- **Update another machine:** `git -C ../herdr-offstage pull`, then run the link script. The script never pulls.
+- Herdr may rewrite the layout file itself, for example when a new mod handles links. Check `git status` there, and don't
+  commit a rewrite nobody asked for.
 
 ## Neovim config
 

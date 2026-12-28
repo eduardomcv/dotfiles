@@ -60,12 +60,17 @@ _Avoid_: Skipped file, local file, ignored file
 
 ### Herdr
 
+**Offstage**:
+The Herdr layout used here, together with the mods and themes it needs. It is published from its own repo and linked from
+there, so it is not a package.
+_Avoid_: Bare layout, herdr package
+
 **Clone**:
 A personal copy of a layout or mod that Herdr ships, which Herdr upgrades never touch.
 _Avoid_: Fork, override, custom mod
 
 **Original**:
-A layout or mod written here from scratch, with no shipped counterpart.
+A layout or mod written from scratch, here or in Offstage, with no shipped counterpart.
 _Avoid_: Custom mod, personal mod
 
 **Keymap**:

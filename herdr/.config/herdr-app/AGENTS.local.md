@@ -1,12 +1,12 @@
 # Local Herdr setup
 
 This setup is stowed from a dotfiles repo (`~/Projects/dotfiles/herdr/.config/herdr-app/`). Everything here that is
-a symlink lives in that repo or, for the layout, in `herdr-offstage`; edit it there, and leave the app-written files (`view.json`, `shared.json`, `.d.ts`,
-`jsconfig.json`, `layouts/.state/`) out of it.
+a symlink lives in that repo or, for the layout, in `~/Projects/herdr-offstage`. Edit it there, and leave the app-written
+files (`view.json`, `shared.json`, `.d.ts`, `jsconfig.json`, `layouts/.state/`) out of both.
 
 ## Reloading
 
-Herdr doesn't notice edits made through the repo path. After editing a stowed file, `touch -h` its path under
+Herdr doesn't notice edits made through the repo path. After editing a linked file in either repo, `touch -h` its path under
 `~/.config/herdr-app/` (e.g. `touch -h ~/.config/herdr-app/{keys,settings}.json`), then look for `*.error` files and run
 `herdr-app status`. Mods still need `herdr-app check`.
 
@@ -55,3 +55,5 @@ What ties it to this setup:
 ## Updates
 
 Herdr is installed as a Homebrew cask, so `settings.json` has `"updates": "off"`; update with `brew upgrade`.
+After an upgrade, copy new default keys into both keymaps (see Keys) and diff Offstage's cloned mods against the shipped
+ones (see "Cloned mods" in its `AGENTS.md`).
