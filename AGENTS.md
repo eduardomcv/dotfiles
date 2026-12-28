@@ -56,6 +56,27 @@ Personal dotfiles managed with GNU Stow. Each top-level directory (except `scrip
   moving it, save the edits outside the repo, run `git update-index --no-skip-worktree <file>` and `git restore <file>`,
   and take the file off the list.
 
+## Repairing packages
+
+When a package was moved in the repo before being unlinked (usually by pulling on another machine), its links still
+point at the old folder. Signs in `scripts/status.sh`: a broken link into this repo, a package that should be linked
+showing `not linked`, or an old top-level folder reported as missing from `install.sh`.
+
+1. Find the old links with `readlink`; `git log --follow --name-status -- <file>` shows where the package went.
+2. Check the old folder for files git didn't move, such as OpenCode's `service.json`. They keep a folder link from
+   looking broken, and they may be private: the package's `.gitignore` has moved, so git may now offer to commit them.
+   Don't print their contents or stage them.
+3. Remove the old links. If the old package folder still exists, run `stow -Dt ~ <package>` first. It can't remove links
+   to files that are no longer there, so list any that remain, ask for confirmation, then `rm` each one. Only remove
+   symlinks that point into this repo's old folder, never real files.
+4. Move the leftover files to the same path in the new folder with `mv -n`, then remove the empty old folders with
+   `rmdir`. If a file already exists there, show the difference (unless it's private) and ask which one wins.
+5. Preview with `stow -nvt ~ <package>`, then link (add `-d optional` for optional packages). Don't relink a package that
+   moved to `legacy/`.
+6. Run `scripts/status.sh` again, and `git status` to check that no leftover file shows up as untracked.
+
+Don't use `stow --adopt` to get past a conflict: it overwrites the repo's files with the machine's.
+
 ## Herdr config
 
 - Read `~/.config/herdr-app/AGENTS.md` (written by the app) first, then `herdr/.config/herdr-app/AGENTS.local.md`
