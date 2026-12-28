@@ -26,6 +26,28 @@ _Avoid_: Old package, archived package, deprecated config
 Software that a system package manager installs so the packages have something to configure.
 _Avoid_: Package
 
+**Global directives**:
+The instructions every coding agent follows in any project, as opposed to the guide for working in this repo.
+_Avoid_: Global rules, agent config
+
+### Linking
+
+**Link**:
+To make a package's files appear in the home directory as symlinks into this repo.
+_Avoid_: Install, deploy
+
+**Conflict**:
+A real file in the home directory sitting where a package's link should go. The owner decides which version wins.
+_Avoid_: Mismatch, merge conflict
+
+**Leftover file**:
+An untracked file that stays in a package's old folder after git moves the package. It may be private.
+_Avoid_: Orphan, stray file
+
+**Repair**:
+To relink a package whose links still point at the folder it was moved from, keeping its leftover files.
+_Avoid_: Reinstall, restow, fix
+
 ### Machines
 
 **Live config**:
@@ -42,6 +64,10 @@ _Avoid_: Skipped file, local file, ignored file
 A personal copy of a layout or mod that Herdr ships, which Herdr upgrades never touch.
 _Avoid_: Fork, override, custom mod
 
-**Original mod**:
-A mod written here from scratch, with no shipped counterpart.
+**Original**:
+A layout or mod written here from scratch, with no shipped counterpart.
 _Avoid_: Custom mod, personal mod
+
+**Keymap**:
+The complete set of Herdr keys for one operating system: Herdr's defaults plus the personal ones.
+_Avoid_: Shortcuts file

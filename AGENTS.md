@@ -100,7 +100,7 @@ Don't use `stow --adopt` to get past a conflict: it overwrites the repo's files 
 ## Git workflow
 
 - When asked to push, push directly to `main` without a warning, extra confirmation, branch or PR. This is a personal
-  repo with no peer review, so this overrides the global rules on protected branches and pull requests. Force pushes
+  repo with no peer review, so this overrides the global directives on protected branches and pull requests. Force pushes
   still need explicit confirmation.
 
 ## Agent skills
