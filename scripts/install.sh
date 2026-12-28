@@ -31,6 +31,7 @@ install_dotfiles \
 	claude
 
 "$DOTFILES_DIR/scripts/link_herdr_keys.sh"
+"$DOTFILES_DIR/scripts/link_offstage.sh"
 
 # Before the identity prompt: git writes the answers through the link into a tracked file.
 "$DOTFILES_DIR/scripts/git_skip_worktree.sh"

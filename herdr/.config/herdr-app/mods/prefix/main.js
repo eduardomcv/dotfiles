@@ -8,7 +8,7 @@ const resizeMode = () =>
   openOverlay({ mod: "resize", kind: "popup", at: "top", offset: 10000, width: 300, height: 88, frame: "none" });
 
 const openWorktree = () =>
-  openOverlay({ mod: "my-worktree", kind: "dialog", width: 560, height: 480, props: { space: focused()?.space, action: "open" } });
+  openOverlay({ mod: "offstage-worktree", kind: "dialog", width: 560, height: 480, props: { space: focused()?.space, action: "open" } });
 
 const findNode = (node, id) =>
   node?.id === id ? node : (node?.children ?? []).reduce((found, child) => found ?? findNode(child, id), null);
@@ -58,7 +58,7 @@ const ACTIONS = {
   "shift-l": command("pane.swap", { direction: "right" }),
   "z": zoom,
   "shift-s": command("mod.open", { name: "picker" }),
-  "w": command("mod.open", { name: "my-worktree" }),
+  "w": command("mod.open", { name: "offstage-worktree" }),
   "shift-w": openWorktree,
   "i": urgentAgent,
   "shift-n": command("agent.next"),
@@ -97,7 +97,7 @@ export default class Prefix extends View {
     this.handle = cx.focus_handle();
     this.handle.focus();
     this.hints = checking();
-    // Bare's tabs show their numbers while this is open.
+    // Offstage's tabs show their numbers while this is open.
     if (!checking()) setShared("prefix.open", true);
     cx.timer.after(HINT_DELAY, (cx) => {
       this.hints = true;

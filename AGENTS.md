@@ -80,7 +80,9 @@ Don't use `stow --adopt` to get past a conflict: it overwrites the repo's files 
 ## Herdr config
 
 - Read `~/.config/herdr-app/AGENTS.md` (written by the app) first, then `herdr/.config/herdr-app/AGENTS.local.md`
-  (this setup: reloading after repo edits, the `bare` layout, the key mods).
+  (this setup: reloading after repo edits, the Offstage layout, the key mods).
+- The layout, its mods and the Catppuccin themes live in their own public repo, `eduardomcv/herdr-offstage`, cloned beside
+  this one. `scripts/link_offstage.sh` (run by `install.sh`) clones and links it; it never pulls. Change the layout there.
 - Keys are per system: `keys.macos.json` and `keys.linux.json`. `scripts/link_herdr_keys.sh` (run by `install.sh`) links
   the right one as `~/.config/herdr-app/keys.json`; run it after stowing `herdr` by hand.
 

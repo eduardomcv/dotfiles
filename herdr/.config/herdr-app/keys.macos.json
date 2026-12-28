@@ -16,7 +16,7 @@
     "cmd-[": "agent.prev",
     "cmd-shift-l": "layout.switch",
     "cmd-n": "space.new",
-    "cmd-shift-n": "mod.open:my-worktree",
+    "cmd-shift-n": "mod.open:offstage-worktree",
     "cmd-p": "mod.open:picker",
     "cmd-shift-p": "app.palette",
     "cmd-,": "app.settings",
@@ -63,9 +63,9 @@
     "ctrl-shift-t": "tab.new",
     "ctrl-shift-enter": "pane.split:right"
   },
-  "layout:bare": {
-    "cmd-g": "bare-line.changes",
-    "cmd-e": "bare-line.files"
+  "layout:offstage": {
+    "cmd-g": "offstage-line.changes",
+    "cmd-e": "offstage-line.files"
   },
   "terminal": {
     "cmd-f": "terminal.search",

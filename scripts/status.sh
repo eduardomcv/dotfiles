@@ -7,6 +7,7 @@ REPO_ROOT="$(git rev-parse --show-toplevel)"
 cd "$REPO_ROOT"
 
 source scripts/lib/os.sh
+source scripts/lib/offstage.sh
 
 PROBLEMS=()
 
@@ -75,6 +76,10 @@ done
 HERDR_KEYMAP="herdr/.config/herdr-app/$(herdr_keymap)"
 if [[ "$HOME/${HERDR_KEYMAP#herdr/}" -ef "$HERDR_KEYMAP" && ! "$HOME/.config/herdr-app/keys.json" -ef "$HERDR_KEYMAP" ]]; then
 	PROBLEMS+=("Herdr's keys.json isn't linked to ${HERDR_KEYMAP##*/}: run scripts/link_herdr_keys.sh")
+fi
+
+if [[ "$HOME/${HERDR_KEYMAP#herdr/}" -ef "$HERDR_KEYMAP" ]] && { [[ ! -d "$OFFSTAGE_DIR" ]] || [[ -n "$(offstage_unlinked)" ]]; }; then
+	PROBLEMS+=("Herdr's Offstage layout isn't fully linked: run scripts/link_offstage.sh")
 fi
 
 function find_broken_links() {

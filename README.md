@@ -20,7 +20,7 @@ The top-level packages, which the installer links on every machine.
 | `zsh`      | [Zsh](https://www.zsh.org)                      | Plugins managed by Antidote, which installs itself  |
 | `mise`     | [mise](https://mise.jdx.dev)                    | Language runtimes and their versions                |
 | `neovim`   | [Neovim](https://neovim.io)                     | Plugins use the built-in `vim.pack`                 |
-| `herdr`    | Herdr                                           | A terminal-first layout, themes and mods            |
+| `herdr`    | Herdr                                           | Settings, keybinds and keyboard mods                |
 | `agents`   | Coding agents                                   | Global directives shared by every agent             |
 | `claude`   | [Claude Code](https://claude.com/claude-code)   | Needs `agents`                                      |
 
@@ -103,7 +103,8 @@ whole folder and those files end up in this repo:
 mkdir -p ~/.config/herdr-app/{mods,themes,layouts} ~/.agents/skills ~/.claude/skills
 ```
 
-After linking `herdr`, run `scripts/link_herdr_keys.sh` to use the keybinds for this system (macOS or Linux).
+After linking `herdr`, run `scripts/link_herdr_keys.sh` to use the keybinds for this system (macOS or Linux), and
+`scripts/link_offstage.sh` to clone and link its layout, [Offstage](https://github.com/eduardomcv/herdr-offstage).
 
 ## Machine-specific files
 
