@@ -6,6 +6,8 @@ set -euo pipefail
 REPO_ROOT="$(git rev-parse --show-toplevel)"
 cd "$REPO_ROOT"
 
+source scripts/lib/os.sh
+
 PROBLEMS=()
 
 DEFAULT_PACKAGES="$(awk '
@@ -77,6 +79,11 @@ for dir in legacy/*/; do
 	printf '%-10s %s\n' "legacy" "$package"
 	grep -qw -- "$package" <<<"$LEGACY_LINE" || PROBLEMS+=("legacy/$package is missing from the legacy list in AGENTS.md")
 done
+
+HERDR_KEYMAP="herdr/.config/herdr-app/$(herdr_keymap)"
+if [[ "$HOME/${HERDR_KEYMAP#herdr/}" -ef "$HERDR_KEYMAP" && ! "$HOME/.config/herdr-app/keys.json" -ef "$HERDR_KEYMAP" ]]; then
+	PROBLEMS+=("Herdr's keys.json isn't linked to ${HERDR_KEYMAP##*/}: run scripts/link_herdr_keys.sh")
+fi
 
 function find_broken_links() {
 	find "$@" -type l -lname "*${REPO_ROOT##*/}/*" ! -exec test -e {} \; -print 2>/dev/null || true

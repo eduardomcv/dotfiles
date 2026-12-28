@@ -59,6 +59,8 @@ so editing a file here edits the live config.
 
 - Read `~/.config/herdr-app/AGENTS.md` (written by the app) first, then `herdr/.config/herdr-app/AGENTS.local.md`
   (this setup: reloading after repo edits, the `bare` layout, the key mods).
+- Keys are per system: `keys.macos.json` and `keys.linux.json`. `scripts/link_herdr_keys.sh` (run by `install.sh`) links
+  the right one as `~/.config/herdr-app/keys.json`; run it after stowing `herdr` by hand.
 
 ## Neovim config
 

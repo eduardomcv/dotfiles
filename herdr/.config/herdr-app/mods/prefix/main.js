@@ -52,11 +52,18 @@ const ACTIONS = {
   "j": command("pane.go", { direction: "down" }),
   "k": command("pane.go", { direction: "up" }),
   "l": command("pane.go", { direction: "right" }),
+  "shift-h": command("pane.swap", { direction: "left" }),
+  "shift-j": command("pane.swap", { direction: "down" }),
+  "shift-k": command("pane.swap", { direction: "up" }),
+  "shift-l": command("pane.swap", { direction: "right" }),
   "z": zoom,
   "shift-s": command("mod.open", { name: "picker" }),
   "w": command("mod.open", { name: "my-worktree" }),
   "shift-w": openWorktree,
   "i": urgentAgent,
+  "shift-n": command("agent.next"),
+  "shift-p": command("agent.prev"),
+  "shift-a": (terminal) => run("terminal.select_all", { terminal }),
   "[": command("mod.open", { name: "copy-mode" }),
   "shift-r": resizeMode,
   "b": () => openOverlay({ mod: "broadcast", kind: "popup", at: "top", offset: 10000, width: 420, height: 88, frame: "none" }),
@@ -70,11 +77,12 @@ const ACTIONS = {
   "shift-?": command("app.help"),
 };
 for (let i = 1; i <= 10; i++) ACTIONS[String(i % 10)] = command("tab.select", { index: i });
+for (let i = 1; i <= 9; i++) ACTIONS[`alt-${i}`] = command("space.select", { index: i });
 
 const HINTS = [
-  [["c", "new tab"], ["n / p", "next / prev tab"], ["1-0", "go to tab"], ["r", "rename tab"], ["⇧←→", "move tab"], ["⇧x", "close tab"], ["⇧s", "go to space"], ["w / ⇧w", "new / open worktree"]],
-  [["s", "split down"], ["v", "split right"], ["hjkl", "focus pane"], ["⇧r", "resize mode"], ["x", "close pane"], ["z", "maximize pane"], ["f / g", "files / changes"]],
-  [["[", "copy mode"], ["i", "agent needing you"], ["a", "send ctrl+a"], ["⌃l", "clear screen"], ["b", "broadcast"], ["?", "all keys"], ["esc", "cancel"]],
+  [["c", "new tab"], ["n / p", "next / prev tab"], ["1-0", "go to tab"], ["r", "rename tab"], ["⇧←→", "move tab"], ["⇧x", "close tab"], ["⇧s", "find space"], ["alt+1-9", "go to space"], ["w / ⇧w", "new / open worktree"]],
+  [["s", "split down"], ["v", "split right"], ["hjkl", "focus pane"], ["⇧hjkl", "swap pane"], ["⇧r", "resize mode"], ["x", "close pane"], ["z", "maximize pane"], ["f / g", "files / changes"]],
+  [["[", "copy mode"], ["i", "agent needing you"], ["⇧np", "next / prev agent"], ["⇧a", "select all"], ["a", "send ctrl+a"], ["⌃l", "clear screen"], ["b", "broadcast"], ["?", "all keys"], ["esc", "cancel"]],
 ];
 
 const MODIFIER_KEYS = new Set(["shift", "control", "ctrl", "alt", "platform", "cmd", "function", "fn", "capslock"]);

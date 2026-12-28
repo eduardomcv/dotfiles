@@ -39,6 +39,14 @@ function get_os_base() {
 	return 1
 }
 
+function herdr_keymap() {
+	if [[ "$(uname -s)" == "Darwin" ]]; then
+		echo "keys.macos.json"
+	else
+		echo "keys.linux.json"
+	fi
+}
+
 function create_user_bin() {
 	mkdir -p ~/.local/bin
 }
