@@ -42,6 +42,9 @@ Kept in `optional/`. Link them by hand on the machines that want them, and insta
 
 Works on macOS and on Linux distros based on Debian, Fedora or Arch.
 
+First [add an SSH key to GitHub](https://docs.github.com/en/authentication/connecting-to-github-with-ssh): the installer
+clones the Herdr layout over SSH and stops there without one.
+
 ```sh
 git clone https://github.com/eduardomcv/dotfiles.git
 cd dotfiles

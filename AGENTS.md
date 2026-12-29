@@ -92,6 +92,9 @@ etc.), keymaps and settings stay here.
 
 - **Set up:** `scripts/link_offstage.sh` (run by `install.sh`) clones the repo if it's missing and links it. Run it after
   stowing `herdr` by hand. If a real file is in the way it links nothing: show how the file differs and ask which one wins.
+- **Remote:** always SSH (`git@github.com:eduardomcv/herdr-offstage.git`), never HTTPS, which can't push without a separate
+  login. The script doesn't change an existing clone: if `git -C ../herdr-offstage remote -v` shows HTTPS, fix it with
+  `remote set-url origin`.
 - **Change:** read `../herdr-offstage/AGENTS.md` and `RECIPE.md` first. Edits there are live once Herdr reloads: `touch -h` the
   link under `~/.config/herdr-app/`, run `herdr-app check` on each changed mod, then `herdr-app status`. If an error stays
   after the fix, switch to another layout and back.

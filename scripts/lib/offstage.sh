@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-OFFSTAGE_REPO="https://github.com/eduardomcv/herdr-offstage"
+OFFSTAGE_REPO="git@github.com:eduardomcv/herdr-offstage.git"
 OFFSTAGE_DIR="$(dirname "$(git rev-parse --show-toplevel)")/herdr-offstage"
 OFFSTAGE_TARGET="$HOME/.config/herdr-app"
 
