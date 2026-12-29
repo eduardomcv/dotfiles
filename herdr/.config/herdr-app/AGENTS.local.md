@@ -22,8 +22,9 @@ needs the script run again. `⌘⇧L` or `herdr-app do layout.switch` switches b
 
 What ties it to this setup:
 
-- `⌘B`, `⌘E`, `⌘G`, `⌘⌥B` and `⌘⇧N` in `keys.macos.json` match the `keys.json` of that repo. Linux has no keys of its own for
-  Files and Changes; the prefix's `f` / `g` open them.
+- `⌘B`, `⌘E`, `⌘G`, `⌘⌥B` and `⌘⇧N` in `keys.macos.json` match the `keys.json` of that repo. On Linux,
+  `ctrl+shift+E` / `ctrl+shift+G` open Files and Changes while Offstage is shown, and `ctrl+shift+S` splits down there,
+  because `ctrl+shift+E` is Herdr's default for that.
 - `mods/prefix` uses its ids `panel`, `panel-body`, `files` and `changes`, opens `offstage-worktree`, and sets the shared
   `prefix.open`, which makes the tabs show their numbers.
 - Fonts live in `settings.json`. Its `theme` covers the other layouts; Offstage names the same Catppuccin themes itself.

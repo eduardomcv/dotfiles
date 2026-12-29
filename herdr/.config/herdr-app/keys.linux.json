@@ -61,6 +61,11 @@
     "f2": "tab.rename",
     "shift-f2": "space.rename"
   },
+  "layout:offstage": {
+    "ctrl-shift-g": "offstage-line.changes",
+    "ctrl-shift-e": "offstage-line.files",
+    "ctrl-shift-s": "pane.split:down"
+  },
   "terminal": {
     "ctrl-backspace": "send:\u0017",
     "ctrl-left": "send:\u001bb",
