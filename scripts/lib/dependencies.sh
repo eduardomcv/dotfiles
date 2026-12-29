@@ -141,6 +141,7 @@ function install_apt() {
 		software-properties-common \
 		pkg-config \
 		libreadline-dev \
+		unzip \
 		git \
 		stow \
 		zsh
