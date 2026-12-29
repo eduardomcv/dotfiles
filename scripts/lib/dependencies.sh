@@ -35,6 +35,7 @@ function install_macos() {
 		bat \
 		git-delta \
 		fzf \
+		jq \
 		zoxide \
 		eza \
 		tlrc \
@@ -115,6 +116,7 @@ function install_dnf() {
 		git-delta \
 		eza \
 		fzf \
+		jq \
 		zoxide \
 		mise \
 		iosevka-fonts
@@ -154,6 +156,7 @@ function install_apt() {
 		bat \
 		git-delta \
 		fzf \
+		jq \
 		zoxide \
 		eza \
 		tlrc \
@@ -214,6 +217,7 @@ function install_pacman() {
 		ripgrep \
 		wl-clipboard \
 		fzf \
+		jq \
 		zoxide \
 		bat \
 		git-delta \
