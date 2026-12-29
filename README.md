@@ -109,6 +109,9 @@ mkdir -p ~/.config/herdr-app/{mods,themes,layouts} ~/.agents/skills ~/.claude/sk
 After linking `herdr`, run `scripts/link_herdr_keys.sh` to use the keybinds for this system (macOS or Linux), and
 `scripts/link_offstage.sh` to clone and link its layout, [Offstage](https://github.com/eduardomcv/herdr-offstage).
 
+On Windows with WSL, Herdr for Windows can't use those links: run `scripts/sync_herdr_windows.sh` in WSL to copy them
+into its config folder, and again after each change.
+
 ## Machine-specific files
 
 `.zshrc`, `.zshenv` and the Git and mise configs are committed as a shared baseline, and each machine can edit its own

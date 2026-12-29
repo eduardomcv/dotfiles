@@ -105,6 +105,10 @@ etc.), keymaps and settings stay here.
 - **Commit:** separately in each repo. Pushing `herdr-offstage` publishes to everyone at herdr.dev/layouts, so push it only when
   asked to for that repo.
 - **Update another machine:** `git -C ../herdr-offstage pull`, then run the link script. The script never pulls.
+- **Herdr for Windows** (shells in WSL) reads `%USERPROFILE%\.config\herdr-app` and can't follow WSL links. From WSL,
+  `scripts/sync_herdr_windows.sh` copies Offstage, this repo's mods, `programs.json` and `keys.linux.json` (as `keys.json`)
+  there, and adds the fonts and theme to its `settings.json` where they're missing. Run it after every change (`-n` to
+  preview). It leaves files changed on Windows alone and shows the diff; `-f` overwrites them.
 - Herdr may rewrite the layout file itself, for example when a new mod handles links. Check `git status` there, and don't
   commit a rewrite nobody asked for.
 
