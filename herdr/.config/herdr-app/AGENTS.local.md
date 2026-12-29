@@ -50,7 +50,7 @@ What ties it to this setup:
   nothing. Put changes to our own keys (the prefix, `ctrl+hjkl`) in both, and copy in new defaults after an upgrade
   (`defaults/keys.macos.json` and `defaults/keys.json` in `herdrdev/herdr-app`).
 - Don't bind `alt+` keys that type a character on macOS: keybinds ignore `option_as_alt`, so the right Option would trigger
-  them too. The prefix's `alt+number` (go to space) is safe, and needed because macOS takes `ctrl+number` for desktops.
+  them too. Spaces use `⌘⌥number` because macOS takes `ctrl+number` for desktops; the prefix's `alt+number` is also safe.
 - The macOS keys are the ones named in this file. On Linux, use the action's key in `keys.linux.json` or the prefix.
 
 ## Updates
