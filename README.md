@@ -143,6 +143,12 @@ So far this has been tested only in WSL2 with Ubuntu 26.04 on x86_64.
 - **Profile:** each session gets a temporary one, deleted afterwards. Don't sign in to this Chrome.
 - **Default browser:** nothing here makes Chrome the default, but on Linux it can become the fallback if it's the only
   browser installed. In WSL, `xdg-open` still sends web links to Windows.
+- **No mouse pointer in WSL:** a [WSLg bug](https://github.com/microsoft/wslg/issues/1424) can hide the pointer over Linux
+  windows, often after one closes. Agents aren't affected. To get it back, restart the program that displays them; they
+  disappear for a moment, and any Azure Virtual Desktop or Windows App sessions close:
+  `powershell.exe -Command "Stop-Process -Name msrdc -Force"`
+- **Window borders in WSL:** leave them as they are. With `--ozone-platform=wayland` or Chrome's own title bar they can go
+  away, but clicks, menus or window stacking break (WSLg 1.0.79).
 
 ## Machine-specific files
 
