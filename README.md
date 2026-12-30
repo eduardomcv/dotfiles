@@ -59,6 +59,7 @@ Run it as your normal user. It will:
    or merge that file, then run the installer again.
 3. Hide local edits to the [machine-specific files](#machine-specific-files) from git.
 4. Ask for your git name and email, unless both are already set.
+5. Set up [Chrome for coding agents](#chrome-for-coding-agents). If that fails, it shows why and the rest stays installed.
 
 It's safe to run again. It doesn't change the login shell, so if that isn't Zsh yet:
 
@@ -111,6 +112,37 @@ After linking `herdr`, run `scripts/link_herdr_keys.sh` to use the keybinds for 
 
 On Windows with WSL, Herdr for Windows can't use those links: run `scripts/sync_herdr_windows.sh` in WSL to copy them
 into its config folder, and again after each change.
+
+## Chrome for coding agents
+
+Agents can open local web apps in Google Chrome, use them, and read the console and network, through
+[Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp). The installer sets this up. To do it on
+its own, link the `agents` package, then run this and restart the agent:
+
+```sh
+scripts/setup_chrome_mcp.sh
+```
+
+It installs Chrome if it's missing and registers the server with Claude Code. It's safe to run again. OpenCode's entry
+comes with the `opencode` package.
+
+| Platform                 | Chrome comes from                          | Updated by         |
+| ------------------------ | ------------------------------------------ | ------------------ |
+| macOS                    | Homebrew cask                              | Chrome itself      |
+| Debian, Ubuntu           | Google's `.deb`                            | `apt`              |
+| Fedora                   | Google's `.rpm`                            | `dnf`              |
+| Arch                     | `google-chrome` in the AUR                 | The AUR helper     |
+| Windows                  | The Linux package, inside WSL              | As for that distro |
+
+On Linux, Google publishes Chrome only for x86_64 and arm64; the script stops with an error on anything else.
+So far this has been tested only in WSL2 with Ubuntu 26.04 on x86_64.
+
+- **Window:** Chrome opens in its own window, which in WSL needs WSLg (included in current versions). With no display, or
+  over SSH on macOS, it runs headless. OpenCode's background server keeps the display it started with, so after moving
+  between SSH and the desktop run `opencode service restart`.
+- **Profile:** each session gets a temporary one, deleted afterwards. Don't sign in to this Chrome.
+- **Default browser:** nothing here makes Chrome the default, but on Linux it can become the fallback if it's the only
+  browser installed. In WSL, `xdg-open` still sends web links to Windows.
 
 ## Machine-specific files
 

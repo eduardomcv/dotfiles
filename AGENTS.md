@@ -48,6 +48,18 @@ Personal dotfiles managed with GNU Stow. Each top-level directory (except `scrip
 - Permission formats differ per agent, so keep the `git push` prompts in `claude/.claude/settings.json` and
   `optional/opencode/.config/opencode/opencode.json` in sync.
 
+## Chrome for agents
+
+- `agents/.agents/bin/chrome-devtools-mcp` starts the MCP server for every agent. The pinned version and the flags are set
+  only there; it adds `--headless` when there's no display. After changing it, restart the agent and test it on a page.
+- `scripts/setup_chrome_mcp.sh` (run by `install.sh`) installs Chrome and registers the launcher with Claude Code.
+  `claude mcp add --scope user` writes to `~/.claude.json`, which also holds the account and project history, so never
+  track, link or print that file.
+- OpenCode's entry is in `optional/opencode/.config/opencode/opencode.json`. The first `opencode mcp list` in a folder can
+  come back empty while it loads; run it again.
+- Use Google Chrome, not Chromium (unsupported by the server) or Chrome for Testing (doesn't update itself). In WSL, run
+  Chrome inside WSL: controlling Windows Chrome needs mirrored networking and an open debugging port.
+
 ## Moving packages
 
 - Unlink a package before moving it (to `optional/`, `legacy/` or back); afterwards `stow -D` exits 0 but leaves broken
