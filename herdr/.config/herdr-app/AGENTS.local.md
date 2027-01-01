@@ -28,7 +28,7 @@ What ties it to this setup:
   `ctrl+shift+Y` opens the browser's page in the system's browser, and `ctrl+shift+S` splits down,
   because `ctrl+shift+E` is Herdr's default for that.
 - `mods/prefix` uses its ids `panel`, `panel-body`, `files` and `changes`, opens `offstage-worktree`, runs
-  `offstage-line.browser` and `offstage-line.external`, and sets the shared `prefix.open`, which makes the tabs show their numbers.
+  `offstage-strip.browser` and `offstage-strip.system-browser`, and sets the shared `prefix.open`, which makes the tabs show their numbers.
 - Fonts live in `settings.json`. Its `theme` covers the other layouts; Offstage names the same Catppuccin themes itself.
 
 ## Keys

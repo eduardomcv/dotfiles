@@ -52,7 +52,7 @@ Personal dotfiles managed with GNU Stow. Each top-level directory (except `scrip
 
 - Agents rely on terminal-browser only. Nothing here installs or registers another browser: the README describes Chrome over
   MCP as an optional step done by hand, so keep it out of `install.sh`, `status.sh` and the agents' configs. The rules are in
-  `agents/.agents/AGENTS.md`; the Herdr button, key and link handling are in Offstage (`mods/offstage-line/browser.js`),
+  `agents/.agents/AGENTS.md`; the Herdr button, key and link handling are in Offstage (`mods/offstage-strip/browser.js`),
   and so are the scripts that agents use the panel's browser with (`mods/offstage-browser/open.sh` and `action.sh`).
 - It comes from Homebrew on macOS, Debian and Fedora bases (WSL included), and from its own installer on Arch
   (`install_terminal_browser_linux` in `scripts/lib/dependencies.sh`).
@@ -117,7 +117,7 @@ etc.), keymaps and settings stay here.
   by hand, and only if they are symlinks into `herdr-offstage`.
 - **Keep in sync:** the layout's keys are in its `keys.json` and in `keys.macos.json` here, and those for Linux and Windows in
   the `keys.linux.json` of both. `mods/prefix` here uses its `offstage-worktree` mod, its `panel`, `panel-body`, `files` and
-  `changes` ids, and its `offstage-line.browser` and `offstage-line.external` commands. The browser rules for agents are in its
+  `changes` ids, and its `offstage-strip.browser` and `offstage-strip.system-browser` commands. The browser rules for agents are in its
   `README.md` too, in a shorter form: update both when `open.sh` or `action.sh` changes.
 - **Commit:** separately in each repo. Pushing `herdr-offstage` publishes to everyone at herdr.dev/layouts, so push it only when
   asked to for that repo.

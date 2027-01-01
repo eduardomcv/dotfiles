@@ -62,10 +62,10 @@
     "shift-f2": "space.rename"
   },
   "layout:offstage": {
-    "ctrl-shift-g": "offstage-line.changes",
-    "ctrl-shift-e": "offstage-line.files",
-    "ctrl-shift-d": "offstage-line.browser",
-    "ctrl-shift-y": "offstage-line.external",
+    "ctrl-shift-g": "offstage-strip.changes",
+    "ctrl-shift-e": "offstage-strip.files",
+    "ctrl-shift-d": "offstage-strip.browser",
+    "ctrl-shift-y": "offstage-strip.system-browser",
     "ctrl-shift-s": "pane.split:down"
   },
   "terminal": {

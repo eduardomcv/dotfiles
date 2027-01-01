@@ -1,6 +1,6 @@
 {
   "programs": {
     "fzf": { "name": "fzf" },
-    "terminal-browser": { "name": "Browser", "icon": "mods/offstage-line/globe.svg", "tint": true }
+    "terminal-browser": { "name": "Browser", "icon": "mods/offstage-strip/globe.svg", "tint": true }
   }
 }

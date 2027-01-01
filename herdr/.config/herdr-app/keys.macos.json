@@ -73,10 +73,10 @@
     "ctrl-shift-enter": "pane.split:right"
   },
   "layout:offstage": {
-    "cmd-g": "offstage-line.changes",
-    "cmd-e": "offstage-line.files",
-    "cmd-shift-b": "offstage-line.browser",
-    "cmd-shift-e": "offstage-line.external"
+    "cmd-g": "offstage-strip.changes",
+    "cmd-e": "offstage-strip.files",
+    "cmd-shift-b": "offstage-strip.browser",
+    "cmd-shift-e": "offstage-strip.system-browser"
   },
   "terminal": {
     "cmd-f": "terminal.search",
