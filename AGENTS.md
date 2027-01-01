@@ -115,8 +115,10 @@ etc.), keymaps and settings stay here.
   after the fix, switch to another layout and back.
 - **Add, rename or remove a file or mod:** run the link script again after adding. It doesn't remove old links, so delete those
   by hand, and only if they are symlinks into `herdr-offstage`.
-- **Keep in sync:** the layout's keys are in its `keys.json` and in `keys.macos.json` here. `mods/prefix` here uses its
-  `offstage-worktree` mod and its `panel`, `panel-body`, `files` and `changes` ids.
+- **Keep in sync:** the layout's keys are in its `keys.json` and in `keys.macos.json` here, and the Linux ones in its `README.md`
+  and in `keys.linux.json`. `mods/prefix` here uses its `offstage-worktree` mod, its `panel`, `panel-body`, `files` and
+  `changes` ids, and its `offstage-line.browser` and `offstage-line.external` commands. The browser rules for agents are in its
+  `README.md` too, in a shorter form: update both when `open.sh` or `action.sh` changes.
 - **Commit:** separately in each repo. Pushing `herdr-offstage` publishes to everyone at herdr.dev/layouts, so push it only when
   asked to for that repo.
 - **Update another machine:** `git -C ../herdr-offstage pull`, then run the link script. The script never pulls.
