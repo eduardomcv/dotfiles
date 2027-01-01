@@ -13,13 +13,5 @@
     { "action": "shell", "resource": "git push *:main*", "effect": "ask" },
     { "action": "shell", "resource": "git push *:master*", "effect": "ask" }
   ],
-  "mcp": {
-    "servers": {
-      "chrome-devtools": {
-        "type": "local",
-        "command": ["{env:HOME}/.agents/bin/chrome-devtools-mcp"]
-      }
-    }
-  },
   "plugins": ["@slkiser/opencode-quota"]
 }

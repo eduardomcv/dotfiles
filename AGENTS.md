@@ -50,25 +50,14 @@ Personal dotfiles managed with GNU Stow. Each top-level directory (except `scrip
 
 ## Browser for agents
 
-- Agents use terminal-browser by default and the Chrome MCP server for clean-profile tests. The rules are in
+- Agents rely on terminal-browser only. Nothing here installs or registers another browser: the README describes Chrome over
+  MCP as an optional step done by hand, so keep it out of `install.sh`, `status.sh` and the agents' configs. The rules are in
   `agents/.agents/AGENTS.md`; the Herdr button, key and link handling are in Offstage (`mods/offstage-line/browser.js`).
 - `scripts/setup_terminal_browser.sh` (run by `install.sh`) sets its settings, because the app rewrites that file. The app
   links its own skill into `~/.agents/skills` and `~/.claude/skills` on first run: don't add it here.
-- `agents/.agents/bin/browser-devtools` runs Chrome DevTools tools in terminal-browser. It reads the version pinned in
-  `chrome-devtools-mcp`, so test both after changing that. The browser's address is a secret, visible to this user's
+- `agents/.agents/bin/browser-devtools` runs Chrome DevTools tools in terminal-browser. The version is
+  pinned there, so test it on a page after changing that. It doesn't need Chrome. The browser's address is a secret, visible to this user's
   processes while the server runs (it stops after 10 idle minutes).
-
-## Chrome for agents
-
-- `agents/.agents/bin/chrome-devtools-mcp` starts the MCP server for every agent. The pinned version and the flags are set
-  only there; it adds `--headless` when there's no display. After changing it, restart the agent and test it on a page.
-- `scripts/setup_chrome_mcp.sh` (run by `install.sh`) installs Chrome and registers the launcher with Claude Code.
-  `claude mcp add --scope user` writes to `~/.claude.json`, which also holds the account and project history, so never
-  track, link or print that file.
-- OpenCode's entry is in `optional/opencode/.config/opencode/opencode.json`. The first `opencode mcp list` in a folder can
-  come back empty while it loads; run it again.
-- Use Google Chrome, not Chromium (unsupported by the server) or Chrome for Testing (doesn't update itself). In WSL, run
-  Chrome inside WSL: controlling Windows Chrome needs mirrored networking and an open debugging port.
 
 ## Moving packages
 

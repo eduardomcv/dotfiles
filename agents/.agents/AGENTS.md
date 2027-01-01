@@ -13,17 +13,18 @@
 
 After changing a web UI, check it in a browser: start the dev server if it isn't running, open the page, use what you
 changed, and look for console errors and failed requests. Stop any server you started, unless the page stays open for
-the user. If you can't use a browser, say that you didn't check it in one.
+the user. Use `terminal-browser` (its skill has the commands). If it isn't installed, say that you didn't check the page in
+a browser.
 
-- **Default:** `terminal-browser`, if it's installed (its skill has the commands). In a Herdr terminal (`HC_TERMINAL_ID` is
-  set), run `terminal-browser ls` first and reuse this tab's browser; otherwise open one with `--split right`, so the user
+- In a Herdr terminal (`HC_TERMINAL_ID` is set), run `terminal-browser ls` first and reuse this tab's browser; otherwise open one with `--split right`, so the user
   sees the page beside you. Elsewhere, or for checks nobody needs to see, use `--headless` and close it afterwards.
 - Reload the page after your first `terminal-browser action`: errors from before it aren't in `console` or `network`.
 - Run `terminal-browser action done` when you finish, and leave a visible browser open for the user.
 - **Lighthouse, performance traces, heap snapshots:** `~/.agents/bin/browser-devtools list_pages`, then for example
   `browser-devtools lighthouse_audit <pageId>`. It works on the open terminal-browser and lists every tab in it.
 - **The user's usual browser:** only when they ask for it, with `open <url>` (`xdg-open` on Linux). You can't control it.
-- **Clean profile:** the `chrome-devtools` MCP server, when a test needs a signed-out browser or Chrome itself.
+- **Another browser:** use one only if the user has set up a tool for it, such as a Chrome MCP server, and the test needs a
+  signed-out profile or that browser itself. Otherwise say what you couldn't test.
 
 terminal-browser shares the user's profile, with their sign-ins. Use local pages and files freely, but ask before opening or
 acting on any other site in it, and never read or export its cookies, storage or `cdp` address.

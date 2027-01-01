@@ -60,7 +60,6 @@ Run it as your normal user. It will:
 3. Hide local edits to the [machine-specific files](#machine-specific-files) from git.
 4. Ask for your git name and email, unless both are already set.
 5. Set up [terminal-browser](#browser-for-coding-agents), where it's installed.
-6. Set up [Chrome for coding agents](#chrome-for-coding-agents). If that fails, it shows why and the rest stays installed.
 
 It's safe to run again. It doesn't change the login shell, so if that isn't Zsh yet:
 
@@ -129,42 +128,23 @@ Agents preview and test web pages in [terminal-browser](https://terminal-browser
 - **Lighthouse and performance traces:** `~/.agents/bin/browser-devtools list_pages`, then
   `~/.agents/bin/browser-devtools lighthouse_audit <pageId>`.
 
-## Chrome for coding agents
+### Optional: an external Chrome
 
-For tests that need a clean profile or Chrome itself, agents can open local web apps in Google Chrome, use them, and
-read the console and network, through [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp). The
-installer sets this up. To do it on its own, link the `agents` package, then run this and restart the agent:
+Agents don't need this. It helps when a test needs a signed-out profile or Chrome itself: they can also control Google Chrome
+through [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp). The installer doesn't set it up.
 
-```sh
-scripts/setup_chrome_mcp.sh
-```
+1. Install Google Chrome and Node. In WSL, install the Linux version of Chrome inside the distro.
+2. Register the server with your agent, then restart it. For Claude Code:
 
-It installs Chrome if it's missing and registers the server with Claude Code. It's safe to run again. OpenCode's entry
-comes with the `opencode` package.
+   ```sh
+   claude mcp add --scope user chrome-devtools -- npx -y chrome-devtools-mcp@1.17.0 \
+     --isolated --no-usage-statistics --no-performance-crux
+   ```
 
-| Platform                 | Chrome comes from                          | Updated by         |
-| ------------------------ | ------------------------------------------ | ------------------ |
-| macOS                    | Homebrew cask                              | Chrome itself      |
-| Debian, Ubuntu           | Google's `.deb`                            | `apt`              |
-| Fedora                   | Google's `.rpm`                            | `dnf`              |
-| Arch                     | `google-chrome` in the AUR                 | The AUR helper     |
-| Windows                  | The Linux package, inside WSL              | As for that distro |
+   `--isolated` gives each session a temporary profile. Add `--headless` on a machine without a display. Other agents take the
+   same `npx` command in their own MCP settings.
 
-On Linux, Google publishes Chrome only for x86_64 and arm64; the script stops with an error on anything else.
-So far this has been tested only in WSL2 with Ubuntu 26.04 on x86_64.
-
-- **Window:** Chrome opens in its own window, which in WSL needs WSLg (included in current versions). With no display, or
-  over SSH on macOS, it runs headless. OpenCode's background server keeps the display it started with, so after moving
-  between SSH and the desktop run `opencode service restart`.
-- **Profile:** each session gets a temporary one, deleted afterwards. Don't sign in to this Chrome.
-- **Default browser:** nothing here makes Chrome the default, but on Linux it can become the fallback if it's the only
-  browser installed. In WSL, `xdg-open` still sends web links to Windows.
-- **No mouse pointer in WSL:** a [WSLg bug](https://github.com/microsoft/wslg/issues/1424) can hide the pointer over Linux
-  windows, often after one closes. Agents aren't affected. To get it back, restart the program that displays them; they
-  disappear for a moment, and any Azure Virtual Desktop or Windows App sessions close:
-  `powershell.exe -Command "Stop-Process -Name msrdc -Force"`
-- **Window borders in WSL:** leave them as they are. With `--ozone-platform=wayland` or Chrome's own title bar they can go
-  away, but clicks, menus or window stacking break (WSLg 1.0.79).
+To remove it: `claude mcp remove --scope user chrome-devtools`.
 
 ## Machine-specific files
 

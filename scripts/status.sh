@@ -8,7 +8,6 @@ cd "$REPO_ROOT"
 
 source scripts/lib/os.sh
 source scripts/lib/offstage.sh
-source scripts/lib/chrome.sh
 
 PROBLEMS=()
 
@@ -86,14 +85,6 @@ fi
 # Only macOS: elsewhere it's installed by hand. Running it would start its own first-time setup, so don't.
 if [[ "$(uname -s)" == "Darwin" ]] && ! command -v terminal-browser >/dev/null 2>&1; then
 	PROBLEMS+=("terminal-browser isn't installed: run 'brew install --cask terminal-browser', then scripts/setup_terminal_browser.sh")
-fi
-
-if ! chrome_installed; then
-	PROBLEMS+=("Google Chrome isn't installed, so agents can't control it: run scripts/setup_chrome_mcp.sh")
-fi
-
-if ! chrome_mcp_registered; then
-	PROBLEMS+=("Claude Code's $CHROME_MCP_NAME MCP server is missing or outdated: run scripts/setup_chrome_mcp.sh")
 fi
 
 function find_broken_links() {
