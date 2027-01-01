@@ -119,6 +119,8 @@ into its config folder, and again after each change.
 Agents preview and test web pages in [terminal-browser](https://terminal-browser.com), in a pane beside them. In Herdr, `⌘⇧B`
 (`Ctrl+Alt+B` on Linux) or the globe button shows and hides it, and cmd-clicking a `localhost` link opens it there.
 
+- **Your usual browser:** `⌘⇧E` (`Ctrl+Alt+E`) opens the pane's page there. To send `localhost` links there too, change
+  **Local links** in Herdr's Settings → Look.
 - **Install:** the installer does this on macOS only. Elsewhere install it yourself, then run
   `scripts/setup_terminal_browser.sh`, which turns off telemetry and makes `Ctrl+W` close a browser tab. In Herdr, `⌘W` closes
   the whole Herdr tab.
@@ -129,10 +131,9 @@ Agents preview and test web pages in [terminal-browser](https://terminal-browser
 
 ## Chrome for coding agents
 
-For tests that need a clean profile or Chrome itself.
-Agents can open local web apps in Google Chrome, use them, and read the console and network, through
-[Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp). The installer sets this up. To do it on
-its own, link the `agents` package, then run this and restart the agent:
+For tests that need a clean profile or Chrome itself, agents can open local web apps in Google Chrome, use them, and
+read the console and network, through [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp). The
+installer sets this up. To do it on its own, link the `agents` package, then run this and restart the agent:
 
 ```sh
 scripts/setup_chrome_mcp.sh

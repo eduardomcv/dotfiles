@@ -22,6 +22,7 @@ the user. If you can't use a browser, say that you didn't check it in one.
 - Run `terminal-browser action done` when you finish, and leave a visible browser open for the user.
 - **Lighthouse, performance traces, heap snapshots:** `~/.agents/bin/browser-devtools list_pages`, then for example
   `browser-devtools lighthouse_audit <pageId>`. It works on the open terminal-browser and lists every tab in it.
+- **The user's usual browser:** only when they ask for it, with `open <url>` (`xdg-open` on Linux). You can't control it.
 - **Clean profile:** the `chrome-devtools` MCP server, when a test needs a signed-out browser or Chrome itself.
 
 terminal-browser shares the user's profile, with their sign-ins. Use local pages and files freely, but ask before opening or
