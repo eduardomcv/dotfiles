@@ -59,7 +59,8 @@ Run it as your normal user. It will:
    or merge that file, then run the installer again.
 3. Hide local edits to the [machine-specific files](#machine-specific-files) from git.
 4. Ask for your git name and email, unless both are already set.
-5. Set up [terminal-browser](#browser-for-coding-agents), where it's installed.
+5. Set up [terminal-browser](#browser-for-coding-agents). On Linux this can ask for `sudo` again. If it fails, it shows why
+   and the rest stays installed.
 
 It's safe to run again. It doesn't change the login shell, so if that isn't Zsh yet:
 
@@ -120,13 +121,24 @@ Agents preview and test web pages in [terminal-browser](https://terminal-browser
 
 - **Your usual browser:** `⌘⇧E` (`Ctrl+Alt+E`) opens the pane's page there. To send `localhost` links there too, change
   **Local links** in Herdr's Settings → Look.
-- **Install:** the installer does this on macOS only. Elsewhere install it yourself, then run
-  `scripts/setup_terminal_browser.sh`, which turns off telemetry and makes `Ctrl+W` close a browser tab. In Herdr, `⌘W` closes
-  the whole Herdr tab.
+- **Install:** the installer does this, as in the table below. To do it on its own, run the command for your system, then
+  `scripts/setup_terminal_browser.sh`. That turns off telemetry, makes `Ctrl+W` close a browser tab (in Herdr, `⌘W` closes the
+  whole Herdr tab) and, on Linux, adds what Chromium needs from the system.
 - **Sign-ins:** agents share its profile with you. They're told to ask before using anything but local pages, but nothing
   enforces that, so import or sign in to as little as you can.
 - **Lighthouse and performance traces:** `~/.agents/bin/browser-devtools list_pages`, then
   `~/.agents/bin/browser-devtools lighthouse_audit <pageId>`.
+
+| Platform                             | Install                                                  | Update                                     |
+| ------------------------------------ | -------------------------------------------------------- | ------------------------------------------ |
+| macOS                                | `brew install --cask terminal-browser`                   | `brew upgrade --cask terminal-browser`     |
+| Debian, Ubuntu, Fedora, and in WSL   | `brew install --cask terminal-browser`                   | As on macOS, then the setup script         |
+| Arch and others                      | `curl -fsSL https://terminal-browser.sh/install \| bash` | `terminal-browser upgrade`                 |
+
+On Ubuntu, each Homebrew update changes the path that its AppArmor profile allows, so the browser may not start until you
+run the setup script again. On Fedora and Arch the setup only names missing libraries; install those yourself.
+
+On Windows, install it inside WSL, not on Windows itself: Herdr's WSL mode runs it there.
 
 ### Optional: an external Chrome
 

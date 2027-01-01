@@ -25,6 +25,17 @@ function install_herdr_linux() {
 	curl -fsSL https://releases.herdr.dev/app/install.sh | sh
 }
 
+# For Arch, which doesn't use Homebrew here. Its installer downloads everything again and closes open browsers, so
+# it runs only once; `terminal-browser upgrade` updates it. setup_terminal_browser.sh does the setup skipped here.
+function install_terminal_browser_linux() {
+	if command -v terminal-browser >/dev/null 2>&1 || [[ -x "$HOME/.local/bin/terminal-browser" ]]; then
+		echo "terminal-browser is already installed"
+		return
+	fi
+
+	curl -fsSL https://terminal-browser.sh/install | TERMINAL_BROWSER_SKIP_SETUP=1 bash
+}
+
 function install_macos() {
 	brew_check
 
@@ -131,7 +142,9 @@ function install_dnf() {
 		tree-sitter-cli \
 		neovim
 
-	brew install --cask claude-code
+	brew install --cask \
+		terminal-browser \
+		claude-code
 
 	install_herdr_linux
 }
@@ -168,6 +181,7 @@ function install_apt() {
 
 	brew install --cask \
 		font-iosevka \
+		terminal-browser \
 		claude-code
 
 	install_herdr_linux
@@ -237,6 +251,8 @@ function install_pacman() {
 		claude-code \
 		herdr-app-bin \
 		herdr-core-bin
+
+	install_terminal_browser_linux
 }
 
 function install_dependencies() {

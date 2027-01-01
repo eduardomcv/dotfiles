@@ -82,9 +82,9 @@ if [[ "$HOME/${HERDR_KEYMAP#herdr/}" -ef "$HERDR_KEYMAP" ]] && { [[ ! -d "$OFFST
 	PROBLEMS+=("Herdr's Offstage layout isn't fully linked: run scripts/link_offstage.sh")
 fi
 
-# Only macOS: elsewhere it's installed by hand. Running it would start its own first-time setup, so don't.
-if [[ "$(uname -s)" == "Darwin" ]] && ! command -v terminal-browser >/dev/null 2>&1; then
-	PROBLEMS+=("terminal-browser isn't installed: run 'brew install --cask terminal-browser', then scripts/setup_terminal_browser.sh")
+# Running it would start its own first-time setup, so only look for it.
+if ! command -v terminal-browser >/dev/null 2>&1; then
+	PROBLEMS+=("terminal-browser isn't installed: see 'Browser for coding agents' in README.md")
 fi
 
 function find_broken_links() {
