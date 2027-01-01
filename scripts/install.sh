@@ -39,5 +39,7 @@ install_dotfiles \
 source "$DOTFILES_DIR/scripts/lib/git.sh"
 set_user_git_info
 
+"$DOTFILES_DIR/scripts/setup_terminal_browser.sh"
+
 "$DOTFILES_DIR/scripts/setup_chrome_mcp.sh" ||
 	echo "Chrome control for agents isn't set up (see the error above). Everything else is installed." >&2

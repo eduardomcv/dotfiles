@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Runs a Chrome DevTools command (Lighthouse, traces, heap snapshots) in the open terminal-browser.
+# Usage: browser-devtools list_pages, then browser-devtools lighthouse_audit <pageId>
+
+set -euo pipefail
+
+VERSION="$(sed -n 's/^VERSION="\(.*\)"$/\1/p' "$(dirname "$0")/chrome-devtools-mcp")"
+
+function devtools() {
+	npx -y -p "chrome-devtools-mcp@$VERSION" chrome-devtools "$@"
+}
+
+if [[ $# -eq 0 || "$1" == "--help" ]]; then
+	devtools --help
+	exit
+fi
+
+# Both would work on the address below, and status prints it.
+if [[ "$1" == "start" || "$1" == "status" ]]; then
+	echo "Error: this script starts the server itself. Run a tool, such as list_pages, or stop." >&2
+	exit 1
+fi
+
+# The address holds a secret and changes with each browser process, so it's never printed.
+ENDPOINT="$(terminal-browser cdp)"
+
+export CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS=1 CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS=1
+# One background server per browser process.
+CHROME_DEVTOOLS_SESSION_ID="$(printf '%s' "$ENDPOINT" | git hash-object --stdin | cut -c1-32)"
+export CHROME_DEVTOOLS_SESSION_ID
+
+if ! devtools status 2>/dev/null | grep -q "is running"; then
+	devtools start --wsEndpoint "$ENDPOINT" --no-usage-statistics --no-performance-crux --idleTimeout 10m >/dev/null
+fi
+
+devtools "$@"

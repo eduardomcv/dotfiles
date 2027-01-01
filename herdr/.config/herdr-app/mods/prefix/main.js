@@ -69,6 +69,7 @@ const ACTIONS = {
   "b": () => openOverlay({ mod: "broadcast", kind: "popup", at: "top", offset: 10000, width: 420, height: 88, frame: "none" }),
   "f": togglePanel("files"),
   "g": togglePanel("changes"),
+  "o": command("offstage-line.browser"),
   "a": sendKey("ctrl-a"),
   "ctrl-a": sendKey("ctrl-a"),
   "ctrl-l": sendKey("ctrl-l"),
@@ -81,7 +82,7 @@ for (let i = 1; i <= 9; i++) ACTIONS[`alt-${i}`] = command("space.select", { ind
 
 const HINTS = [
   [["c", "new tab"], ["n / p", "next / prev tab"], ["1-0", "go to tab"], ["r", "rename tab"], ["⇧←→", "move tab"], ["⇧x", "close tab"], ["⇧s", "find space"], ["alt+1-9", "go to space"], ["w / ⇧w", "new / open worktree"]],
-  [["s", "split down"], ["v", "split right"], ["hjkl", "focus pane"], ["⇧hjkl", "swap pane"], ["⇧r", "resize mode"], ["x", "close pane"], ["z", "maximize pane"], ["f / g", "files / changes"]],
+  [["s", "split down"], ["v", "split right"], ["hjkl", "focus pane"], ["⇧hjkl", "swap pane"], ["⇧r", "resize mode"], ["x", "close pane"], ["z", "maximize pane"], ["f / g", "files / changes"], ["o", "browser"]],
   [["[", "copy mode"], ["i", "agent needing you"], ["⇧np", "next / prev agent"], ["⇧a", "select all"], ["a", "send ctrl+a"], ["⌃l", "clear screen"], ["b", "broadcast"], ["?", "all keys"], ["esc", "cancel"]],
 ];
 

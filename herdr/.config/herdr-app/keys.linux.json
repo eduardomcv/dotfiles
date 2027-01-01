@@ -64,6 +64,7 @@
   "layout:offstage": {
     "ctrl-shift-g": "offstage-line.changes",
     "ctrl-shift-e": "offstage-line.files",
+    "ctrl-alt-b": "offstage-line.browser",
     "ctrl-shift-s": "pane.split:down"
   },
   "terminal": {

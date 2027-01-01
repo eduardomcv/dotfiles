@@ -48,6 +48,16 @@ Personal dotfiles managed with GNU Stow. Each top-level directory (except `scrip
 - Permission formats differ per agent, so keep the `git push` prompts in `claude/.claude/settings.json` and
   `optional/opencode/.config/opencode/opencode.json` in sync.
 
+## Browser for agents
+
+- Agents use terminal-browser by default and the Chrome MCP server for clean-profile tests. The rules are in
+  `agents/.agents/AGENTS.md`; the Herdr button, key and link handling are in Offstage (`mods/offstage-line/browser.js`).
+- `scripts/setup_terminal_browser.sh` (run by `install.sh`) sets its settings, because the app rewrites that file. The app
+  links its own skill into `~/.agents/skills` and `~/.claude/skills` on first run: don't add it here.
+- `agents/.agents/bin/browser-devtools` runs Chrome DevTools tools in terminal-browser. It reads the version pinned in
+  `chrome-devtools-mcp`, so test both after changing that. The browser's address is a secret, visible to this user's
+  processes while the server runs (it stops after 10 idle minutes).
+
 ## Chrome for agents
 
 - `agents/.agents/bin/chrome-devtools-mcp` starts the MCP server for every agent. The pinned version and the flags are set

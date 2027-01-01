@@ -47,6 +47,7 @@ function install_macos() {
 	brew install --cask \
 		font-iosevka \
 		herdr-app \
+		terminal-browser \
 		claude-code
 }
 

@@ -74,7 +74,8 @@
   },
   "layout:offstage": {
     "cmd-g": "offstage-line.changes",
-    "cmd-e": "offstage-line.files"
+    "cmd-e": "offstage-line.files",
+    "cmd-shift-b": "offstage-line.browser"
   },
   "terminal": {
     "cmd-f": "terminal.search",

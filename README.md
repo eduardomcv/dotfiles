@@ -59,7 +59,8 @@ Run it as your normal user. It will:
    or merge that file, then run the installer again.
 3. Hide local edits to the [machine-specific files](#machine-specific-files) from git.
 4. Ask for your git name and email, unless both are already set.
-5. Set up [Chrome for coding agents](#chrome-for-coding-agents). If that fails, it shows why and the rest stays installed.
+5. Set up [terminal-browser](#browser-for-coding-agents), where it's installed.
+6. Set up [Chrome for coding agents](#chrome-for-coding-agents). If that fails, it shows why and the rest stays installed.
 
 It's safe to run again. It doesn't change the login shell, so if that isn't Zsh yet:
 
@@ -113,8 +114,22 @@ After linking `herdr`, run `scripts/link_herdr_keys.sh` to use the keybinds for 
 On Windows with WSL, Herdr for Windows can't use those links: run `scripts/sync_herdr_windows.sh` in WSL to copy them
 into its config folder, and again after each change.
 
+## Browser for coding agents
+
+Agents preview and test web pages in [terminal-browser](https://terminal-browser.com), in a pane beside them. In Herdr, `⌘⇧B`
+(`Ctrl+Alt+B` on Linux) or the globe button shows and hides it, and cmd-clicking a `localhost` link opens it there.
+
+- **Install:** the installer does this on macOS only. Elsewhere install it yourself, then run
+  `scripts/setup_terminal_browser.sh`, which turns off telemetry and makes `Ctrl+W` close a browser tab. In Herdr, `⌘W` closes
+  the whole Herdr tab.
+- **Sign-ins:** agents share its profile with you. They're told to ask before using anything but local pages, but nothing
+  enforces that, so import or sign in to as little as you can.
+- **Lighthouse and performance traces:** `~/.agents/bin/browser-devtools list_pages`, then
+  `~/.agents/bin/browser-devtools lighthouse_audit <pageId>`.
+
 ## Chrome for coding agents
 
+For tests that need a clean profile or Chrome itself.
 Agents can open local web apps in Google Chrome, use them, and read the console and network, through
 [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp). The installer sets this up. To do it on
 its own, link the `agents` package, then run this and restart the agent:
