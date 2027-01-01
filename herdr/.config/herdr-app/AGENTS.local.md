@@ -22,9 +22,10 @@ needs the script run again. `⌘⇧L` or `herdr-app do layout.switch` switches b
 
 What ties it to this setup:
 
-- `⌘B`, `⌘E`, `⌘G`, `⌘⇧B`, `⌘⇧E`, `⌘⌥B` and `⌘⇧N` in `keys.macos.json` match the `keys.json` of that repo. On Linux,
-  while Offstage is shown, `ctrl+shift+E` / `ctrl+shift+G` / `ctrl+alt+B` open Files, Changes and the browser,
-  `ctrl+alt+E` opens the browser's page in the system's browser, and `ctrl+shift+S` splits down,
+- `⌘B`, `⌘E`, `⌘G`, `⌘⇧B`, `⌘⇧E`, `⌘⌥B` and `⌘⇧N` in `keys.macos.json` match the `keys.json` of that repo, and the
+  Offstage keys in `keys.linux.json` match its `keys.linux.json`. On Linux and Windows, while Offstage is shown,
+  `ctrl+shift+E` / `ctrl+shift+G` / `ctrl+shift+D` open Files, Changes and the browser,
+  `ctrl+shift+Y` opens the browser's page in the system's browser, and `ctrl+shift+S` splits down,
   because `ctrl+shift+E` is Herdr's default for that.
 - `mods/prefix` uses its ids `panel`, `panel-body`, `files` and `changes`, opens `offstage-worktree`, runs
   `offstage-line.browser` and `offstage-line.external`, and sets the shared `prefix.open`, which makes the tabs show their numbers.
@@ -50,6 +51,7 @@ What ties it to this setup:
   file is that system's Herdr defaults plus our own keys. Herdr doesn't merge defaults, so a key missing from the file does
   nothing. Put changes to our own keys (the prefix, `ctrl+hjkl`) in both, and copy in new defaults after an upgrade
   (`defaults/keys.macos.json` and `defaults/keys.json` in `herdrdev/herdr-app`).
+- Don't bind `ctrl+alt+` keys on Linux and Windows: on Windows that is AltGr, which types `€`, `{` and others.
 - Don't bind `alt+` keys that type a character on macOS: keybinds ignore `option_as_alt`, so the right Option would trigger
   them too. Spaces use `⌘⌥number` because macOS takes `ctrl+number` for desktops; the prefix's `alt+number` is also safe.
 - The macOS keys are the ones named in this file. On Linux, use the action's key in `keys.linux.json` or the prefix.

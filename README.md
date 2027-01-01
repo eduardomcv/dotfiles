@@ -117,10 +117,10 @@ into its config folder, and again after each change.
 ## Browser for coding agents
 
 Agents preview and test web pages in [terminal-browser](https://terminal-browser.com), in Herdr's side panel. `⌘⇧B`
-(`Ctrl+Alt+B` on Linux) or the globe button shows and hides it, and cmd-clicking a `localhost` link opens it there. Each
+(`Ctrl+Shift+D` on Linux and Windows) or the globe button shows and hides it, and cmd-clicking a `localhost` link opens it there. Each
 Herdr space has one browser, shared by its tabs and agents; each agent is told to work in a page of its own.
 
-- **Your usual browser:** `⌘⇧E` (`Ctrl+Alt+E`) opens the panel's page there. To send `localhost` links there too, change
+- **Your usual browser:** `⌘⇧E` (`Ctrl+Shift+Y`) opens the panel's page there. To send `localhost` links there too, change
   **Local links** in Herdr's Settings → Look.
 - **Install:** the installer does this, as in the table below. To do it on its own, run the command for your system, then
   `scripts/setup_terminal_browser.sh`. That turns off telemetry, makes `Ctrl+W` close a browser tab (in Herdr, `⌘W` closes the
