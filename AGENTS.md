@@ -52,7 +52,8 @@ Personal dotfiles managed with GNU Stow. Each top-level directory (except `scrip
 
 - Agents rely on terminal-browser only. Nothing here installs or registers another browser: the README describes Chrome over
   MCP as an optional step done by hand, so keep it out of `install.sh`, `status.sh` and the agents' configs. The rules are in
-  `agents/.agents/AGENTS.md`; the Herdr button, key and link handling are in Offstage (`mods/offstage-line/browser.js`).
+  `agents/.agents/AGENTS.md`; the Herdr button, key and link handling are in Offstage (`mods/offstage-line/browser.js`),
+  and so is the script that gives agents the panel's browser (`mods/offstage-browser/open.sh`).
 - It comes from Homebrew on macOS, Debian and Fedora bases (WSL included), and from its own installer on Arch
   (`install_terminal_browser_linux` in `scripts/lib/dependencies.sh`).
 - `scripts/setup_terminal_browser.sh` (run by `install.sh`) sets its settings, because the app rewrites that file. On Linux it
