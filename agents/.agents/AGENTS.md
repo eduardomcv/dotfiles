@@ -16,14 +16,18 @@ changed, and look for console errors and failed requests. Stop any server you st
 the user. Use `terminal-browser` (its skill has the commands). If it isn't installed, say that you didn't check the page in
 a browser.
 
-- In a Herdr terminal (`HC_TERMINAL_ID` is set), use the browser panel, so the user sees the page beside you:
-  `id=$(sh ~/.config/herdr-app/mods/offstage-browser/open.sh <url>)`. It reuses this tab's browser or starts one, and prints
-  its id. Pass the id to every command (`terminal-browser action --browser "$id" -- snapshot`): without it they don't find
-  the panel. Run it again to open another page or to show the panel, for example when the user has to sign in.
+- In a Herdr terminal (`HC_TERMINAL_ID` is set), use the browser panel, so the user sees the page beside you. Its scripts are in
+  `~/.config/herdr-app/mods/offstage-browser/`:
+  - `sh <folder>/open.sh <url>` opens a page of your own in this space's browser, starting it if needed, and prints its options,
+    such as `--browser 90107-1 --tab 2`. Without a url it shows the panel and prints those of the page in front.
+  - `sh <folder>/action.sh --browser 90107-1 --tab 2 -- <command>` replaces `terminal-browser action`. Other agents use the same
+    browser: without the script or the options, your commands can end up on their pages.
+  - Use only your own page, unless the user asks about another. On "Unknown ref", take a new snapshot: another agent took one.
+  - Reuse your page (`eval "location.href='<url>'"`), and close extra ones you opened with `tab close`.
 - Never open or attach a browser with `--split`, even though the terminal-browser skill says to.
 - Elsewhere, if that script is missing or fails, or for checks nobody needs to see, use `--headless` and close it afterwards.
-- Reload the page after your first `terminal-browser action`: errors from before it aren't in `console` or `network`.
-- Run `terminal-browser action done --browser "$id"` when you finish, and leave the panel's browser open for the user.
+- Reload the page after your first action: errors from before it aren't in `console` or `network`.
+- Run `terminal-browser action done --browser <id>` when you finish, and leave your last page open for the user.
 - **Lighthouse, performance traces, heap snapshots:** `~/.agents/bin/browser-devtools list_pages`, then for example
   `browser-devtools lighthouse_audit <pageId>`. It works on the open terminal-browser and lists every tab in it.
 - **The user's usual browser:** only when they ask for it, with `open <url>` (`xdg-open` on Linux). You can't control it.
