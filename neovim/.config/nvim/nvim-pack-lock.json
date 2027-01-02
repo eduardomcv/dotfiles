@@ -22,7 +22,7 @@
       "src": "https://github.com/stevearc/conform.nvim"
     },
     "flutter-tools.nvim": {
-      "rev": "b45e6ee72636469a2752dfebb8f35106f0b517c4",
+      "rev": "3767461a36cf4c9148859e261db864508ccb951c",
       "src": "https://github.com/nvim-flutter/flutter-tools.nvim"
     },
     "friendly-snippets": {
@@ -39,7 +39,7 @@
       "src": "https://github.com/eduardomcv/lack.nvim"
     },
     "lazydev.nvim": {
-      "rev": "ff2cbcba459b637ec3fd165a2be59b7bbaeedf0d",
+      "rev": "0583847fc59842925555f133113fe920dbce07c8",
       "src": "https://github.com/folke/lazydev.nvim"
     },
     "mason-lspconfig.nvim": {
@@ -51,11 +51,11 @@
       "src": "https://github.com/mason-org/mason.nvim"
     },
     "mini.nvim": {
-      "rev": "0ba9b9911720938f22d7c0bbdd6fd116888f6ddd",
+      "rev": "c2aa48557b5ee2feed264bfdaef22e6aa3f38055",
       "src": "https://github.com/nvim-mini/mini.nvim"
     },
     "neogit": {
-      "rev": "d2e984a303db33cf8575201b6a96e29bf757bbcf",
+      "rev": "1f2c554eef4b98d0df4cd39ddd877086eb1e4920",
       "src": "https://github.com/neogitorg/neogit"
     },
     "neotest": {
@@ -75,7 +75,7 @@
       "src": "https://github.com/marilari88/neotest-vitest"
     },
     "nui.nvim": {
-      "rev": "10fc361835c856ba4233ef5ea135b919bf3dce97",
+      "rev": "a2ef3bb6d871dc920af900fd653b8338f3339920",
       "src": "https://github.com/MunifTanjim/nui.nvim"
     },
     "nvim-dap": {
@@ -99,7 +99,7 @@
       "src": "https://github.com/mfussenegger/nvim-lint"
     },
     "nvim-lspconfig": {
-      "rev": "69e09c3172550c5c345ebdde6e57e9967733c0d9",
+      "rev": "82a7c21e36349252857e12188f991c0316d1fa9e",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-nio": {
@@ -107,11 +107,11 @@
       "src": "https://github.com/nvim-neotest/nvim-nio"
     },
     "nvim-treesitter": {
-      "rev": "adb5e8f64e96dd372bc77aab5fdab6bc7544fef0",
+      "rev": "3ca18ed2ea06d79102f9996e06551a5af2ec1814",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
     "nvim-ts-autotag": {
-      "rev": "dbecc3dacf47cfb6a68c444fc2243034986a61ee",
+      "rev": "1d0a655cbb22cfd01d489bf95e990b40d075b477",
       "src": "https://github.com/windwp/nvim-ts-autotag"
     },
     "package-info.nvim": {
@@ -133,7 +133,7 @@
       "version": "9.0.0 - 10.0.0"
     },
     "snacks.nvim": {
-      "rev": "c3c86b1f7bd0b5da81f04d6a36b137ae50f2f44e",
+      "rev": "b7ad0b6936caf42f8b62602db05b13dcad749783",
       "src": "https://github.com/folke/snacks.nvim"
     },
     "tabby.nvim": {
