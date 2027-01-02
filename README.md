@@ -136,8 +136,14 @@ Herdr space has one browser, shared by its tabs and agents; each agent is told t
 | Debian, Ubuntu, Fedora, and in WSL   | `brew install --cask terminal-browser`                   | As on macOS, then the setup script         |
 | Arch and others                      | `curl -fsSL https://terminal-browser.sh/install \| bash` | `terminal-browser upgrade`                 |
 
-On Ubuntu, each Homebrew update changes the path that its AppArmor profile allows, so the browser may not start until you
-run the setup script again. On Fedora and Arch the setup only names missing libraries; install those yourself.
+On Linux, Homebrew installs only the app, so `terminal-browser setup` has to run after it. The setup script does that for you.
+It installs missing system libraries (on Debian and Ubuntu), links the agent skill and, on Ubuntu, adds the AppArmor profile
+that Chromium's sandbox needs. Run it again:
+
+- **After each Homebrew update:** the app's path changes, so on Ubuntu the browser may not start until you do.
+- **If its libraries go missing:** for example, when `apt autoremove` takes them after you uninstall Chrome.
+
+On Fedora and Arch it only names the missing libraries; install those yourself.
 
 On Windows, install it inside WSL, not on Windows itself: Herdr's WSL mode runs it there.
 
